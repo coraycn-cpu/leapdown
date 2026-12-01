@@ -20,8 +20,8 @@ export function SiteFooter() {
             className="h-10 w-auto brightness-0 invert"
           />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
-            {siteConfig.chineseName} · OEM & ODM duck and goose down for brands
-            with youthful energy. Built in China. Tuned for global drops.
+            {siteConfig.chineseName} · 10+ years in down OEM/ODM, 50+ brands,
+            custom from 50 pcs, samples in ~2 weeks, quotes within 24 hours.
           </p>
         </div>
         <div>

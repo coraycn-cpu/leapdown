@@ -1,17 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
+import { siteFaqs } from "@/content/faqs";
 import { products } from "@/content/products";
+import {
+  serviceOffers,
+  servicePitch,
+  serviceStats,
+  serviceTimeline,
+} from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { siteFaqs } from "@/content/faqs";
 import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   const featuredProducts = products.slice(0, 3);
-  const featuredArticles = articles.slice(0, 3);
+  const featuredArticles = articles
+    .filter((article) => article.series)
+    .slice(0, 3);
 
   return (
     <>
@@ -36,8 +44,8 @@ export default function HomePage() {
           </h1>
           <div className="animate-shimmer-line mt-5 h-1 w-36 rounded-full bg-[linear-gradient(90deg,var(--ad-coral),var(--ad-mint))]" />
           <p className="animate-rise-delay mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            {siteConfig.tagline}. Duck & goose down OEM for emerging labels that
-            want street energy, clean sampling, and export-ready QC.
+            {siteConfig.tagline}. 10+ years in down production, 50+ brand
+            partners, custom from 50 pcs, samples in ~2 weeks.
           </p>
           <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <Link
@@ -47,7 +55,7 @@ export default function HomePage() {
                 "w-full justify-center bg-[color:var(--ad-coral)] text-white hover:bg-white hover:text-[color:var(--ad-ink)] sm:w-auto",
               )}
             >
-              Start a sourcing inquiry
+              {servicePitch.ctaLabel}
             </Link>
             <Link
               href="/products"
@@ -66,40 +74,28 @@ export default function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
-              Why Leap
+              Why Leap · 立品服饰
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)] sm:text-5xl">
-              Factory precision with campaign-ready attitude
+              {servicePitch.headline}
             </h2>
             <p className="mt-4 text-[color:var(--ad-muted)]">
-              Leap Clothes helps young clothing brands launch private-label duck
-              and goose down that feels current — sharp silhouettes, honest
-              calendars, and certification-aware fill sourcing.
+              {servicePitch.summary}
             </p>
-            <div className="mt-8 grid gap-5 sm:grid-cols-3">
-              {[
-                {
-                  title: "Trend-ready cuts",
-                  body: "City, packable, liner, and winter drops built for capsule velocity.",
-                },
-                {
-                  title: "Pilot-friendly MOQs",
-                  body: "Start lean, then scale the colorways that actually sell.",
-                },
-                {
-                  title: "Answer-ready SEO",
-                  body: "Specs, FAQ schema, and insights engineered for natural demand.",
-                },
-              ].map((item) => (
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {serviceStats.map((item) => (
                 <article
-                  key={item.title}
+                  key={item.label}
                   className="rounded-2xl border border-[color:var(--ad-line)] bg-white/70 p-4"
                 >
-                  <h3 className="text-base font-semibold text-[color:var(--ad-ink)]">
-                    {item.title}
+                  <p className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+                    {item.value}
+                  </p>
+                  <h3 className="mt-1 text-sm font-semibold text-[color:var(--ad-ink)]">
+                    {item.label}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
-                    {item.body}
+                  <p className="mt-1 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                    {item.detail}
                   </p>
                 </article>
               ))}
@@ -113,6 +109,46 @@ export default function HomePage() {
               height={1125}
               className="h-full w-full object-cover"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[color:var(--ad-line)] bg-white/60">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
+              Service stack
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)] sm:text-4xl">
+              From fabric match to piece-by-piece delivery
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {serviceOffers.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-[color:var(--ad-line)] bg-[color:var(--ad-snow)]/80 p-6"
+              >
+                <h3 className="text-lg font-semibold text-[color:var(--ad-ink)]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {serviceTimeline.map((item) => (
+              <article key={item.title}>
+                <h3 className="text-base font-semibold text-[color:var(--ad-ink)]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                  {item.body}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -219,21 +255,21 @@ export default function HomePage() {
         <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-white sm:text-4xl">
-              Ready to brief the factory?
+              Ready to start? We quote within 24 hours.
             </h2>
             <p className="mt-2 max-w-xl text-white/75">
-              Share silhouette, market, and MOQ. We reply with feasibility,
-              sampling timing, and next steps.
+              Custom from 50 pcs · samples in ~2 weeks · bulk from ~4 weeks ·
+              sample fees refundable on bulk. Start an inquiry now.
             </p>
           </div>
           <Link
-            href="/inquire"
+            href={servicePitch.ctaHref}
             className={cn(
               buttonVariants({ size: "lg" }),
               "bg-[color:var(--ad-mint)] text-[color:var(--ad-ink)] hover:bg-white",
             )}
           >
-            Open inquiry form
+            {servicePitch.ctaLabel}
           </Link>
         </div>
       </section>

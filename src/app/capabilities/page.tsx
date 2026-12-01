@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  serviceOffers,
+  servicePitch,
+  serviceStats,
+  serviceTimeline,
+} from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Down Jacket Manufacturing Capabilities",
   description:
-    "Leap Clothes manufacturing capabilities: fill programs, anti-leak construction, QC, certifications, sampling, and export packing for clothing brands.",
+    "Leap Clothes capabilities: 10+ years down production, free fabric/trim matching, process standards, piece-by-piece QC, MOQ from 50 pcs, samples in 2 weeks, bulk from 4 weeks.",
   alternates: { canonical: absoluteUrl("/capabilities") },
 };
 
@@ -16,25 +25,25 @@ const blocks = [
     title: "Fill & materials",
     items: [
       "Duck down, goose down, and hybrid packages",
+      "Free matching of shell, lining, and trims to your style",
       "Fill power targeting with baffle mapping notes",
       "RDS-ready / Downpass pathway coordination",
-      "Shell deniers from ultralight packable to ripstop parkas",
     ],
   },
   {
-    title: "Construction",
+    title: "Construction & design",
     items: [
-      "Sewn-through and partial box-baffle options",
+      "10+ designer specialists supporting brand silhouettes",
+      "Sewn-through, channel, and partial box-baffle options",
+      "Process-standard documents written with your team",
       "Anti-leak stitch packages and hotspot reinforcement",
-      "Hood, storm flap, and zipper garage systems",
-      "Women’s, men’s, and unisex graded blocks",
     ],
   },
   {
-    title: "Quality & compliance",
+    title: "Quality & delivery",
     items: [
-      "Inline and final inspection checklists",
-      "Loft / leakage sample verification before bulk",
+      "Piece-by-piece outgoing inspection before shipment",
+      "Inline loft / leakage verification before bulk release",
       "Care-label and hangtag coordination",
       "Export carton labeling and packing lists",
     ],
@@ -42,10 +51,10 @@ const blocks = [
   {
     title: "Commercial rhythm",
     items: [
-      "Proto samples typically 10–22 days",
-      "Pilot MOQs starting near 150–300 pcs / colorway",
-      "Bulk windows commonly 40–70 days",
-      "English-language sourcing desk for SME brands",
+      "Quote direction within 24 hours of a clear brief",
+      "Sample development typically ~2 weeks",
+      "Bulk delivery windows from ~4 weeks",
+      "Custom MOQ from 50 pcs; sample fees refundable on bulk",
     ],
   },
 ];
@@ -56,10 +65,30 @@ export default function CapabilitiesPage() {
       <PageHero
         eyebrow="Capabilities"
         title="A factory stack designed for brand-ready downwear"
-        description="From first tech pack to export packing, Leap Clothes focuses on manufacturable details that protect loft, reduce returns, and keep SME timelines honest — with youthful drop energy."
-        primaryCta={{ href: "/inquire", label: "Brief our team" }}
+        description="10+ years focused on down production. 50+ brand partners. Free fabric/trim matching, process standards, and piece-by-piece QC—so your product quality stays protected from sample to shipment."
+        primaryCta={{ href: servicePitch.ctaHref, label: servicePitch.ctaLabel }}
         secondaryCta={{ href: "/products", label: "See programs" }}
       />
+      <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {serviceStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
+            >
+              <p className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[color:var(--ad-ink)]">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+                {stat.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
       <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-6 sm:px-6 lg:grid-cols-2">
         <div className="media-frame aspect-[16/10]">
           <Image
@@ -100,6 +129,46 @@ export default function CapabilitiesPage() {
               </ul>
             </article>
           ))}
+        </div>
+      </section>
+      <section className="border-y border-[color:var(--ad-line)] bg-white/60">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+            Included service promises
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {serviceOffers.map((offer) => (
+              <article key={offer.title}>
+                <h3 className="text-lg font-semibold text-[color:var(--ad-ink)]">
+                  {offer.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                  {offer.body}
+                </p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {serviceTimeline.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
+              >
+                <h3 className="font-semibold text-[color:var(--ad-ink)]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+          <Link
+            href={servicePitch.ctaHref}
+            className={cn(buttonVariants({ size: "lg" }), "mt-10")}
+          >
+            {servicePitch.ctaLabel}
+          </Link>
         </div>
       </section>
     </>

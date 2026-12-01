@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  serviceOffers,
+  servicePitch,
+  serviceStats,
+  serviceTimeline,
+} from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About Leap Clothes Factory",
   description:
-    "Learn about Leap Clothes (立品服饰), the export brand of Dongguan Jianmai Supply Chain Co., Ltd. (东莞市捡麦供应链有限公司)—an OEM/ODM partner for youthful duck and goose down jackets.",
+    "About Leap Clothes (立品服饰): 10+ years in down production, 50+ brand partners, 10+ designers, MOQ from 50 pcs, and 24-hour quote replies from Dongguan Jianmai Supply Chain Co., Ltd.",
   alternates: { canonical: absoluteUrl("/about") },
 };
 
@@ -16,31 +25,37 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="A Chinese downwear workshop for brands with young energy"
-        description={`${siteConfig.legalNameEn} / ${siteConfig.legalName} operates Leap Clothes (${siteConfig.chineseName}) for emerging and mid-size labels that need private-label duck and goose down with campaign-ready attitude.`}
-        primaryCta={{ href: "/inquire", label: "Contact sourcing" }}
+        title="立品服饰 · a downwear partner with 10+ years of focus"
+        description={`${siteConfig.legalNameEn} / ${siteConfig.legalName} operates Leap Clothes (${siteConfig.chineseName}) for domestic and international brands that need private-label duck and goose down with real technical backup.`}
+        primaryCta={{ href: servicePitch.ctaHref, label: servicePitch.ctaLabel }}
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-6 text-[color:var(--ad-muted)] leading-relaxed">
           <p>
-            We sit between fashion outerwear and technical fill construction —
-            so city silhouettes can still ship with reliable loft, while more
-            expedition-leaning styles keep baffle integrity and export docs in
-            order. Our sourcing desk is based in Humen, Dongguan.
+            Leap Clothes has specialized in down production for more than a
+            decade. We have supported 50+ brand partners at home and abroad,
+            with a design team of 10+ specialists protecting silhouette, loft,
+            and finish.
           </p>
           <p>
-            Our buyers are brand founders, product managers, and freelance tech
-            designers who want clear English communication, honest sampling
-            calendars, and a factory partner that understands certification
-            before production starts.
+            Beyond sewing, we free-match fabrics and trims to your style, help
+            write process standards, and inspect every piece before delivery.
+            Custom programs start from 50 pcs, samples typically land in about
+            2 weeks, and bulk windows commonly start from about 4 weeks. Sample
+            development fees can be credited when you move to bulk, and we aim
+            to reply with pricing direction within 24 hours.
           </p>
           <p>
-            This website is structured for organic discovery on{" "}
-            <strong className="text-[color:var(--ad-ink)]">leapclothes.com</strong>:
-            product programs for commercial intent, insights for decision
-            research, FAQ for answer engines, and a simple inquiry path stored
-            on Cloudflare KV when deployed to Workers.
+            Our sourcing desk is based in Humen, Dongguan—English-ready for SME
+            founders and product teams who want clear calendars, not vague
+            factory promises.
           </p>
+          <Link
+            href={servicePitch.ctaHref}
+            className={cn(buttonVariants({ size: "lg" }))}
+          >
+            {servicePitch.ctaLabel}
+          </Link>
         </div>
         <div className="media-frame aspect-[4/5]">
           <Image
@@ -51,7 +66,58 @@ export default function AboutPage() {
           />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {serviceStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
+            >
+              <p className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[color:var(--ad-ink)]">
+                {stat.label}
+              </p>
+              <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+                {stat.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="border-y border-[color:var(--ad-line)] bg-white/60">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+            How we support your product
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {serviceOffers.map((offer) => (
+              <article key={offer.title}>
+                <h3 className="text-lg font-semibold text-[color:var(--ad-ink)]">
+                  {offer.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                  {offer.body}
+                </p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {serviceTimeline.map((item) => (
+              <article key={item.title}>
+                <h3 className="font-semibold text-[color:var(--ad-ink)]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Brand", `${siteConfig.name} / ${siteConfig.chineseName}`],
@@ -59,7 +125,10 @@ export default function AboutPage() {
             ["Address", siteConfig.address.fullEn],
             ["WhatsApp", `${siteConfig.whatsapp} · ${siteConfig.contactPerson}`],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5">
+            <div
+              key={label}
+              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
+            >
               <dt className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">
                 {label}
               </dt>

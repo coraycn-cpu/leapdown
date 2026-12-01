@@ -119,7 +119,7 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
           </select>
         </Field>
         <Field label="Target MOQ" htmlFor="moq">
-          <Input id="moq" name="moq" placeholder="e.g. 300 pcs / colorway" />
+          <Input id="moq" name="moq" placeholder="e.g. 50+ pcs (our custom floor)" />
         </Field>
         <Field label="Fill preference" htmlFor="fillPreference">
           <select

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
+import { serviceTimeline } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -12,7 +13,7 @@ type Props = {
 export const metadata: Metadata = {
   title: "Request a Down Jacket OEM Quote",
   description:
-    "Send a B2B inquiry to Leap Clothes for custom duck or goose down jackets. Share MOQ, fill preference, and project details.",
+    "Inquire with Leap Clothes for custom duck or goose down jackets. MOQ from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks, 24-hour quote replies.",
   alternates: { canonical: absoluteUrl("/inquire") },
   robots: { index: true, follow: true },
 };
@@ -25,17 +26,34 @@ export default async function InquirePage({ searchParams }: Props) {
     <>
       <PageHero
         eyebrow="Inquiry system"
-        title="Tell us what you need manufactured"
-        description="Share your name, work email, and a short project brief. Optional design drafts help us quote faster. Yam usually replies within one business day."
+        title="Start an inquiry — we reply within 24 hours"
+        description="Share your name, work email, and project brief. Optional design drafts help us match fabrics/trims faster. Custom from 50 pcs; sample fees can be credited on bulk."
       />
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-        <div className="media-frame order-2 aspect-[16/10] max-h-[280px] sm:aspect-[4/5] sm:max-h-[420px] lg:order-1 lg:max-h-[680px]">
-          <Image
-            src={siteConfig.images.inquire}
-            alt="Creative sourcing brief materials for Leap Clothes"
-            width={900}
-            height={1125}
-          />
+        <div className="order-2 space-y-6 lg:order-1">
+          <div className="media-frame aspect-[16/10] max-h-[280px] sm:aspect-[4/5] sm:max-h-[420px] lg:max-h-[520px]">
+            <Image
+              src={siteConfig.images.inquire}
+              alt="Creative sourcing brief materials for Leap Clothes"
+              width={900}
+              height={1125}
+            />
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {serviceTimeline.map((item) => (
+              <li
+                key={item.title}
+                className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-4"
+              >
+                <p className="font-semibold text-[color:var(--ad-ink)]">
+                  {item.title}
+                </p>
+                <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="order-1 lg:order-2">
           <InquiryForm defaultProduct={defaultProduct} />
