@@ -67,25 +67,47 @@ function memoryKv(): KvLike {
   };
 }
 
+type SendEmailBinding = {
+  send(message: {
+    to: string | { email: string; name: string };
+    from: string | { email: string; name: string };
+    subject: string;
+    text?: string;
+    html?: string;
+    replyTo?: string | { email: string; name: string };
+    attachments?: {
+      content: string;
+      filename: string;
+      type: string;
+      disposition: "attachment" | "inline";
+    }[];
+  }): Promise<{ messageId: string }>;
+};
+
 async function readEnv(): Promise<{
   INQUIRIES?: KvLike;
+  INQUIRY_EMAIL?: SendEmailBinding;
   INQUIRY_ADMIN_KEY?: string;
   RESEND_API_KEY?: string;
   INQUIRY_NOTIFY_EMAIL?: string;
+  INQUIRY_FROM_EMAIL?: string;
 }> {
   const fromProcess = {
     INQUIRY_ADMIN_KEY: process.env.INQUIRY_ADMIN_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     INQUIRY_NOTIFY_EMAIL: process.env.INQUIRY_NOTIFY_EMAIL,
+    INQUIRY_FROM_EMAIL: process.env.INQUIRY_FROM_EMAIL,
   };
   try {
     const { env } = await import("cloudflare:workers");
     return {
       INQUIRIES: env.INQUIRIES,
+      INQUIRY_EMAIL: env.INQUIRY_EMAIL,
       INQUIRY_ADMIN_KEY: env.INQUIRY_ADMIN_KEY || fromProcess.INQUIRY_ADMIN_KEY,
       RESEND_API_KEY: env.RESEND_API_KEY || fromProcess.RESEND_API_KEY,
       INQUIRY_NOTIFY_EMAIL:
         env.INQUIRY_NOTIFY_EMAIL || fromProcess.INQUIRY_NOTIFY_EMAIL,
+      INQUIRY_FROM_EMAIL: env.INQUIRY_FROM_EMAIL || fromProcess.INQUIRY_FROM_EMAIL,
     };
   } catch {
     return fromProcess;
@@ -192,14 +214,38 @@ export async function storeInquiryFiles(
   return { attachments, errors };
 }
 
-async function notifyEmail(record: InquiryRecord) {
-  const env = await readEnv();
-  const to = env.INQUIRY_NOTIFY_EMAIL?.trim() || siteConfig.email;
-  const apiKey = env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
-    return { sent: false as const, reason: "RESEND_API_KEY not set" };
-  }
+async function loadEmailAttachments(record: InquiryRecord) {
+  const emailAttachments: {
+    filename: string;
+    content: string;
+    type: string;
+  }[] = [];
+  if (!record.attachments.length) return emailAttachments;
 
+  const kv = await getInquiryKv();
+  for (const file of record.attachments.slice(0, 3)) {
+    const raw = await kv.get(file.key);
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw) as {
+        contentBase64?: string;
+        name?: string;
+        type?: string;
+      };
+      if (!parsed.contentBase64) continue;
+      emailAttachments.push({
+        filename: parsed.name || file.name,
+        content: parsed.contentBase64,
+        type: parsed.type || file.type || "application/octet-stream",
+      });
+    } catch {
+      // skip corrupt attachment blobs
+    }
+  }
+  return emailAttachments;
+}
+
+function buildInquiryEmail(record: InquiryRecord) {
   const subject = `[Leap Clothes] New inquiry ${record.id} — ${record.contactName}`;
   const text = [
     `Inquiry ID: ${record.id}`,
@@ -216,25 +262,83 @@ async function notifyEmail(record: InquiryRecord) {
     "",
     "Message:",
     record.message,
+    "",
+    `Admin inbox: https://leapclothes.com/admin/inquiries`,
   ].join("\n");
 
-  const emailAttachments: { filename: string; content: string }[] = [];
-  if (record.attachments.length) {
-    const kv = await getInquiryKv();
-    for (const file of record.attachments.slice(0, 3)) {
-      const raw = await kv.get(file.key);
-      if (!raw) continue;
-      try {
-        const parsed = JSON.parse(raw) as { contentBase64?: string; name?: string };
-        if (!parsed.contentBase64) continue;
-        emailAttachments.push({
-          filename: parsed.name || file.name,
-          content: parsed.contentBase64,
-        });
-      } catch {
-        // skip corrupt attachment blobs
+  const html = `
+    <div style="font-family:Arial,sans-serif;line-height:1.5;color:#14284a">
+      <h2 style="margin:0 0 12px">New Leap Clothes inquiry</h2>
+      <p><strong>ID:</strong> ${record.id}<br/>
+      <strong>Created:</strong> ${record.createdAt}</p>
+      <p><strong>Contact:</strong> ${record.contactName}<br/>
+      <strong>Email:</strong> <a href="mailto:${record.email}">${record.email}</a><br/>
+      <strong>Company:</strong> ${record.company || "—"}<br/>
+      <strong>Country:</strong> ${record.country || "—"}<br/>
+      <strong>Product:</strong> ${record.productInterest || "—"}<br/>
+      <strong>MOQ / Fill / Timeline:</strong> ${record.moq || "—"} · ${record.fillPreference || "—"} · ${record.timeline || "—"}</p>
+      <p><strong>Message</strong></p>
+      <pre style="white-space:pre-wrap;background:#f4f7fb;padding:12px;border-radius:8px">${record.message
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")}</pre>
+      <p style="font-size:12px;color:#5a6a7d">Attachments: ${record.attachments.length}</p>
+    </div>
+  `;
+
+  return { subject, text, html };
+}
+
+async function notifyEmail(record: InquiryRecord) {
+  const env = await readEnv();
+  const to = env.INQUIRY_NOTIFY_EMAIL?.trim() || "coraycn@gmail.com";
+  const fromEmail =
+    env.INQUIRY_FROM_EMAIL?.trim() || "inquiries@leapclothes.com";
+  const { subject, text, html } = buildInquiryEmail(record);
+  const files = await loadEmailAttachments(record);
+
+  // 1) Prefer Cloudflare Email Sending binding (no third-party API key)
+  if (env.INQUIRY_EMAIL?.send) {
+    try {
+      const result = await env.INQUIRY_EMAIL.send({
+        to: { email: to, name: "Leap Clothes Sourcing" },
+        from: { email: fromEmail, name: "Leap Clothes Inquiries" },
+        replyTo: { email: record.email, name: record.contactName },
+        subject,
+        text,
+        html,
+        attachments: files.map((file) => ({
+          content: file.content,
+          filename: file.filename,
+          type: file.type,
+          disposition: "attachment" as const,
+        })),
+      });
+      return { sent: true as const, via: "cloudflare-email", id: result.messageId };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "cloudflare email failed";
+      const code =
+        error instanceof Error && "code" in error
+          ? String((error as Error & { code?: string }).code)
+          : "";
+      // Fall through to Resend if configured
+      if (!env.RESEND_API_KEY?.trim()) {
+        return {
+          sent: false as const,
+          reason: code ? `${code}: ${message}` : message,
+        };
       }
     }
+  }
+
+  // 2) Optional Resend fallback
+  const apiKey = env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    return {
+      sent: false as const,
+      reason:
+        "Cloudflare Email binding unavailable and RESEND_API_KEY not set",
+    };
   }
 
   try {
@@ -245,18 +349,23 @@ async function notifyEmail(record: InquiryRecord) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Leap Clothes Inquiries <onboarding@resend.dev>",
+        from: `Leap Clothes Inquiries <${fromEmail}>`,
         to: [to],
+        reply_to: record.email,
         subject,
         text,
-        attachments: emailAttachments.length ? emailAttachments : undefined,
+        html,
+        attachments: files.map((file) => ({
+          filename: file.filename,
+          content: file.content,
+        })),
       }),
     });
     if (!response.ok) {
       const body = await response.text();
       return { sent: false as const, reason: body.slice(0, 300) };
     }
-    return { sent: true as const };
+    return { sent: true as const, via: "resend" };
   } catch (error) {
     return {
       sent: false as const,

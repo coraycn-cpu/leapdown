@@ -35,8 +35,9 @@ Authenticate with Cloudflare (`npx cf auth login` or API token) before the first
 ### Inquiry inbox & email
 
 1. In the Worker settings, add secret **`INQUIRY_ADMIN_KEY`** (long random string).
-2. Optional: add secret **`RESEND_API_KEY`** so new inquiries email **`corayusa@gmail.com`** (`INQUIRY_NOTIFY_EMAIL`).
-3. Open inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
+2. Enable **Cloudflare Email Sending** for `leapclothes.com`, then verify destination **`coraycn@gmail.com`**.
+3. Deploy includes binding `INQUIRY_EMAIL` → sends each inquiry to `coraycn@gmail.com` from `inquiries@leapclothes.com`.
+4. Open inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
 
 Company / sourcing desk: 东莞市捡麦供应链有限公司 · 东莞市虎门太沙路39号2楼201 · Yam · WhatsApp `+8613392382888`.
 

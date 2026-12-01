@@ -20,11 +20,15 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       // B2B inquiry storage + design-draft blobs for /api/inquiries
       INQUIRIES: bindings.kv(),
+      // Cloudflare Email Sending — delivers inquiry copies to Gmail
+      INQUIRY_EMAIL: bindings.sendEmail({
+        destinationAddress: "coraycn@gmail.com",
+      }),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
-      // Default notify inbox (override in dashboard if needed)
-      INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),
-      // Set as Worker secrets in Cloudflare dashboard:
-      // INQUIRY_ADMIN_KEY, RESEND_API_KEY
+      INQUIRY_NOTIFY_EMAIL: bindings.text("coraycn@gmail.com"),
+      INQUIRY_FROM_EMAIL: bindings.text("inquiries@leapclothes.com"),
+      // Optional secret still supported as fallback: RESEND_API_KEY
+      // Required for admin inbox: INQUIRY_ADMIN_KEY
     },
   }),
 });
