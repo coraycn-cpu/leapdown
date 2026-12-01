@@ -1,17 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-[color:var(--ad-line)] bg-[color:var(--ad-ink)] text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-auto border-t border-white/10 bg-[color:var(--ad-navy)] text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xl tracking-[0.16em]">
-            {siteConfig.name}
-          </p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-            OEM & ODM duck and goose down jackets for international clothing
-            brands. Built in China. Specified for your market.
+          <div className="inline-flex rounded-xl bg-white px-3 py-2">
+            <Image
+              src={siteConfig.logos.horizontal}
+              alt={siteConfig.name}
+              width={180}
+              height={56}
+              className="h-9 w-auto"
+            />
+          </div>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+            {siteConfig.chineseName} · OEM & ODM duck and goose down for brands
+            with youthful energy. Built in China. Tuned for global drops.
           </p>
         </div>
         <div>
@@ -47,6 +54,14 @@ export function SiteFooter() {
             <li>
               {siteConfig.address.locality}, {siteConfig.address.region}, China
             </li>
+            <li>
+              <a
+                href={siteConfig.url}
+                className="text-[color:var(--ad-mint)] hover:underline"
+              >
+                leapclothes.com
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -55,7 +70,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}
           </p>
-          <p>Deployed for Cloudflare Workers · SEO / GEO / AEO ready</p>
+          <p>Cloudflare Workers · SEO / GEO / AEO ready</p>
         </div>
       </div>
     </footer>

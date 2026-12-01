@@ -16,11 +16,14 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
+    alternateName: [siteConfig.shortName, siteConfig.chineseName],
     legalName: siteConfig.legalName,
     url: absoluteUrl("/"),
     email: siteConfig.email,
     telephone: siteConfig.phone,
     description: siteConfig.description,
+    logo: absoluteUrl(siteConfig.logos.horizontal),
+    image: absoluteUrl(siteConfig.images.hero),
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.address.locality,
@@ -82,12 +85,14 @@ export function productJsonLd(input: {
   description: string;
   path: string;
   category: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: input.name,
     description: input.description,
+    image: input.image ? absoluteUrl(input.image) : absoluteUrl(siteConfig.images.hero),
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
@@ -122,6 +127,7 @@ export function articleJsonLd(input: {
     description: input.description,
     datePublished: input.publishedAt,
     dateModified: input.updatedAt,
+    image: absoluteUrl(siteConfig.images.insights),
     author: {
       "@type": "Organization",
       name: siteConfig.name,
@@ -130,6 +136,10 @@ export function articleJsonLd(input: {
       "@type": "Organization",
       name: siteConfig.name,
       url: absoluteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl(siteConfig.logos.horizontal),
+      },
     },
     mainEntityOfPage: absoluteUrl(input.path),
   };

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Syne } from "next/font/google";
+import { Outfit, Syne } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -15,10 +15,10 @@ import "./globals.css";
 const display = Syne({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
 });
 
-const body = Source_Sans_3({
+const body = Outfit({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
+    "Leap Clothes",
+    "立品服饰",
     "custom down jacket manufacturer",
     "goose down jacket OEM",
     "duck down OEM China",
@@ -48,11 +50,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: pageTitle(),
     description: siteConfig.description,
+    images: [{ url: absoluteUrl(siteConfig.images.hero) }],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle(),
     description: siteConfig.description,
+    images: [absoluteUrl(siteConfig.images.hero)],
   },
   alternates: {
     canonical: absoluteUrl("/"),

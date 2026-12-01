@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "FAQ for Down Jacket OEM Buyers",
   description:
-    "Answers on MOQ, duck vs goose down, sampling timelines, export markets, and how AURORA DOWN inquiries work.",
+    "Answers on MOQ, duck vs goose down, sampling timelines, export markets, and how Leap Clothes inquiries work.",
   alternates: { canonical: absoluteUrl("/faq") },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -28,12 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: product.name,
     description: product.summary,
-    keywords: [product.primaryKeyword, product.fill, "OEM", "ODM"],
+    keywords: [product.primaryKeyword, product.fill, "OEM", "ODM", "Leap Clothes"],
     alternates: { canonical: absoluteUrl(`/products/${product.slug}`) },
     openGraph: {
       title: product.name,
       description: product.summary,
       url: absoluteUrl(`/products/${product.slug}`),
+      images: [{ url: absoluteUrl(product.image) }],
     },
   };
 }
@@ -67,6 +69,7 @@ export default async function ProductDetailPage({ params }: Props) {
             description: product.description,
             path: `/products/${product.slug}`,
             category: `${product.fill} down jacket`,
+            image: product.image,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
@@ -78,33 +81,44 @@ export default async function ProductDetailPage({ params }: Props) {
       />
 
       <article>
-        <header className="border-b border-[color:var(--ad-line)] bg-[linear-gradient(180deg,#eef3f7,#f7fafc)]">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
-            <p className="text-xs tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
-              {product.fill} down program
-            </p>
-            <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-4xl text-[color:var(--ad-ink)] sm:text-5xl">
-              {product.name}
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg text-[color:var(--ad-muted)]">
-              {product.summary}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={`/inquire?product=${encodeURIComponent(product.shortName)}`}
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "bg-[color:var(--ad-ink)] text-white",
-                )}
-              >
-                Inquire about this program
-              </Link>
-              <Link
-                href="/capabilities"
-                className={cn(buttonVariants({ size: "lg", variant: "outline" }))}
-              >
-                See manufacturing capabilities
-              </Link>
+        <header className="border-b border-[color:var(--ad-line)] bg-[linear-gradient(180deg,#eef3f8,#f4f7fb)]">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
+            <div className="media-frame aspect-[3/4] max-h-[640px]">
+              <Image
+                src={product.image}
+                alt={product.name}
+                width={900}
+                height={1200}
+                priority
+              />
+            </div>
+            <div>
+              <p className="text-xs tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
+                {product.fill} down program
+              </p>
+              <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl text-[color:var(--ad-ink)] sm:text-5xl">
+                {product.name}
+              </h1>
+              <p className="mt-5 text-lg text-[color:var(--ad-muted)]">
+                {product.summary}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={`/inquire?product=${encodeURIComponent(product.shortName)}`}
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "bg-[color:var(--ad-coral)] text-white hover:bg-[color:var(--ad-ink)]",
+                  )}
+                >
+                  Inquire about this program
+                </Link>
+                <Link
+                  href="/capabilities"
+                  className={cn(buttonVariants({ size: "lg", variant: "outline" }))}
+                >
+                  See manufacturing capabilities
+                </Link>
+              </div>
             </div>
           </div>
         </header>
@@ -114,14 +128,14 @@ export default async function ProductDetailPage({ params }: Props) {
             <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
               Program overview
             </h2>
-            <p className="mt-4 text-[color:var(--ad-muted)] leading-relaxed">
+            <p className="mt-4 leading-relaxed text-[color:var(--ad-muted)]">
               {product.description}
             </p>
             <ul className="mt-6 space-y-3">
               {product.highlights.map((item) => (
                 <li
                   key={item}
-                  className="border-l-2 border-[color:var(--ad-teal)] pl-4 text-sm text-[color:var(--ad-ink)]"
+                  className="border-l-2 border-[color:var(--ad-coral)] pl-4 text-sm text-[color:var(--ad-ink)]"
                 >
                   {item}
                 </li>
@@ -135,7 +149,7 @@ export default async function ProductDetailPage({ params }: Props) {
               {product.useCases.map((useCase) => (
                 <li
                   key={useCase}
-                  className="rounded-full border border-[color:var(--ad-line)] px-3 py-1 text-xs text-[color:var(--ad-muted)]"
+                  className="rounded-full border border-[color:var(--ad-line)] bg-white px-3 py-1 text-xs text-[color:var(--ad-muted)]"
                 >
                   {useCase}
                 </li>
@@ -163,7 +177,7 @@ export default async function ProductDetailPage({ params }: Props) {
             ) : null}
           </div>
 
-          <aside className="h-fit border border-[color:var(--ad-line)] bg-white/80 p-6">
+          <aside className="h-fit rounded-3xl border border-[color:var(--ad-line)] bg-white/90 p-6">
             <h2 className="text-xs font-semibold tracking-[0.18em] text-[color:var(--ad-muted)] uppercase">
               Spec sheet
             </h2>

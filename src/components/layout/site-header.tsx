@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -11,13 +12,17 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[color:var(--ad-ink)]/90 text-white backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[color:var(--ad-line)]/70 bg-white/80 text-[color:var(--ad-ink)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link
-          href="/"
-          className="font-[family-name:var(--font-display)] text-lg tracking-[0.14em]"
-        >
-          {siteConfig.name}
+        <Link href="/" className="flex items-center gap-2" aria-label={siteConfig.name}>
+          <Image
+            src={siteConfig.logos.horizontal}
+            alt={`${siteConfig.name} / ${siteConfig.chineseName}`}
+            width={160}
+            height={50}
+            className="h-9 w-auto"
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
@@ -25,7 +30,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-white/75 transition hover:text-white"
+              className="text-sm font-medium text-[color:var(--ad-muted)] transition hover:text-[color:var(--ad-ink)]"
             >
               {item.label}
             </Link>
@@ -34,7 +39,7 @@ export function SiteHeader() {
             href="/inquire"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "bg-[color:var(--ad-glacier)] text-[color:var(--ad-ink)] hover:bg-[color:var(--ad-glacier)]/90",
+              "animate-pulse-glow bg-[color:var(--ad-coral)] text-white hover:bg-[color:var(--ad-coral)]/90",
             )}
           >
             Request quote
@@ -43,7 +48,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-white md:hidden"
+          className="inline-flex items-center justify-center rounded-md p-2 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -56,14 +61,14 @@ export function SiteHeader() {
       {open ? (
         <div
           id="mobile-nav"
-          className="border-t border-white/10 px-4 py-4 md:hidden"
+          className="border-t border-[color:var(--ad-line)] px-4 py-4 md:hidden"
         >
           <nav className="flex flex-col gap-3" aria-label="Mobile">
             {siteConfig.nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-white/85"
+                className="text-sm font-medium"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -71,7 +76,7 @@ export function SiteHeader() {
             ))}
             <Link
               href="/inquire"
-              className="mt-2 inline-flex h-10 items-center justify-center rounded-md bg-[color:var(--ad-glacier)] text-sm font-medium text-[color:var(--ad-ink)]"
+              className="mt-2 inline-flex h-10 items-center justify-center rounded-md bg-[color:var(--ad-coral)] text-sm font-medium text-white"
               onClick={() => setOpen(false)}
             >
               Request quote

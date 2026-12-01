@@ -176,7 +176,7 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-[color:var(--ad-muted)]">
-          Stored on Cloudflare KV when deployed. No spam list. No retail checkout.
+          Leap Clothes · Cloudflare KV when deployed. No spam list.
         </p>
         <Button type="submit" disabled={state.status === "submitting"} size="lg">
           {state.status === "submitting" ? "Sending…" : "Send inquiry"}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
 import { products } from "@/content/products";
@@ -16,33 +17,34 @@ export default function HomePage() {
     <>
       <JsonLd data={faqJsonLd(siteFaqs.slice(0, 4).map((f) => ({ ...f })))} />
 
-      <section className="relative isolate min-h-[92vh] overflow-hidden bg-[color:var(--ad-ink)] text-white">
-        <div
-          aria-hidden
-          className="animate-drift absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(158,201,212,0.35),transparent_36%),radial-gradient(circle_at_80%_10%,rgba(31,111,115,0.35),transparent_30%),linear-gradient(160deg,#0b1f33_0%,#12324a_48%,#1a4d57_100%)]"
+      <section className="relative isolate min-h-[92vh] overflow-hidden">
+        <Image
+          src={siteConfig.images.hero}
+          alt="Young models in Leap Clothes custom down jackets on a bright city street"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
         />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[46%] bg-[linear-gradient(180deg,transparent,rgba(11,31,51,0.55)),url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 320%22%3E%3Cpath fill=%22%23081624%22 fill-opacity=%220.85%22 d=%22M0,224L80,208C160,192,320,160,480,165.3C640,171,800,213,960,224C1120,235,1280,213,1360,202.7L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z%22/%3E%3C/svg%3E')] bg-cover bg-bottom"
-        />
+        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(20,40,74,0.88)_0%,rgba(20,40,74,0.55)_48%,rgba(20,40,74,0.25)_100%)]" />
         <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-24">
-          <p className="animate-rise text-xs font-semibold tracking-[0.28em] text-[color:var(--ad-glacier)] uppercase">
-            China OEM · Duck & goose down
+          <p className="animate-rise text-xs font-semibold tracking-[0.28em] text-[color:var(--ad-mint)] uppercase">
+            {siteConfig.chineseName} · leapclothes.com
           </p>
-          <h1 className="animate-rise-delay mt-4 max-w-4xl font-[family-name:var(--font-display)] text-5xl leading-[0.95] tracking-tight sm:text-7xl">
+          <h1 className="animate-rise-delay mt-4 max-w-3xl font-[family-name:var(--font-display)] text-5xl leading-[0.95] tracking-tight text-white sm:text-7xl">
             {siteConfig.name}
           </h1>
-          <div className="animate-shimmer-line mt-5 h-px w-40 bg-[color:var(--ad-glacier)]" />
-          <p className="animate-rise-delay mt-6 max-w-xl text-base leading-relaxed text-white/78 sm:text-lg">
-            {siteConfig.tagline}. Low MOQ pilots, RDS-ready fill pathways, and
-            export-ready QC for brands selling abroad.
+          <div className="animate-shimmer-line mt-5 h-1 w-36 rounded-full bg-[linear-gradient(90deg,var(--ad-coral),var(--ad-mint))]" />
+          <p className="animate-rise-delay mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+            {siteConfig.tagline}. Duck & goose down OEM for emerging labels that
+            want street energy, clean sampling, and export-ready QC.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/inquire"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "bg-[color:var(--ad-glacier)] text-[color:var(--ad-ink)] hover:bg-white",
+                "bg-[color:var(--ad-coral)] text-white hover:bg-white hover:text-[color:var(--ad-ink)]",
               )}
             >
               Start a sourcing inquiry
@@ -51,7 +53,7 @@ export default function HomePage() {
               href="/products"
               className={cn(
                 buttonVariants({ size: "lg", variant: "outline" }),
-                "border-white/30 bg-transparent text-white hover:bg-white/10",
+                "border-white/40 bg-white/10 text-white hover:bg-white hover:text-[color:var(--ad-ink)]",
               )}
             >
               Browse product programs
@@ -61,79 +63,98 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="max-w-2xl">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)] sm:text-4xl">
-            Built for brand teams, not mass marketplace volume alone
-          </h2>
-          <p className="mt-4 text-[color:var(--ad-muted)]">
-            AURORA DOWN helps SME clothing labels launch private-label duck and
-            goose down jackets with clear sampling calendars, manufacturable
-            BOMs, and certification-aware fill sourcing.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              title: "Fill that matches the hangtag",
-              body: "Duck, goose, and hybrid programs with documented loft targets and RDS-ready pathways.",
-            },
-            {
-              title: "Pilot-friendly MOQs",
-              body: "Start with shared blocks and limited colorways, then scale the styles that sell.",
-            },
-            {
-              title: "Answer-ready content",
-              body: "Product specs, FAQ schema, and insights pages engineered for search and AI citation.",
-            },
-          ].map((item) => (
-            <article
-              key={item.title}
-              className="border-t border-[color:var(--ad-teal)]/40 pt-5"
-            >
-              <h3 className="text-lg font-semibold text-[color:var(--ad-ink)]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
-                {item.body}
-              </p>
-            </article>
-          ))}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
+              Why Leap
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)] sm:text-5xl">
+              Factory precision with campaign-ready attitude
+            </h2>
+            <p className="mt-4 text-[color:var(--ad-muted)]">
+              Leap Clothes helps young clothing brands launch private-label duck
+              and goose down that feels current — sharp silhouettes, honest
+              calendars, and certification-aware fill sourcing.
+            </p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-3">
+              {[
+                {
+                  title: "Trend-ready cuts",
+                  body: "City, packable, liner, and winter drops built for capsule velocity.",
+                },
+                {
+                  title: "Pilot-friendly MOQs",
+                  body: "Start lean, then scale the colorways that actually sell.",
+                },
+                {
+                  title: "Answer-ready SEO",
+                  body: "Specs, FAQ schema, and insights engineered for natural demand.",
+                },
+              ].map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-2xl border border-[color:var(--ad-line)] bg-white/70 p-4"
+                >
+                  <h3 className="text-base font-semibold text-[color:var(--ad-ink)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                    {item.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="media-frame animate-float aspect-[4/5] shadow-[0_30px_80px_-40px_rgba(20,40,74,0.55)]">
+            <Image
+              src={siteConfig.images.workshop}
+              alt="Creative workshop developing trendy down jackets"
+              width={900}
+              height={1125}
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="border-y border-[color:var(--ad-line)] bg-white/55">
+      <section className="border-y border-[color:var(--ad-line)] bg-white/60">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-                Product programs
+              <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)] sm:text-4xl">
+                Product programs with drop energy
               </h2>
               <p className="mt-2 text-[color:var(--ad-muted)]">
-                Ready starting points for city, expedition, packable, and liner SKUs.
+                Starting points for city, expedition, packable, and liner SKUs.
               </p>
             </div>
-            <Link href="/products" className="text-sm font-medium text-[color:var(--ad-teal)]">
+            <Link href="/products" className="text-sm font-semibold text-[color:var(--ad-teal)]">
               View all products →
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {featuredProducts.map((product) => (
               <Link
                 key={product.slug}
                 href={`/products/${product.slug}`}
-                className="group block border border-[color:var(--ad-line)] bg-[color:var(--ad-mist)]/80 p-6 transition hover:border-[color:var(--ad-teal)]/50 hover:bg-white"
+                className="group block"
               >
-                <p className="text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
+                <div className="media-frame aspect-[3/4]">
+                  <Image
+                    src={product.image}
+                    alt={product.shortName}
+                    width={720}
+                    height={960}
+                  />
+                </div>
+                <p className="mt-4 text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
                   {product.fill} down
                 </p>
-                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] group-hover:underline">
+                <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] group-hover:underline">
                   {product.shortName}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
                   {product.summary}
-                </p>
-                <p className="mt-5 text-xs text-[color:var(--ad-muted)]">
-                  {product.fillPower} · {product.moq}
                 </p>
               </Link>
             ))}
@@ -142,46 +163,66 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-              Insights for natural demand
-            </h2>
-            <p className="mt-2 text-[color:var(--ad-muted)]">
-              Keyword-aligned guides for fill power, certification, sampling, and MOQ.
-            </p>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="media-frame aspect-[16/10]">
+            <Image
+              src={siteConfig.images.insights}
+              alt="Close-up of down fill and colorful jacket construction"
+              width={1200}
+              height={750}
+            />
           </div>
-          <Link href="/insights" className="text-sm font-medium text-[color:var(--ad-teal)]">
-            Read the library →
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {featuredArticles.map((article) => (
-            <article key={article.slug} className="border-b border-[color:var(--ad-line)] pb-6">
-              <p className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">
-                {article.tags[0]} · {article.readingMinutes} min
-              </p>
-              <h3 className="mt-3 text-xl font-semibold text-[color:var(--ad-ink)]">
-                <Link href={`/insights/${article.slug}`} className="hover:underline">
-                  {article.title}
-                </Link>
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[color:var(--ad-muted)]">
-                {article.excerpt}
-              </p>
-            </article>
-          ))}
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)] sm:text-4xl">
+              Insights that feed natural traffic
+            </h2>
+            <p className="mt-3 text-[color:var(--ad-muted)]">
+              Keyword-aligned guides for fill power, certification, sampling,
+              and MOQ — written for search engines and answer engines.
+            </p>
+            <div className="mt-8 space-y-5">
+              {featuredArticles.map((article) => (
+                <article
+                  key={article.slug}
+                  className="border-b border-[color:var(--ad-line)] pb-5"
+                >
+                  <p className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">
+                    {article.tags[0]} · {article.readingMinutes} min
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold text-[color:var(--ad-ink)]">
+                    <Link href={`/insights/${article.slug}`} className="hover:underline">
+                      {article.title}
+                    </Link>
+                  </h3>
+                </article>
+              ))}
+            </div>
+            <Link
+              href="/insights"
+              className="mt-6 inline-flex text-sm font-semibold text-[color:var(--ad-coral)]"
+            >
+              Read the library →
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="border-t border-[color:var(--ad-line)] bg-[color:var(--ad-ink)] text-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="relative overflow-hidden border-t border-[color:var(--ad-line)]">
+        <Image
+          src={siteConfig.images.inquire}
+          alt="Creative brief materials for custom down jacket sourcing"
+          fill
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-[color:var(--ad-navy)]/85" />
+        <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl">
-              Ready to brief a factory?
+            <h2 className="font-[family-name:var(--font-display)] text-3xl text-white sm:text-4xl">
+              Ready to brief the factory?
             </h2>
-            <p className="mt-2 max-w-xl text-white/70">
-              Share your silhouette, market, and MOQ. We reply with feasibility,
+            <p className="mt-2 max-w-xl text-white/75">
+              Share silhouette, market, and MOQ. We reply with feasibility,
               sampling timing, and next steps.
             </p>
           </div>
@@ -189,7 +230,7 @@ export default function HomePage() {
             href="/inquire"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "bg-[color:var(--ad-glacier)] text-[color:var(--ad-ink)] hover:bg-white",
+              "bg-[color:var(--ad-mint)] text-[color:var(--ad-ink)] hover:bg-white",
             )}
           >
             Open inquiry form

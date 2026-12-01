@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
+import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
 
 type Props = {
@@ -10,7 +12,7 @@ type Props = {
 export const metadata: Metadata = {
   title: "Request a Down Jacket OEM Quote",
   description:
-    "Send a B2B inquiry to AURORA DOWN for custom duck or goose down jackets. Share MOQ, fill preference, and project details.",
+    "Send a B2B inquiry to Leap Clothes for custom duck or goose down jackets. Share MOQ, fill preference, and project details.",
   alternates: { canonical: absoluteUrl("/inquire") },
   robots: { index: true, follow: true },
 };
@@ -26,7 +28,15 @@ export default async function InquirePage({ searchParams }: Props) {
         title="Tell us what you need manufactured"
         description="Share company details and a short brief. We store inquiries on Cloudflare KV in production and reply with feasibility, timing, and sampling next steps."
       />
-      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="media-frame aspect-[4/5] max-h-[680px]">
+          <Image
+            src={siteConfig.images.inquire}
+            alt="Creative sourcing brief materials for Leap Clothes"
+            width={900}
+            height={1125}
+          />
+        </div>
         <InquiryForm defaultProduct={defaultProduct} />
       </section>
     </>

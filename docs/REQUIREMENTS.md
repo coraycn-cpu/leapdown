@@ -1,9 +1,11 @@
-# AURORA DOWN — B2B 官网需求文档（PRD）
+# Leap Clothes（立品服饰）— B2B 官网需求文档（PRD）
 
-> 版本：v1.1  
+> 版本：v1.2  
 > 日期：2026-12-01（Asia/Shanghai）  
-> 品牌英文名：AURORA DOWN  
+> 品牌：LEAP CLOTHES / 立品服饰  
+> 域名：leapclothes.com  
 > 定位：面向海外中小服装品牌的鸭绒 / 鹅绒服装 OEM & ODM 工厂官网  
+> 视觉：潮流、年轻、有活力的时尚工厂表达  
 > 部署目标：**Cloudflare Workers**（vinext）
 
 ---

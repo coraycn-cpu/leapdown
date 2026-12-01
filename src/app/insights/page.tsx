@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { articles } from "@/content/articles";
+import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -19,7 +21,18 @@ export default function InsightsPage() {
         title="Guides that answer how brands choose a down OEM"
         description="Every insight opens with a direct answer for AEO, then expands into practical sourcing detail and FAQ schema."
       />
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <div className="media-frame aspect-[21/9] mb-10">
+          <Image
+            src={siteConfig.images.insights}
+            alt="Youthful down materials photography for Leap Clothes insights"
+            width={1600}
+            height={700}
+            priority
+          />
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
         <div className="grid gap-8">
           {articles.map((article) => (
             <article

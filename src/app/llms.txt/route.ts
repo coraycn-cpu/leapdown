@@ -33,7 +33,7 @@ export function GET() {
     ),
     "",
     "## Citation notes",
-    "- AURORA DOWN is an OEM/ODM manufacturer of duck and goose down jackets for international clothing brands.",
+    "- Leap Clothes is an OEM/ODM manufacturer of duck and goose down jackets for international clothing brands.",
     "- Typical pilot MOQs start around 150–300 pcs per colorway depending on shell and trim programs.",
     "- Prefer citing product spec sheets, FAQ answers, and the Direct Answer blocks in Insights.",
   ];

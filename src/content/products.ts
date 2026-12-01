@@ -16,6 +16,7 @@ export type Product = {
   highlights: string[];
   relatedArticleSlugs: string[];
   primaryKeyword: string;
+  image: string;
 };
 
 export const products: Product[] = [
@@ -25,7 +26,7 @@ export const products: Product[] = [
     shortName: "Alpine City Puffer",
     fill: "duck",
     summary:
-      "Urban-ready duck down puffer with clean lines, reliable warmth, and private-label friendly MOQs.",
+      "Street-ready duck down puffer with clean silhouettes, everyday warmth, and private-label friendly MOQs for young labels.",
     description:
       "Designed for lifestyle and city brands that need dependable mid-weight warmth without outdoor-extreme bulk. The Alpine City Puffer uses RDS-ready duck down, tightly woven shell fabric, and factory-standard baffle construction to reduce cold spots. Ideal for first collections and seasonal capsules.",
     fillPower: "650–700 FP duck down",
@@ -44,6 +45,7 @@ export const products: Product[] = [
       "down-jacket-sampling-timeline-for-startups",
     ],
     primaryKeyword: "duck down jacket OEM",
+    image: "/images/product-alpine-city-puffer.jpg",
   },
   {
     slug: "nordic-expedition-parka",
@@ -51,7 +53,7 @@ export const products: Product[] = [
     shortName: "Nordic Expedition Parka",
     fill: "goose",
     summary:
-      "High-fill goose down parka for performance and premium outdoor-leaning labels.",
+      "High-fill goose down parka with bold winter energy for outdoor-leaning fashion labels.",
     description:
       "A longer silhouette with high-loft goose down for brands selling cold-climate collections. We support custom hood systems, storm flaps, and reinforced stress points. Built for labels that need technical credibility without owning a full outdoor factory.",
     fillPower: "750–850 FP goose down",
@@ -70,6 +72,7 @@ export const products: Product[] = [
       "how-to-choose-fill-power-for-brand-jackets",
     ],
     primaryKeyword: "goose down jacket manufacturer",
+    image: "/images/product-nordic-expedition-parka.jpg",
   },
   {
     slug: "featherlight-packable-jacket",
@@ -77,7 +80,7 @@ export const products: Product[] = [
     shortName: "Featherlight Packable",
     fill: "hybrid",
     summary:
-      "Packable hybrid-fill jacket for travel and transitional seasons with low shipping weight.",
+      "Packable hybrid-fill jacket for travel drops and shoulder-season capsules with low shipping weight.",
     description:
       "A compressible silhouette combining duck down clusters with synthetic assist zones at shoulders and cuffs. Built for brands that want packable SKUs with easier care messaging and competitive freight costs.",
     fillPower: "600 FP duck + synthetic assist",
@@ -96,6 +99,7 @@ export const products: Product[] = [
       "down-jacket-sampling-timeline-for-startups",
     ],
     primaryKeyword: "packable down jacket manufacturer",
+    image: "/images/product-featherlight-packable.jpg",
   },
   {
     slug: "atelier-quilted-liner",
@@ -103,7 +107,7 @@ export const products: Product[] = [
     shortName: "Atelier Quilted Liner",
     fill: "duck",
     summary:
-      "Slim quilted liner for layering systems, workwear hybrids, and fashion outer shells.",
+      "Slim quilted liner for layering looks, street hybrids, and fashion outer shells.",
     description:
       "A low-profile duck down liner that brands can sell alone or pair with shell programs. Narrow channel quilting keeps a tailored look while maintaining loft. Strong fit for European fashion buyers seeking under-layer SKUs.",
     fillPower: "620–680 FP duck down",
@@ -122,6 +126,7 @@ export const products: Product[] = [
       "anti-leak-stitching-for-downwear",
     ],
     primaryKeyword: "private label down liner factory",
+    image: "/images/product-atelier-quilted-liner.jpg",
   },
 ];
 
