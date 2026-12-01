@@ -7,15 +7,13 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-white/10 bg-[color:var(--ad-navy)] text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <div className="inline-flex rounded-xl bg-white px-3 py-2">
-            <Image
-              src={siteConfig.logos.horizontal}
-              alt={siteConfig.name}
-              width={180}
-              height={56}
-              className="h-9 w-auto"
-            />
-          </div>
+          <Image
+            src={siteConfig.logos.horizontal}
+            alt={siteConfig.name}
+            width={180}
+            height={56}
+            className="h-10 w-auto brightness-0 invert"
+          />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
             {siteConfig.chineseName} · OEM & ODM duck and goose down for brands
             with youthful energy. Built in China. Tuned for global drops.
