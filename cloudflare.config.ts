@@ -19,11 +19,16 @@ export default defineConfig({
       ...cache.env,
       ASSETS: bindings.assets(),
       // Inquiry records + uploaded design drafts
-      INQUIRIES: bindings.kv(),
-      // Keep vars/secrets ONLY in Dashboard (not here) to avoid Git-deploy conflicts:
-      // NEXT_PUBLIC_SITE_URL, INQUIRY_NOTIFY_EMAIL, INQUIRY_FROM_EMAIL,
-      // INQUIRY_ADMIN_KEY, CF_ACCOUNT_ID, CF_EMAIL_API_TOKEN.
-      // Do NOT add send_email / INQUIRY_EMAIL here — use Email Sending REST instead.
+      INQUIRIES: bindings.kv({ id: "b6648076e0d24cefa177ab0d23eab4ab" }),
+      // `cf deploy` aborts in CI when the Dashboard holds vars/KV ids the local
+      // config does not declare, so every runtime var is declared here.
+      NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
+      INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),
+      INQUIRY_FROM_EMAIL: bindings.text("welcome@leapclothes.com"),
+      CF_ACCOUNT_ID: bindings.text("73eaa6add95120537bc7560abbff7c20"),
+      // Secret values live only in Dashboard → Variables and Secrets (type: Secret).
+      CF_EMAIL_API_TOKEN: bindings.secret(),
+      INQUIRY_ADMIN_KEY: bindings.secret(),
     },
   }),
 });

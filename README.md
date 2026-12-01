@@ -40,7 +40,9 @@ Follow Cloudflare Email Service docs:
 
 **Important:** delete any empty Dashboard binding named `INQUIRY_EMAIL` (value `—`). That incomplete Email binding breaks Workers Git deploys.
 
-Dashboard variables:
+Deploy note: `cf deploy --prebuilt` aborts in CI ("local configuration differs from the remote configuration") when the Dashboard has plain variables that `cloudflare.config.ts` does not declare. Non-secret values (`CF_ACCOUNT_ID`, notify/from email, site URL) and the KV id are therefore declared in `cloudflare.config.ts`. `CF_EMAIL_API_TOKEN` and `INQUIRY_ADMIN_KEY` are declared as `bindings.secret()` and must exist in the Dashboard as type **Secret** (not plain Variable).
+
+Dashboard variables (reference):
 
 - `INQUIRY_ADMIN_KEY` (secret)
 - `INQUIRY_NOTIFY_EMAIL=corayusa@gmail.com`
