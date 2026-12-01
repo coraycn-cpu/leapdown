@@ -22,10 +22,10 @@ export default defineConfig({
       INQUIRIES: bindings.kv(),
       // Cloudflare Email Sending — delivers inquiry copies to Gmail
       INQUIRY_EMAIL: bindings.sendEmail({
-        destinationAddress: "coraycn@gmail.com",
+        destinationAddress: "corayusa@gmail.com",
       }),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
-      INQUIRY_NOTIFY_EMAIL: bindings.text("coraycn@gmail.com"),
+      INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),
       INQUIRY_FROM_EMAIL: bindings.text("inquiries@leapclothes.com"),
       // Optional secret still supported as fallback: RESEND_API_KEY
       // Required for admin inbox: INQUIRY_ADMIN_KEY
