@@ -55,8 +55,8 @@ export default function AboutPage() {
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Brand", `${siteConfig.name} / ${siteConfig.chineseName}`],
-            ["Legal entity", siteConfig.legalName],
-            ["Address", siteConfig.address.fullZh],
+            ["Legal entity", siteConfig.legalNameEn],
+            ["Address", siteConfig.address.fullEn],
             ["WhatsApp", siteConfig.whatsapp],
           ].map(([label, value]) => (
             <div key={label} className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5">

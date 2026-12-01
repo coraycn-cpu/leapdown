@@ -15,14 +15,17 @@ export const siteConfig = {
   whatsappUrl: "https://wa.me/8613382382888",
   address: {
     street: "虎门太沙路39号2楼201",
-    streetEn: "2F-201, No.39 Taisha Road, Humen",
+    streetEn: "Room 201, 2nd Floor, No. 39 Taisha Road, Humen",
     locality: "Dongguan",
     localityZh: "东莞市",
     region: "Guangdong",
     regionZh: "广东省",
     country: "CN",
     fullZh: "东莞市虎门太沙路39号2楼201",
+    fullEn: "Room 201, 2nd Floor, No. 39 Taisha Road, Humen, Dongguan, Guangdong, China",
   },
+  whatsappMessage:
+    "Hi Leap Clothes — I’d like to inquire about a custom down jacket OEM/ODM project.",
   social: {
     linkedin: "https://www.linkedin.com/company/leapclothes",
   },

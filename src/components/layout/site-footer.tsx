@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
+function whatsappHref() {
+  const text = encodeURIComponent(siteConfig.whatsappMessage);
+  return `${siteConfig.whatsappUrl}?text=${text}`;
+}
+
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-white/10 bg-[color:var(--ad-navy)] text-white">
@@ -50,7 +55,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={siteConfig.whatsappUrl}
+                href={whatsappHref()}
                 className="hover:text-white"
                 target="_blank"
                 rel="noreferrer"
@@ -58,8 +63,8 @@ export function SiteFooter() {
                 WhatsApp {siteConfig.whatsapp}
               </a>
             </li>
-            <li>{siteConfig.address.fullZh}</li>
-            <li className="text-white/55">{siteConfig.legalName}</li>
+            <li>{siteConfig.address.fullEn}</li>
+            <li className="text-white/55">{siteConfig.legalNameEn}</li>
             <li>
               <a
                 href={siteConfig.url}
@@ -74,7 +79,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            © {new Date().getFullYear()} {siteConfig.legalName}
+            © {new Date().getFullYear()} {siteConfig.legalNameEn}
           </p>
           <p>Cloudflare Workers · SEO / GEO / AEO ready</p>
         </div>

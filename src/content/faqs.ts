@@ -32,6 +32,6 @@ export const siteFaqs = [
   {
     question: "Where is Leap Clothes based?",
     answer:
-      "Leap Clothes is the export brand of Dongguan Jianmai Supply Chain Co., Ltd. (东莞市捡麦供应链有限公司), located at 2F-201, No.39 Taisha Road, Humen, Dongguan, Guangdong, China.",
+      "Leap Clothes is the export brand of Dongguan Jianmai Supply Chain Co., Ltd., located at Room 201, 2nd Floor, No. 39 Taisha Road, Humen, Dongguan, Guangdong, China. WhatsApp: +8613382382888.",
   },
 ] as const;
