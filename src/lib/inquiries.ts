@@ -37,20 +37,7 @@ type KvLike = {
   }): Promise<{ keys: { name: string }[]; list_complete: boolean; cursor?: string }>;
 };
 
-type R2Like = {
-  put(
-    key: string,
-    value: ArrayBuffer | Uint8Array | string,
-    options?: { httpMetadata?: { contentType?: string } },
-  ): Promise<unknown>;
-  get(key: string): Promise<{
-    arrayBuffer(): Promise<ArrayBuffer>;
-    httpMetadata?: { contentType?: string };
-  } | null>;
-};
-
 const memoryStore = new Map<string, string>();
-const memoryFiles = new Map<string, { bytes: Uint8Array; type: string }>();
 
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
@@ -60,7 +47,7 @@ const ALLOWED_TYPES = new Set([
   "application/pdf",
 ]);
 const MAX_FILES = 5;
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILE_BYTES = 3 * 1024 * 1024;
 
 function memoryKv(): KvLike {
   return {
@@ -80,39 +67,8 @@ function memoryKv(): KvLike {
   };
 }
 
-function memoryR2(): R2Like {
-  return {
-    async put(key, value, options) {
-      const bytes =
-        typeof value === "string"
-          ? new TextEncoder().encode(value)
-          : value instanceof Uint8Array
-            ? value
-            : new Uint8Array(value);
-      memoryFiles.set(key, {
-        bytes,
-        type: options?.httpMetadata?.contentType || "application/octet-stream",
-      });
-    },
-    async get(key) {
-      const hit = memoryFiles.get(key);
-      if (!hit) return null;
-      return {
-        async arrayBuffer() {
-          return hit.bytes.buffer.slice(
-            hit.bytes.byteOffset,
-            hit.bytes.byteOffset + hit.bytes.byteLength,
-          );
-        },
-        httpMetadata: { contentType: hit.type },
-      };
-    },
-  };
-}
-
 async function readEnv(): Promise<{
   INQUIRIES?: KvLike;
-  INQUIRY_FILES?: R2Like;
   INQUIRY_ADMIN_KEY?: string;
   RESEND_API_KEY?: string;
   INQUIRY_NOTIFY_EMAIL?: string;
@@ -126,7 +82,6 @@ async function readEnv(): Promise<{
     const { env } = await import("cloudflare:workers");
     return {
       INQUIRIES: env.INQUIRIES,
-      INQUIRY_FILES: env.INQUIRY_FILES,
       INQUIRY_ADMIN_KEY: env.INQUIRY_ADMIN_KEY || fromProcess.INQUIRY_ADMIN_KEY,
       RESEND_API_KEY: env.RESEND_API_KEY || fromProcess.RESEND_API_KEY,
       INQUIRY_NOTIFY_EMAIL:
@@ -143,12 +98,6 @@ async function getInquiryKv(): Promise<KvLike> {
   return memoryKv();
 }
 
-async function getInquiryFiles(): Promise<R2Like> {
-  const env = await readEnv();
-  if (env.INQUIRY_FILES) return env.INQUIRY_FILES;
-  return memoryR2();
-}
-
 export function makeInquiryId() {
   const rand =
     typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -159,6 +108,15 @@ export function makeInquiryId() {
 
 function safeFileName(name: string) {
   return name.replace(/[^\w.\-()+ ]+/g, "_").slice(0, 120) || "upload.bin";
+}
+
+function uint8ToBase64(bytes: Uint8Array) {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
 }
 
 export function validateInquiry(input: InquiryInput) {
@@ -199,7 +157,7 @@ export async function storeInquiryFiles(
     return { attachments: [], errors };
   }
 
-  const bucket = await getInquiryFiles();
+  const kv = await getInquiryKv();
   const attachments: InquiryAttachment[] = [];
 
   for (const file of files) {
@@ -208,15 +166,21 @@ export async function storeInquiryFiles(
       continue;
     }
     if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
-      errors.push(`${file.name}: each file must be under 5MB.`);
+      errors.push(`${file.name}: each file must be under 3MB.`);
       continue;
     }
 
-    const key = `inquiry/${inquiryId}/${Date.now()}-${safeFileName(file.name)}`;
+    const key = `inquiry-file:${inquiryId}:${Date.now()}-${safeFileName(file.name)}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
-    await bucket.put(key, bytes, {
-      httpMetadata: { contentType: file.type },
-    });
+    await kv.put(
+      key,
+      JSON.stringify({
+        name: file.name,
+        type: file.type,
+        size: file.size,
+        contentBase64: uint8ToBase64(bytes),
+      }),
+    );
     attachments.push({
       key,
       name: file.name,
@@ -226,15 +190,6 @@ export async function storeInquiryFiles(
   }
 
   return { attachments, errors };
-}
-
-function uint8ToBase64(bytes: Uint8Array) {
-  let binary = "";
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
 }
 
 async function notifyEmail(record: InquiryRecord) {
@@ -265,15 +220,20 @@ async function notifyEmail(record: InquiryRecord) {
 
   const emailAttachments: { filename: string; content: string }[] = [];
   if (record.attachments.length) {
-    const bucket = await getInquiryFiles();
+    const kv = await getInquiryKv();
     for (const file of record.attachments.slice(0, 3)) {
-      const obj = await bucket.get(file.key);
-      if (!obj) continue;
-      const buffer = new Uint8Array(await obj.arrayBuffer());
-      emailAttachments.push({
-        filename: file.name,
-        content: uint8ToBase64(buffer),
-      });
+      const raw = await kv.get(file.key);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw) as { contentBase64?: string; name?: string };
+        if (!parsed.contentBase64) continue;
+        emailAttachments.push({
+          filename: parsed.name || file.name,
+          content: parsed.contentBase64,
+        });
+      } catch {
+        // skip corrupt attachment blobs
+      }
     }
   }
 
@@ -383,7 +343,18 @@ export async function listInquiries(limit = 50) {
 }
 
 export async function getInquiryFile(key: string) {
-  if (!key.startsWith("inquiry/")) return null;
-  const bucket = await getInquiryFiles();
-  return bucket.get(key);
+  if (!key.startsWith("inquiry-file:")) return null;
+  const kv = await getInquiryKv();
+  const raw = await kv.get(key);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as {
+      name: string;
+      type: string;
+      size: number;
+      contentBase64: string;
+    };
+  } catch {
+    return null;
+  }
 }

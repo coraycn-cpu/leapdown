@@ -17,7 +17,7 @@ export function WhatsappFloat() {
       <span className="flex size-8 items-center justify-center rounded-full bg-white/15">
         <WhatsappIcon className="size-5" />
       </span>
-      <span className="pr-1">WhatsApp</span>
+      <span className="pr-1">WhatsApp {siteConfig.whatsapp}</span>
     </a>
   );
 }

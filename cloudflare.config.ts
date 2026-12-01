@@ -6,7 +6,8 @@ const cache = await createWorkersCacheConfig();
 export default defineConfig({
   worker: defineWorker({
     ...cache,
-    name: "leapclothes",
+    // Must match the Cloudflare Git project name that serves leapclothes.com
+    name: "leapdown",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-01",
     assets: {
@@ -17,10 +18,8 @@ export default defineConfig({
     env: {
       ...cache.env,
       ASSETS: bindings.assets(),
-      // B2B inquiry storage for /api/inquiries (auto-provisioned KV)
+      // B2B inquiry storage + design-draft blobs for /api/inquiries
       INQUIRIES: bindings.kv(),
-      // Design draft uploads (images / PDF) for inquiries
-      INQUIRY_FILES: bindings.r2(),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
       // Default notify inbox (override in dashboard if needed)
       INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),

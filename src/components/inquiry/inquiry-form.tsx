@@ -169,7 +169,7 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
               }}
             />
             <p className="mt-2 text-xs text-[color:var(--ad-muted)]">
-              Optional. Up to 5 files, 5MB each — JPG, PNG, WEBP, GIF, or PDF tech packs /
+              Optional. Up to 5 files, 3MB each — JPG, PNG, WEBP, GIF, or PDF tech packs /
               sketches.
             </p>
             {fileNames.length > 0 ? (
