@@ -1,5 +1,30 @@
 import { NextResponse } from "next/server";
-import { createInquiry, type InquiryInput } from "@/lib/inquiries";
+import {
+  assertAdminKey,
+  createInquiry,
+  listInquiries,
+  type InquiryInput,
+} from "@/lib/inquiries";
+
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const key =
+    request.headers.get("x-admin-key") ||
+    url.searchParams.get("key") ||
+    "";
+
+  const auth = await assertAdminKey(key);
+  if (!auth.ok) {
+    return NextResponse.json({ ok: false, error: auth.error }, { status: auth.status });
+  }
+
+  const limit = Number(url.searchParams.get("limit") || "50");
+  const inquiries = await listInquiries(
+    Number.isFinite(limit) ? Math.min(Math.max(limit, 1), 100) : 50,
+  );
+
+  return NextResponse.json({ ok: true, count: inquiries.length, inquiries });
+}
 
 export async function POST(request: Request) {
   let body: Partial<InquiryInput>;

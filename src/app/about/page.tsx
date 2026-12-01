@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "About Leap Clothes Factory",
   description:
-    "Learn about Leap Clothes (立品服饰), a Suzhou-area OEM/ODM manufacturer helping international clothing brands customize youthful duck and goose down jackets.",
+    "Learn about Leap Clothes (立品服饰), the export brand of Dongguan Jianmai Supply Chain Co., Ltd. (东莞市捡麦供应链有限公司)—an OEM/ODM partner for youthful duck and goose down jackets.",
   alternates: { canonical: absoluteUrl("/about") },
 };
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="A Chinese downwear workshop for brands with young energy"
-        description={`${siteConfig.legalName} (${siteConfig.chineseName}) partners with emerging and mid-size clothing labels that need private-label duck and goose down with campaign-ready attitude.`}
+        description={`${siteConfig.legalNameEn} / ${siteConfig.legalName} operates Leap Clothes (${siteConfig.chineseName}) for emerging and mid-size labels that need private-label duck and goose down with campaign-ready attitude.`}
         primaryCta={{ href: "/inquire", label: "Contact sourcing" }}
       />
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -26,13 +26,13 @@ export default function AboutPage() {
             We sit between fashion outerwear and technical fill construction —
             so city silhouettes can still ship with reliable loft, while more
             expedition-leaning styles keep baffle integrity and export docs in
-            order.
+            order. Our sourcing desk is based in Humen, Dongguan.
           </p>
           <p>
             Our buyers are brand founders, product managers, and freelance tech
             designers who want clear English communication, honest sampling
-            calendars, and a factory that understands certification before
-            production starts.
+            calendars, and a factory partner that understands certification
+            before production starts.
           </p>
           <p>
             This website is structured for organic discovery on{" "}
@@ -55,9 +55,9 @@ export default function AboutPage() {
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Brand", `${siteConfig.name} / ${siteConfig.chineseName}`],
-            ["Base", `${siteConfig.address.locality}, ${siteConfig.address.region}, China`],
-            ["Focus", "Duck & goose down OEM / ODM"],
-            ["Web", "leapclothes.com"],
+            ["Legal entity", siteConfig.legalName],
+            ["Address", siteConfig.address.fullZh],
+            ["WhatsApp", siteConfig.whatsapp],
           ].map(([label, value]) => (
             <div key={label} className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5">
               <dt className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">

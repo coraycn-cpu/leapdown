@@ -20,6 +20,10 @@ export default defineConfig({
       // B2B inquiry storage for /api/inquiries (auto-provisioned KV)
       INQUIRIES: bindings.kv(),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
+      // Default notify inbox (override in dashboard if needed)
+      INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),
+      // Set as Worker secrets in Cloudflare dashboard:
+      // INQUIRY_ADMIN_KEY, RESEND_API_KEY
     },
   }),
 });

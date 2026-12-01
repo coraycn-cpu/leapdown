@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import { assertAdminKey, listInquiries } from "@/lib/inquiries";
+
+export const metadata: Metadata = {
+  title: "Inquiry inbox",
+  robots: { index: false, follow: false },
+};
+
+type Props = {
+  searchParams: Promise<{ key?: string }>;
+};
+
+export default async function AdminInquiriesPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const key = params.key || "";
+  const auth = await assertAdminKey(key);
+
+  if (!auth.ok) {
+    return (
+      <main className="mx-auto max-w-xl px-4 py-20">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+          Inquiry inbox
+        </h1>
+        <p className="mt-4 text-[color:var(--ad-muted)]">
+          {auth.status === 503
+            ? "Set the INQUIRY_ADMIN_KEY secret on the Worker, then open this page with ?key=YOUR_KEY."
+            : "Unauthorized. Append a valid ?key= parameter."}
+        </p>
+        <p className="mt-6 text-sm text-[color:var(--ad-muted)]">
+          Example: <code>/admin/inquiries?key=…</code>
+        </p>
+      </main>
+    );
+  }
+
+  const inquiries = await listInquiries(100);
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
+            Private
+          </p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-[color:var(--ad-ink)]">
+            Inquiry inbox
+          </h1>
+          <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
+            {inquiries.length} recent records from Cloudflare KV
+          </p>
+        </div>
+      </div>
+
+      {inquiries.length === 0 ? (
+        <p className="mt-10 rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-8 text-[color:var(--ad-muted)]">
+          No inquiries yet. Submit one via /inquire to verify the pipeline.
+        </p>
+      ) : (
+        <ul className="mt-10 space-y-4">
+          {inquiries.map((item) => (
+            <li
+              key={item.id}
+              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/85 p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-semibold text-[color:var(--ad-ink)]">
+                  {item.id} · {item.company}
+                </p>
+                <p className="text-xs text-[color:var(--ad-muted)]">
+                  {new Date(item.createdAt).toLocaleString("zh-CN", {
+                    timeZone: "Asia/Shanghai",
+                  })}{" "}
+                  (Asia/Shanghai)
+                </p>
+              </div>
+              <dl className="mt-4 grid gap-2 text-sm text-[color:var(--ad-muted)] sm:grid-cols-2">
+                <div>
+                  <dt className="uppercase tracking-[0.12em] text-xs">Contact</dt>
+                  <dd className="text-[color:var(--ad-ink)]">
+                    {item.contactName} ·{" "}
+                    <a className="underline" href={`mailto:${item.email}`}>
+                      {item.email}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="uppercase tracking-[0.12em] text-xs">Market</dt>
+                  <dd className="text-[color:var(--ad-ink)]">{item.country}</dd>
+                </div>
+                <div>
+                  <dt className="uppercase tracking-[0.12em] text-xs">Product</dt>
+                  <dd className="text-[color:var(--ad-ink)]">{item.productInterest}</dd>
+                </div>
+                <div>
+                  <dt className="uppercase tracking-[0.12em] text-xs">MOQ / Fill / Timeline</dt>
+                  <dd className="text-[color:var(--ad-ink)]">
+                    {item.moq || "—"} · {item.fillPreference} · {item.timeline || "—"}
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--ad-ink)]">
+                {item.message}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}

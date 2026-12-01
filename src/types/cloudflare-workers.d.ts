@@ -21,4 +21,7 @@ interface CloudflareEnv {
   INQUIRIES?: KVNamespace;
   ASSETS?: unknown;
   NEXT_PUBLIC_SITE_URL?: string;
+  INQUIRY_NOTIFY_EMAIL?: string;
+  INQUIRY_ADMIN_KEY?: string;
+  RESEND_API_KEY?: string;
 }

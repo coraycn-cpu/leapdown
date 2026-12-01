@@ -1,3 +1,5 @@
+import { siteConfig } from "@/content/site";
+
 export type InquiryInput = {
   company: string;
   contactName: string;
@@ -19,6 +21,11 @@ export type InquiryRecord = Omit<InquiryInput, "website"> & {
 type KvLike = {
   get(key: string): Promise<string | null>;
   put(key: string, value: string): Promise<void>;
+  list?(options?: {
+    prefix?: string;
+    limit?: number;
+    cursor?: string;
+  }): Promise<{ keys: { name: string }[]; list_complete: boolean; cursor?: string }>;
 };
 
 const memoryStore = new Map<string, string>();
@@ -31,18 +38,44 @@ function memoryKv(): KvLike {
     async put(key, value) {
       memoryStore.set(key, value);
     },
+    async list(options) {
+      const prefix = options?.prefix ?? "";
+      const keys = [...memoryStore.keys()]
+        .filter((name) => name.startsWith(prefix))
+        .map((name) => ({ name }));
+      return { keys, list_complete: true };
+    },
   };
 }
 
-async function getInquiryKv(): Promise<KvLike> {
+async function readEnv(): Promise<{
+  INQUIRIES?: KvLike;
+  INQUIRY_ADMIN_KEY?: string;
+  RESEND_API_KEY?: string;
+  INQUIRY_NOTIFY_EMAIL?: string;
+}> {
+  const fromProcess = {
+    INQUIRY_ADMIN_KEY: process.env.INQUIRY_ADMIN_KEY,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    INQUIRY_NOTIFY_EMAIL: process.env.INQUIRY_NOTIFY_EMAIL,
+  };
   try {
     const { env } = await import("cloudflare:workers");
-    if (env.INQUIRIES) {
-      return env.INQUIRIES;
-    }
+    return {
+      INQUIRIES: env.INQUIRIES,
+      INQUIRY_ADMIN_KEY: env.INQUIRY_ADMIN_KEY || fromProcess.INQUIRY_ADMIN_KEY,
+      RESEND_API_KEY: env.RESEND_API_KEY || fromProcess.RESEND_API_KEY,
+      INQUIRY_NOTIFY_EMAIL:
+        env.INQUIRY_NOTIFY_EMAIL || fromProcess.INQUIRY_NOTIFY_EMAIL,
+    };
   } catch {
-    // Running outside workerd (plain Next) or binding not ready.
+    return fromProcess;
   }
+}
+
+async function getInquiryKv(): Promise<KvLike> {
+  const env = await readEnv();
+  if (env.INQUIRIES) return env.INQUIRIES;
   return memoryKv();
 }
 
@@ -51,7 +84,7 @@ function makeId() {
     typeof crypto !== "undefined" && "randomUUID" in crypto
       ? crypto.randomUUID().slice(0, 8)
       : Math.random().toString(16).slice(2, 10);
-  return `AD-${rand.toUpperCase()}`;
+  return `LC-${rand.toUpperCase()}`;
 }
 
 export function validateInquiry(input: InquiryInput) {
@@ -68,10 +101,78 @@ export function validateInquiry(input: InquiryInput) {
   return errors;
 }
 
+export async function assertAdminKey(provided?: string | null) {
+  const env = await readEnv();
+  const expected = env.INQUIRY_ADMIN_KEY?.trim();
+  if (!expected) {
+    return {
+      ok: false as const,
+      status: 503,
+      error: "Inquiry admin key is not configured on this deployment.",
+    };
+  }
+  if (!provided || provided !== expected) {
+    return { ok: false as const, status: 401, error: "Unauthorized." };
+  }
+  return { ok: true as const };
+}
+
+async function notifyEmail(record: InquiryRecord) {
+  const env = await readEnv();
+  const to = env.INQUIRY_NOTIFY_EMAIL?.trim() || siteConfig.email;
+  const apiKey = env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    return { sent: false as const, reason: "RESEND_API_KEY not set" };
+  }
+
+  const subject = `[Leap Clothes] New inquiry ${record.id} — ${record.company}`;
+  const text = [
+    `Inquiry ID: ${record.id}`,
+    `Created: ${record.createdAt}`,
+    `Company: ${record.company}`,
+    `Contact: ${record.contactName}`,
+    `Email: ${record.email}`,
+    `Country: ${record.country}`,
+    `Product: ${record.productInterest}`,
+    `MOQ: ${record.moq || "—"}`,
+    `Fill: ${record.fillPreference}`,
+    `Timeline: ${record.timeline || "—"}`,
+    "",
+    "Message:",
+    record.message,
+  ].join("\n");
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Leap Clothes Inquiries <onboarding@resend.dev>",
+        to: [to],
+        subject,
+        text,
+      }),
+    });
+    if (!response.ok) {
+      const body = await response.text();
+      return { sent: false as const, reason: body.slice(0, 300) };
+    }
+    return { sent: true as const };
+  } catch (error) {
+    return {
+      sent: false as const,
+      reason: error instanceof Error ? error.message : "email failed",
+    };
+  }
+}
+
 export async function createInquiry(input: InquiryInput) {
   if (input.website?.trim()) {
     return {
-      id: `AD-HP-${Date.now().toString(36).toUpperCase()}`,
+      id: `LC-HP-${Date.now().toString(36).toUpperCase()}`,
       createdAt: new Date().toISOString(),
     };
   }
@@ -99,5 +200,53 @@ export async function createInquiry(input: InquiryInput) {
   await kv.put(`inquiry:${record.id}`, JSON.stringify(record));
   await kv.put(`inquiry:latest:${record.createdAt}:${record.id}`, record.id);
 
+  // Best-effort email; never block the buyer response.
+  void notifyEmail(record);
+
   return { id: record.id, createdAt: record.createdAt };
+}
+
+export async function listInquiries(limit = 50) {
+  const kv = await getInquiryKv();
+  if (!kv.list) {
+    return [] as InquiryRecord[];
+  }
+
+  const listed = await kv.list({ prefix: "inquiry:LC-", limit: 200 });
+  const idKeys = listed.keys
+    .map((k) => k.name)
+    .filter((name) => /^inquiry:LC-[A-Z0-9]+$/i.test(name))
+    .slice(0, limit);
+
+  // Also include any AD- leftovers from earlier deploys.
+  const legacy = await kv.list({ prefix: "inquiry:AD-", limit: 50 });
+  const legacyKeys = legacy.keys
+    .map((k) => k.name)
+    .filter((name) => /^inquiry:AD-[A-Z0-9]+$/i.test(name));
+
+  const keys = [...idKeys, ...legacyKeys].slice(0, limit);
+  const records: InquiryRecord[] = [];
+  for (const key of keys) {
+    const raw = await kv.get(key);
+    if (!raw) continue;
+    try {
+      records.push(JSON.parse(raw) as InquiryRecord);
+    } catch {
+      // skip corrupt
+    }
+  }
+
+  records.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  return records;
+}
+
+export async function getInquiry(id: string) {
+  const kv = await getInquiryKv();
+  const raw = await kv.get(`inquiry:${id}`);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as InquiryRecord;
+  } catch {
+    return null;
+  }
 }

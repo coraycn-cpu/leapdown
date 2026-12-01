@@ -26,6 +26,7 @@ export function organizationJsonLd() {
     image: absoluteUrl(siteConfig.images.hero),
     address: {
       "@type": "PostalAddress",
+      streetAddress: siteConfig.address.streetEn,
       addressLocality: siteConfig.address.locality,
       addressRegion: siteConfig.address.region,
       addressCountry: siteConfig.address.country,

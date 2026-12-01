@@ -32,6 +32,14 @@ Set production origin to `https://leapclothes.com` (already wired in `cloudflare
 
 Authenticate with Cloudflare (`npx cf auth login` or API token) before the first deploy.
 
+### Inquiry inbox & email
+
+1. In the Worker settings, add secret **`INQUIRY_ADMIN_KEY`** (long random string).
+2. Optional: add secret **`RESEND_API_KEY`** so new inquiries email **`corayusa@gmail.com`** (`INQUIRY_NOTIFY_EMAIL`).
+3. Open inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
+
+Company / sourcing desk: 东莞市捡麦供应链有限公司 · 东莞市虎门太沙路39号2楼201 · WhatsApp `+8613382382888`.
+
 ## Brand assets
 
 - Logos: `public/brand/`

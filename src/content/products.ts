@@ -21,6 +21,168 @@ export type Product = {
 
 export const products: Product[] = [
   {
+    slug: "neon-crop-bubble",
+    name: "Neon Crop Bubble — Colorblock Duck Down",
+    shortName: "Neon Crop Bubble",
+    fill: "duck",
+    summary:
+      "Cropped Y2K bubble puffer with coral–mint colorblock energy for DTC drops that need scroll-stopping shape, not another black parka.",
+    description:
+      "Built for labels chasing micro-trend velocity: short cropped length, exaggerated loft, and high-chroma panels that photograph hard on mobile. We engineer baffle maps so the bubble silhouette stays round after packing and washing, with optional matte/shine shell mixes per colorway. Ideal for women’s and unisex Gen-Z capsules where silhouette is the hero SKU.",
+    fillPower: "650–700 FP duck down",
+    shell: "High-chroma nylon with optional gloss face",
+    moq: "200 pcs / colorway (pilot from 120)",
+    leadTime: "Samples 10–16 days · Bulk 40–55 days",
+    certifications: ["RDS-ready fill sourcing", "OEKO-TEX fabric options"],
+    useCases: ["Y2K / street capsules", "Influencer drops", "Festival winter merch"],
+    highlights: [
+      "Cropped bubble block with stable loft",
+      "Colorblock panel kits ready for brand palettes",
+      "Mobile-first proportions for social commerce",
+    ],
+    relatedArticleSlugs: [
+      "how-to-choose-fill-power-for-brand-jackets",
+      "private-label-down-outerwear-moq-guide",
+    ],
+    primaryKeyword: "cropped bubble down jacket OEM",
+    image: "/images/product-neon-crop-bubble.jpg",
+  },
+  {
+    slug: "reversible-mirror-shell",
+    name: "Reversible Mirror Shell — Dual-Face Goose Down",
+    shortName: "Reversible Mirror Shell",
+    fill: "goose",
+    summary:
+      "Two jackets in one: metallic mirror face + matte stealth face with goose loft for nightlife and city brands that sell versatility.",
+    description:
+      "Reversible construction with bonded edges, hidden zippers, and balanced fill so neither face looks like a cheap liner. The mirror face uses metallic film nylon; the matte face stays clean for daytime. Strong for brands that want fewer SKUs with higher perceived value and Instagram transformation moments.",
+    fillPower: "700–780 FP goose down",
+    shell: "Metallic film nylon + matte softshell nylon",
+    moq: "180 pcs / colorway",
+    leadTime: "Samples 14–20 days · Bulk 50–65 days",
+    certifications: ["RDS / Downpass pathways", "OEKO-TEX fabric options"],
+    useCases: ["Nightlife fashion", "City evening wear", "Dual-look capsules"],
+    highlights: [
+      "True reversible patterning with clean finish",
+      "Mirror vs matte storytelling for campaigns",
+      "Goose loft without outdoor-extreme bulk",
+    ],
+    relatedArticleSlugs: [
+      "anti-leak-stitching-for-downwear",
+      "rds-vs-downpass-for-apparel-brands",
+    ],
+    primaryKeyword: "reversible down jacket manufacturer",
+    image: "/images/product-reversible-mirror-shell.jpg",
+  },
+  {
+    slug: "oversized-tech-utility",
+    name: "Oversized Tech Utility — Modular Duck Down",
+    shortName: "Oversized Tech Utility",
+    fill: "duck",
+    summary:
+      "Oversized techwear puffer with strap hardware, cargo logic, and acid accents for brands between street and softshell outdoor.",
+    description:
+      "An oversized block with modular webbing, D-rings, and reinforced stress points that still sews like fashion outerwear—not hard mountaineering gear. Duck down keeps cost workable while the silhouette sells the ‘utility fashion’ story. Good bridge SKU for street labels expanding into technical aesthetics.",
+    fillPower: "620–680 FP duck down",
+    shell: "Matte ripstop nylon with reinforced panels",
+    moq: "220 pcs / colorway",
+    leadTime: "Samples 12–18 days · Bulk 45–60 days",
+    certifications: ["RDS-ready fill", "Optional bluesign fabrics"],
+    useCases: ["Techwear street", "Festival utility", "Urban commuting lines"],
+    highlights: [
+      "Hardware-ready patterning without bulk chaos",
+      "Oversized drop-shoulder young fit blocks",
+      "Accent color kits for limited drops",
+    ],
+    relatedArticleSlugs: [
+      "down-jacket-sampling-timeline-for-startups",
+      "anti-leak-stitching-for-downwear",
+    ],
+    primaryKeyword: "techwear down jacket OEM China",
+    image: "/images/product-oversized-tech-utility.jpg",
+  },
+  {
+    slug: "denim-hybrid-trucker",
+    name: "Denim Hybrid Trucker — Quilted Down Body",
+    shortName: "Denim Hybrid Trucker",
+    fill: "hybrid",
+    summary:
+      "Indigo denim trucker attitude with quilted down torso—western-street fusion that stands out from all-nylon catalogs.",
+    description:
+      "Denim yoke and sleeves meet a quilted down body so brands can sell a familiar trucker shape with real winter warmth. Hybrid fill softens wash-care messaging while the denim face carries heritage storytelling. Complex for factories that only do pure nylon puffers—our program is tuned for denim + down junctions, needle choice, and shrink control.",
+    fillPower: "600 FP duck + synthetic assist zones",
+    shell: "Indigo denim + nylon quilt panels",
+    moq: "250 pcs / colorway",
+    leadTime: "Samples 14–22 days · Bulk 50–70 days",
+    certifications: ["RDS-ready duck zones", "OEKO-TEX denim options"],
+    useCases: ["Western-street hybrids", "Fall transitional drops", "Music / tour merch"],
+    highlights: [
+      "Denim–down junction engineering",
+      "Trucker block familiar to fashion buyers",
+      "Hybrid fill for easier care claims",
+    ],
+    relatedArticleSlugs: [
+      "how-to-choose-fill-power-for-brand-jackets",
+      "private-label-down-outerwear-moq-guide",
+    ],
+    primaryKeyword: "denim down jacket manufacturer",
+    image: "/images/product-denim-hybrid-trucker.jpg",
+  },
+  {
+    slug: "pastel-cloud-coat",
+    name: "Pastel Cloud Coat — Longline Duck Down",
+    shortName: "Pastel Cloud Coat",
+    fill: "duck",
+    summary:
+      "Marshmallow longline cloud coat in soft pastels—maximum loft, soft-girl / quiet-luxe youth energy for campaign heroes.",
+    description:
+      "A longer marshmallow silhouette with controlled channel depth so pastel shells don’t show cold spots. Soft handfeel nylons and cream/lilac palettes make this a campaign hero rather than a basic black coat. We tune hem weight and hood volume so the ‘cloud’ look stays intentional on hangers and on body.",
+    fillPower: "680–720 FP duck down",
+    shell: "Soft-touch pastel nylon / recycled options",
+    moq: "180 pcs / colorway",
+    leadTime: "Samples 12–18 days · Bulk 45–60 days",
+    certifications: ["RDS-ready fill", "OEKO-TEX fabric options"],
+    useCases: ["Soft-girl / pastel capsules", "Campaign hero coats", "Gift-season DTC"],
+    highlights: [
+      "Longline cloud proportions with stable loft",
+      "Pastel shell QC for shade consistency",
+      "Campaign-ready hanger presence",
+    ],
+    relatedArticleSlugs: [
+      "how-to-choose-fill-power-for-brand-jackets",
+      "down-jacket-sampling-timeline-for-startups",
+    ],
+    primaryKeyword: "pastel long down coat OEM",
+    image: "/images/product-pastel-cloud-coat.jpg",
+  },
+  {
+    slug: "racing-stripe-bomber",
+    name: "Racing Stripe Bomber — Sport Duck Down",
+    shortName: "Racing Stripe Bomber",
+    fill: "duck",
+    summary:
+      "Short racing-stripe down bomber with neon contrast panels—sport-lifestyle energy without full track-jacket cliché.",
+    description:
+      "Bomber length with diagonal or vertical racing panels, ribbed cuffs/hem options, and duck down warmth for fall–winter sport-lifestyle collections. Patterned for clean stripe alignment across sizes—the usual pain point when fashion brands try racing graphics on puffers. Strong for tennis-adjacent, motorsport-inspired, and campus athletic fashion lines.",
+    fillPower: "620–680 FP duck down",
+    shell: "Matte nylon with high-contrast stripe kits",
+    moq: "240 pcs / colorway",
+    leadTime: "Samples 10–15 days · Bulk 40–55 days",
+    certifications: ["RDS-ready fill", "GRS recycled options"],
+    useCases: ["Sport-lifestyle", "Campus athletic fashion", "Limited racing capsules"],
+    highlights: [
+      "Stripe alignment engineered across sizes",
+      "Bomber block with down warmth",
+      "Fast sample loop for seasonal graphics",
+    ],
+    relatedArticleSlugs: [
+      "down-jacket-sampling-timeline-for-startups",
+      "anti-leak-stitching-for-downwear",
+    ],
+    primaryKeyword: "down bomber jacket OEM",
+    image: "/images/product-racing-stripe-bomber.jpg",
+  },
+  {
     slug: "alpine-city-puffer",
     name: "Alpine City Puffer — Duck Down OEM",
     shortName: "Alpine City Puffer",

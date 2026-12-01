@@ -48,10 +48,18 @@ export function SiteFooter() {
                 {siteConfig.email}
               </a>
             </li>
-            <li>{siteConfig.phone}</li>
             <li>
-              {siteConfig.address.locality}, {siteConfig.address.region}, China
+              <a
+                href={siteConfig.whatsappUrl}
+                className="hover:text-white"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp {siteConfig.whatsapp}
+              </a>
             </li>
+            <li>{siteConfig.address.fullZh}</li>
+            <li className="text-white/55">{siteConfig.legalName}</li>
             <li>
               <a
                 href={siteConfig.url}
