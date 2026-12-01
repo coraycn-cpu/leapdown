@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { assertAdminKey, listInquiries } from "@/lib/inquiries";
+import {
+  assertAdminKey,
+  getEmailConfigStatus,
+  listInquiries,
+} from "@/lib/inquiries";
 
 export const metadata: Metadata = {
   title: "Inquiry inbox",
@@ -33,7 +37,10 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
     );
   }
 
-  const inquiries = await listInquiries(100);
+  const [inquiries, emailConfig] = await Promise.all([
+    listInquiries(100),
+    getEmailConfigStatus(),
+  ]);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
@@ -47,6 +54,23 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
           </h1>
           <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
             {inquiries.length} recent records from Cloudflare KV
+          </p>
+          <p className="mt-3 max-w-2xl text-sm text-[color:var(--ad-muted)]">
+            Email config: Account ID{" "}
+            {emailConfig.accountIdValid
+              ? "OK"
+              : emailConfig.accountIdHint === "looks-like-email"
+                ? "INVALID (email filled in — need 32-char hex)"
+                : emailConfig.hasAccountId
+                  ? "INVALID format"
+                  : "missing"}
+            {" · "}Token {emailConfig.hasEmailToken ? "set" : "missing"}
+            {" · "}Notify {emailConfig.notifyEmail}
+            {" · "}From {emailConfig.fromEmail}
+          </p>
+          <p className="mt-1 text-xs text-[color:var(--ad-muted)]">
+            Diagnose:{" "}
+            <code>/api/inquiries/email-status?key=…</code> (GET config / POST send test)
           </p>
         </div>
       </div>
@@ -109,6 +133,20 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
                     </li>
                   ))}
                 </ul>
+              ) : null}
+              {item.emailNotify ? (
+                <p
+                  className={`mt-3 text-xs ${
+                    item.emailNotify.sent
+                      ? "text-[color:var(--ad-teal)]"
+                      : "text-red-700"
+                  }`}
+                >
+                  Email:{" "}
+                  {item.emailNotify.sent
+                    ? `sent via ${item.emailNotify.via || "unknown"}`
+                    : `failed — ${item.emailNotify.reason || "unknown error"}`}
+                </p>
               ) : null}
             </li>
           ))}

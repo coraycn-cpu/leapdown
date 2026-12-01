@@ -21,11 +21,24 @@ export type InquiryInput = {
   attachments?: InquiryAttachment[];
 };
 
+export type EmailNotifyResult = {
+  sent: boolean;
+  via?: string;
+  id?: string;
+  reason?: string;
+  checkedAt: string;
+};
+
 export type InquiryRecord = Omit<InquiryInput, "website"> & {
   id: string;
   createdAt: string;
   attachments: InquiryAttachment[];
+  emailNotify?: EmailNotifyResult;
 };
+
+function isCloudflareAccountId(value: string) {
+  return /^[a-f0-9]{32}$/i.test(value.trim());
+}
 
 type KvLike = {
   get(key: string): Promise<string | null>;
@@ -104,16 +117,20 @@ async function readEnv(): Promise<{
   };
   try {
     const { env } = await import("cloudflare:workers");
+    const workerEnv = env as CloudflareEnv;
     return {
-      INQUIRIES: env.INQUIRIES,
-      INQUIRY_EMAIL: env.INQUIRY_EMAIL,
-      INQUIRY_ADMIN_KEY: env.INQUIRY_ADMIN_KEY || fromProcess.INQUIRY_ADMIN_KEY,
-      RESEND_API_KEY: env.RESEND_API_KEY || fromProcess.RESEND_API_KEY,
+      INQUIRIES: workerEnv.INQUIRIES,
+      INQUIRY_EMAIL: workerEnv.INQUIRY_EMAIL,
+      INQUIRY_ADMIN_KEY:
+        workerEnv.INQUIRY_ADMIN_KEY || fromProcess.INQUIRY_ADMIN_KEY,
+      RESEND_API_KEY: workerEnv.RESEND_API_KEY || fromProcess.RESEND_API_KEY,
       INQUIRY_NOTIFY_EMAIL:
-        env.INQUIRY_NOTIFY_EMAIL || fromProcess.INQUIRY_NOTIFY_EMAIL,
-      INQUIRY_FROM_EMAIL: env.INQUIRY_FROM_EMAIL || fromProcess.INQUIRY_FROM_EMAIL,
-      CF_ACCOUNT_ID: env.CF_ACCOUNT_ID || fromProcess.CF_ACCOUNT_ID,
-      CF_EMAIL_API_TOKEN: env.CF_EMAIL_API_TOKEN || fromProcess.CF_EMAIL_API_TOKEN,
+        workerEnv.INQUIRY_NOTIFY_EMAIL || fromProcess.INQUIRY_NOTIFY_EMAIL,
+      INQUIRY_FROM_EMAIL:
+        workerEnv.INQUIRY_FROM_EMAIL || fromProcess.INQUIRY_FROM_EMAIL,
+      CF_ACCOUNT_ID: workerEnv.CF_ACCOUNT_ID || fromProcess.CF_ACCOUNT_ID,
+      CF_EMAIL_API_TOKEN:
+        workerEnv.CF_EMAIL_API_TOKEN || fromProcess.CF_EMAIL_API_TOKEN,
     };
   } catch {
     return fromProcess;
@@ -314,6 +331,13 @@ async function notifyEmail(record: InquiryRecord) {
   // Prefer this for Git-connected Workers — no send_email binding required.
   const accountId = env.CF_ACCOUNT_ID?.trim();
   const cfToken = env.CF_EMAIL_API_TOKEN?.trim();
+  if (accountId && !isCloudflareAccountId(accountId)) {
+    return {
+      sent: false as const,
+      reason:
+        "CF_ACCOUNT_ID must be the 32-char hex Account ID from the Cloudflare dashboard sidebar — not an email address",
+    };
+  }
   if (accountId && cfToken) {
     try {
       const response = await fetch(
@@ -471,9 +495,72 @@ export async function createInquiry(
   await kv.put(`inquiry:${record.id}`, JSON.stringify(record));
   await kv.put(`inquiry:latest:${record.createdAt}:${record.id}`, record.id);
 
-  void notifyEmail(record);
+  const notify = await notifyEmail(record);
+  const withNotify: InquiryRecord = {
+    ...record,
+    emailNotify: {
+      sent: notify.sent,
+      via: "via" in notify ? notify.via : undefined,
+      id: "id" in notify ? notify.id : undefined,
+      reason: "reason" in notify ? notify.reason : undefined,
+      checkedAt: new Date().toISOString(),
+    },
+  };
+  await kv.put(`inquiry:${record.id}`, JSON.stringify(withNotify));
 
-  return { id: record.id, createdAt: record.createdAt };
+  return {
+    id: record.id,
+    createdAt: record.createdAt,
+    emailNotify: withNotify.emailNotify,
+  };
+}
+
+export async function getEmailConfigStatus() {
+  const env = await readEnv();
+  const accountId = env.CF_ACCOUNT_ID?.trim() || "";
+  return {
+    hasAccountId: Boolean(accountId),
+    accountIdValid: accountId ? isCloudflareAccountId(accountId) : false,
+    accountIdHint: accountId
+      ? accountId.includes("@")
+        ? "looks-like-email"
+        : `${accountId.slice(0, 4)}…${accountId.slice(-4)}`
+      : "missing",
+    hasEmailToken: Boolean(env.CF_EMAIL_API_TOKEN?.trim()),
+    notifyEmail: env.INQUIRY_NOTIFY_EMAIL?.trim() || "corayusa@gmail.com",
+    fromEmail: env.INQUIRY_FROM_EMAIL?.trim() || "welcome@leapclothes.com",
+    hasSendEmailBinding: Boolean(env.INQUIRY_EMAIL?.send),
+    hasResend: Boolean(env.RESEND_API_KEY?.trim()),
+  };
+}
+
+export async function sendEmailDiagnostics() {
+  const probe: InquiryRecord = {
+    id: `LC-DIAG-${Date.now().toString(36).toUpperCase()}`,
+    createdAt: new Date().toISOString(),
+    company: "Email diagnostic",
+    contactName: "Leap Clothes System",
+    email: "noreply-diagnostic@leapclothes.com",
+    country: "",
+    productInterest: "Email pipeline check",
+    moq: "",
+    fillPreference: "Undecided",
+    message:
+      "This is an automated Cloudflare Email Sending diagnostic from leapclothes.com. Safe to ignore.",
+    timeline: "",
+    attachments: [],
+  };
+  const notify = await notifyEmail(probe);
+  return {
+    config: await getEmailConfigStatus(),
+    notify: {
+      sent: notify.sent,
+      via: "via" in notify ? notify.via : undefined,
+      id: "id" in notify ? notify.id : undefined,
+      reason: "reason" in notify ? notify.reason : undefined,
+      checkedAt: new Date().toISOString(),
+    } satisfies EmailNotifyResult,
+  };
 }
 
 export async function listInquiries(limit = 50) {

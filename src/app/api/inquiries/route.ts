@@ -109,5 +109,6 @@ export async function POST(request: Request) {
     ok: true,
     id: result.id,
     createdAt: result.createdAt,
+    emailNotify: "emailNotify" in result ? result.emailNotify : undefined,
   });
 }

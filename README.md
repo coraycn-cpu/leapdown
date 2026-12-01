@@ -51,6 +51,13 @@ Dashboard variables:
 
 Inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
 
+Email diagnostics (admin key required):
+
+- `GET /api/inquiries/email-status?key=YOUR_KEY` — config check (Account ID format, token present)
+- `POST /api/inquiries/email-status?key=YOUR_KEY` — send a test email and return the Cloudflare error if any
+
+`CF_ACCOUNT_ID` must be the 32-character hex Account ID from the Cloudflare sidebar — never an email address.
+
 Company / sourcing desk: 东莞市捡麦供应链有限公司 · 东莞市虎门太沙路39号2楼201 · Yam · WhatsApp `+8613392382888`.
 
 ## Brand assets

@@ -34,10 +34,6 @@ interface SendEmail {
   }): Promise<{ messageId: string }>;
 }
 
-declare module "cloudflare:workers" {
-  export const env: CloudflareEnv;
-}
-
 interface CloudflareEnv {
   INQUIRIES?: KVNamespace;
   INQUIRY_EMAIL?: SendEmail;
@@ -49,4 +45,11 @@ interface CloudflareEnv {
   RESEND_API_KEY?: string;
   CF_ACCOUNT_ID?: string;
   CF_EMAIL_API_TOKEN?: string;
+}
+
+// vinext / workers-types may expose `Env`; keep both aligned.
+interface Env extends CloudflareEnv {}
+
+declare module "cloudflare:workers" {
+  export const env: CloudflareEnv;
 }
