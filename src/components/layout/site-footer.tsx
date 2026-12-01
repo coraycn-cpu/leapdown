@@ -1,0 +1,63 @@
+import Link from "next/link";
+import { siteConfig } from "@/content/site";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-auto border-t border-[color:var(--ad-line)] bg-[color:var(--ad-ink)] text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="font-[family-name:var(--font-display)] text-xl tracking-[0.16em]">
+            {siteConfig.name}
+          </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
+            OEM & ODM duck and goose down jackets for international clothing
+            brands. Built in China. Specified for your market.
+          </p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">
+            Explore
+          </p>
+          <ul className="mt-4 space-y-2 text-sm text-white/80">
+            {siteConfig.nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/inquire" className="hover:text-white">
+                Inquire
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">
+            Sourcing desk
+          </p>
+          <ul className="mt-4 space-y-2 text-sm text-white/80">
+            <li>
+              <a href={`mailto:${siteConfig.email}`} className="hover:text-white">
+                {siteConfig.email}
+              </a>
+            </li>
+            <li>{siteConfig.phone}</li>
+            <li>
+              {siteConfig.address.locality}, {siteConfig.address.region}, China
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.legalName}
+          </p>
+          <p>Deployed for Cloudflare Workers · SEO / GEO / AEO ready</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
