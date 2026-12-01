@@ -27,7 +27,7 @@ export default function HomePage() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(20,40,74,0.88)_0%,rgba(20,40,74,0.55)_48%,rgba(20,40,74,0.25)_100%)]" />
-        <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-24">
+        <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end px-4 pb-28 pt-28 sm:px-6 sm:pb-24">
           <p className="animate-rise text-xs font-semibold tracking-[0.28em] text-[color:var(--ad-mint)] uppercase">
             {siteConfig.chineseName} · leapclothes.com
           </p>

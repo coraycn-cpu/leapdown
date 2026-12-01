@@ -26,7 +26,7 @@ export default async function InquirePage({ searchParams }: Props) {
       <PageHero
         eyebrow="Inquiry system"
         title="Tell us what you need manufactured"
-        description="Share company details and a short brief. We store inquiries on Cloudflare KV in production and reply with feasibility, timing, and sampling next steps."
+        description="Share your name, work email, and a short project brief. Optional design drafts help us quote faster. Yam usually replies within one business day."
       />
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
         <div className="media-frame order-2 aspect-[16/10] max-h-[280px] sm:aspect-[4/5] sm:max-h-[420px] lg:order-1 lg:max-h-[680px]">

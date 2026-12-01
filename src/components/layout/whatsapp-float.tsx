@@ -13,9 +13,9 @@ export function WhatsappFloat() {
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
       title="WhatsApp"
-      className="fixed right-4 bottom-4 z-50 inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgba(37,211,102,0.95)] transition hover:scale-105 hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:right-5 sm:bottom-5"
+      className="fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgba(37,211,102,0.95)] transition hover:scale-105 hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:right-5 sm:bottom-5 sm:size-14"
     >
-      <WhatsappIcon className="size-7" />
+      <WhatsappIcon className="size-6 sm:size-7" />
     </a>
   );
 }
