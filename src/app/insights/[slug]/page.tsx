@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -9,7 +10,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
-import { articles, getArticle } from "@/content/articles";
+import {
+  articleSeriesMeta,
+  articles,
+  getArticle,
+} from "@/content/articles";
 import { products } from "@/content/products";
 import {
   absoluteUrl,
@@ -31,6 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
+  const ogImage = article.coverImage
+    ? absoluteUrl(article.coverImage)
+    : undefined;
   return {
     title: article.title,
     description: article.excerpt,
@@ -43,6 +51,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: absoluteUrl(`/insights/${article.slug}`),
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
+      images: ogImage ? [{ url: ogImage }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images: ogImage ? [ogImage] : undefined,
     },
   };
 }
@@ -66,6 +81,7 @@ export default async function InsightDetailPage({ params }: Props) {
             path: `/insights/${article.slug}`,
             publishedAt: article.publishedAt,
             updatedAt: article.updatedAt,
+            image: article.coverImage,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
@@ -80,6 +96,9 @@ export default async function InsightDetailPage({ params }: Props) {
         <header className="border-b border-[color:var(--ad-line)] bg-[linear-gradient(180deg,#eef3f7,#f7fafc)]">
           <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
             <p className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">
+              {article.series
+                ? `${articleSeriesMeta[article.series].title} · `
+                : ""}
               {article.tags.join(" · ")} · Updated {article.updatedAt}
             </p>
             <h1 className="mt-4 font-[family-name:var(--font-display)] text-4xl leading-tight text-[color:var(--ad-ink)] sm:text-5xl">
@@ -95,6 +114,18 @@ export default async function InsightDetailPage({ params }: Props) {
         </header>
 
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+          {article.coverImage ? (
+            <div className="media-frame aspect-[16/9] mb-10 overflow-hidden">
+              <Image
+                src={article.coverImage}
+                alt={article.coverAlt || article.title}
+                width={1200}
+                height={675}
+                className="h-full w-full object-cover"
+                priority
+              />
+            </div>
+          ) : null}
           {article.sections.map((section) => (
             <section key={section.heading} className="mb-10">
               <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">

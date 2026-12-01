@@ -2,7 +2,12 @@ export type ArticleTag =
   | "certification"
   | "materials"
   | "process"
-  | "sourcing";
+  | "sourcing"
+  | "care";
+
+export type ArticleSeries =
+  | "down-grades"
+  | "process-problems";
 
 export type ArticleSection = {
   heading: string;
@@ -18,11 +23,30 @@ export type Article = {
   updatedAt: string;
   readingMinutes: number;
   tags: ArticleTag[];
+  series?: ArticleSeries;
+  coverImage?: string;
+  coverAlt?: string;
   primaryKeyword: string;
   secondaryKeywords: string[];
   relatedProductSlugs: string[];
   sections: ArticleSection[];
   faqs: { question: string; answer: string }[];
+};
+
+export const articleSeriesMeta: Record<
+  ArticleSeries,
+  { title: string; description: string }
+> = {
+  "down-grades": {
+    title: "Down & goose down grades",
+    description:
+      "Fill power, duck vs goose, down content ratios, and lab cleanliness metrics explained for apparel brands.",
+  },
+  "process-problems": {
+    title: "Construction, defects & care fixes",
+    description:
+      "Baffle methods, leakage, cold spots, and wash/loft recovery—factory causes and practical brand fixes.",
+  },
 };
 
 export const articles: Article[] = [
@@ -613,6 +637,508 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "duck-vs-goose-down-grades-for-apparel-brands",
+    title: "Duck vs Goose Down Grades for Apparel Brands",
+    excerpt:
+      "A clear grading primer on duck and goose down clusters, odor risk, loft potential, and when each fill fits a brand’s price ladder.",
+    answerLead:
+      "Goose down usually offers larger clusters and higher fill-power potential; duck down is more cost-stable for first collections. Grade quality by cluster integrity, down content, cleanliness, and fill power together—not by the word “goose” alone.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 8,
+    tags: ["materials", "sourcing"],
+    series: "down-grades",
+    coverImage: "/images/article-duck-vs-goose-down-grades.jpg",
+    coverAlt: "Close-up of white down clusters on a cool studio surface",
+    primaryKeyword: "duck vs goose down grades",
+    secondaryKeywords: [
+      "goose down vs duck down brands",
+      "down cluster size apparel",
+      "OEM down fill selection",
+    ],
+    relatedProductSlugs: ["alpine-city-puffer", "nordic-expedition-parka"],
+    sections: [
+      {
+        heading: "What “grade” really means in commercial down",
+        body: [
+          "In OEM conversations, “grade” is a bundle of measurable traits: species (duck/goose), down content percentage, fill power, and cleanliness indicators. Marketing adjectives without these numbers are not a grade.",
+          "Ask suppliers for a lot sheet that lists species, down %, FP, oxygen number / turbidity where available, and any RDS or Downpass pathway tied to that lot.",
+        ],
+      },
+      {
+        heading: "Duck down: strengths for emerging brands",
+        body: [
+          "Duck down is widely available and usually cheaper per gram of usable loft for city and fashion capsules.",
+          "Smell risk is more common with poorly washed duck lots. Cleanliness specs and a wash/loft recovery note matter as much as fill power.",
+          "For DTC lifestyle jackets, well-washed 620–700 FP duck often outperforms underfilled “premium goose” quotes.",
+        ],
+      },
+      {
+        heading: "Goose down: when the upgrade pays off",
+        body: [
+          "Goose clusters tend to be larger, supporting higher FP ranges and a lighter handfeel at the same warmth target.",
+          "Use goose when retail price, brand story, and cold-climate positioning justify the cost delta—expedition parkas, premium travel shells, hero campaign coats.",
+          "Verify species authenticity and lot traceability; mixed or mislabeled lots destroy margin and trust.",
+        ],
+      },
+      {
+        heading: "How Leap Clothes briefs duck vs goose for brands",
+        body: [
+          "We map species to retail architecture first, then propose fill weight and baffle maps that actually use the loft you buy.",
+          "Pilot runs can start on duck with an optional goose upgrade path for season two without redesigning the entire block.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is goose always warmer than duck?",
+        answer:
+          "Not automatically. Warmth depends on fill weight, baffle design, shell, and coverage. Goose often wins on loft-per-gram, but a heavier duck fill can feel warmer in a fashion cut.",
+      },
+      {
+        question: "Can I mix duck and goose in one collection?",
+        answer:
+          "Yes. Many brands keep entry styles on duck and hero styles on goose. Keep hangtags and product pages explicit so retail staff are not confused.",
+      },
+    ],
+  },
+  {
+    slug: "fill-power-grades-explained-550-to-900",
+    title: "Fill Power Grades Explained: 550 to 900+",
+    excerpt:
+      "Decode 550–900+ fill power grades for brand jackets—what each band means for loft, cost, packability, and hangtag claims.",
+    answerLead:
+      "Fill power grades describe loft volume per ounce of down. Most lifestyle brands live in 620–750 FP; 800+ is for premium light-and-lofty stories. Always pair FP with fill weight and construction—FP alone does not equal warmth.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 7,
+    tags: ["materials", "sourcing"],
+    series: "down-grades",
+    coverImage: "/images/article-fill-power-grades.jpg",
+    coverAlt: "Lofted white down clusters expanding in soft studio light",
+    primaryKeyword: "fill power grades explained",
+    secondaryKeywords: [
+      "650 fill power vs 800",
+      "down jacket fill power chart",
+      "fill power for brand OEM",
+    ],
+    relatedProductSlugs: [
+      "featherlight-packable",
+      "alpine-city-puffer",
+      "nordic-expedition-parka",
+    ],
+    sections: [
+      {
+        heading: "Practical FP bands for apparel brands",
+        body: [
+          "550–600 FP: entry / promotional layers; acceptable if fill weight and price are honest.",
+          "620–700 FP: the workhorse band for fashion and city puffers—best balance of cost and loft.",
+          "750–800 FP: premium outdoor-leaning and packable heroes.",
+          "850–900+ FP: specialty ultra-light claims; expect tighter supply and higher QC scrutiny.",
+        ],
+      },
+      {
+        heading: "Common hangtag mistakes",
+        body: [
+          "Publishing FP without fill weight invites returns when customers expect expedition warmth from a fashion fill.",
+          "Mixing lot FPs inside one style without a tolerance window creates shade and loft inconsistency across sizes.",
+          "Claiming “900 FP feel” on a sewn-through fashion baffle wastes the material—construction must match the grade.",
+        ],
+      },
+      {
+        heading: "How to lock an FP grade with your OEM",
+        body: [
+          "Specify target FP, acceptable tolerance, species, and down content on the BOM.",
+          "Require retained samples from the bulk lot and a written substitution rule if a lot fails incoming check.",
+          "Test wash recovery on the chosen grade before printing care labels for your key markets.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does higher FP always cost more?",
+        answer:
+          "Usually yes per kilogram, but a higher-FP jacket can use less fill weight for the same loft target. Model total BOM cost, not only the FP sticker.",
+      },
+      {
+        question: "Which FP should a first DTC collection use?",
+        answer:
+          "Most first collections should start at 650–700 FP duck unless the brand story and retail price clearly support goose 750+.",
+      },
+    ],
+  },
+  {
+    slug: "down-content-ratio-80-20-vs-90-10",
+    title: "Down Content Ratio: 80/20 vs 90/10 for Brands",
+    excerpt:
+      "Understand 80/20, 90/10, and higher down-to-feather ratios—how content percentage changes handfeel, leakage risk, and OEM pricing.",
+    answerLead:
+      "Down content (for example 80/20 or 90/10) is the percentage of down clusters versus feather in the fill blend. Higher down content usually feels loftier and cleaner in baffles, but costs more and still needs solid anti-leak construction.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 7,
+    tags: ["materials", "process"],
+    series: "down-grades",
+    coverImage: "/images/article-down-content-ratio.jpg",
+    coverAlt: "Lab dishes comparing fluffy down clusters and feather mix",
+    primaryKeyword: "down content 80/20 vs 90/10",
+    secondaryKeywords: [
+      "down to feather ratio jackets",
+      "90 percent down fill meaning",
+      "OEM down content specification",
+    ],
+    relatedProductSlugs: ["pastel-cloud-coat", "atelier-quilted-liner"],
+    sections: [
+      {
+        heading: "Reading the ratio on a tech pack",
+        body: [
+          "80/20 means roughly 80% down clusters and 20% feather (by the test method your contract cites). 90/10 raises cluster share.",
+          "Always name the test method and tolerance on the PO. “About 90% down” is not enforceable.",
+        ],
+      },
+      {
+        heading: "How ratio shows up in the finished jacket",
+        body: [
+          "Higher feather share can add slight shaft feel, more puncture risk at needle holes, and a flatter look in narrow channels.",
+          "Higher down share supports soft handfeel and loft—especially visible in wide baffles and longline coats.",
+          "Ratio does not replace fill power or fill weight; the three specs work together.",
+        ],
+      },
+      {
+        heading: "Brand recommendations by product type",
+        body: [
+          "Fashion crop / city puffer: 80/20 or 85/15 is often the sweet spot.",
+          "Premium campaign coats and packables: 90/10 when retail can carry it.",
+          "Budget capsules: be honest with 70/30–80/20 and invest in clean sewing and lining so the jacket still looks intentional.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is 90/10 always better than 80/20?",
+        answer:
+          "Better for loft and soft handfeel if construction is equal—but not automatically “better value.” Many 80/20 jackets with smart baffle maps outperform poorly filled 90/10 samples.",
+      },
+      {
+        question: "Can feather content cause more leakage?",
+        answer:
+          "Feather shafts can increase puncture risk. Pair higher-feather blends with calendered or coated shells, tape where needed, and disciplined needle control.",
+      },
+    ],
+  },
+  {
+    slug: "down-cleanliness-oxygen-number-turbidity",
+    title: "Down Cleanliness: Oxygen Number & Turbidity",
+    excerpt:
+      "Learn the lab metrics behind clean down—oxygen number, turbidity, odor—and how brands should put them into OEM contracts.",
+    answerLead:
+      "Cleanliness metrics tell you whether down was washed and processed well enough for apparel. Oxygen number and turbidity are common lab indicators; low odor and stable loft after wash are the consumer-facing outcomes. Put thresholds in the contract, not only in a marketing slide.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 8,
+    tags: ["materials", "certification"],
+    series: "down-grades",
+    coverImage: "/images/article-down-cleanliness-tests.jpg",
+    coverAlt: "Glass beaker and washed down on a stainless QC tray",
+    primaryKeyword: "down oxygen number turbidity",
+    secondaryKeywords: [
+      "clean down for jackets",
+      "down odor OEM quality",
+      "apparel down lab tests",
+    ],
+    relatedProductSlugs: ["alpine-city-puffer", "featherlight-packable"],
+    sections: [
+      {
+        heading: "Why cleanliness belongs in the BOM",
+        body: [
+          "Dirty or poorly rinsed down creates odor complaints, yellowing risk, and customer returns that no hangtag can fix.",
+          "Certification (RDS/Downpass) covers welfare and traceability pathways; cleanliness still needs its own lab checks per lot.",
+        ],
+      },
+      {
+        heading: "Oxygen number and turbidity in plain language",
+        body: [
+          "Oxygen number relates to residual organic impurities after washing—lower is generally cleaner for apparel use (confirm the method your lab uses).",
+          "Turbidity looks at how cloudy a rinse extract appears—another window into residual soil.",
+          "Ask your OEM which accredited lab and method they use, and keep the same method across seasons for comparable lots.",
+        ],
+      },
+      {
+        heading: "Brand acceptance checklist",
+        body: [
+          "Define max oxygen number / min turbidity (or the thresholds your market retailers require).",
+          "Require lot IDs on cartons and retained down samples for dispute resolution.",
+          "Smell-check steam-pressed panels during PP sample—not only raw down bags.",
+          "Align care-label chemistry with the wash process used on bulk down.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "If down is RDS, is it automatically clean enough?",
+        answer:
+          "No. RDS addresses responsible sourcing and chain of custody. Cleanliness and odor still need process control and lab verification.",
+      },
+      {
+        question: "What should I do if bulk smells after opening cartons?",
+        answer:
+          "Stop sewing, quarantine the lot, compare against retained sample and lab report, and escalate substitution before more cut panels are filled.",
+      },
+    ],
+  },
+  {
+    slug: "sewn-through-vs-box-baffle-down-construction",
+    title: "Sewn-Through vs Box Baffle Construction",
+    excerpt:
+      "Compare sewn-through, channel, and box-baffle down constructions—cost, cold spots, silhouette, and when each process fits a brand SKU.",
+    answerLead:
+      "Sewn-through quilting is faster and cheaper but creates stitch-line cold bridges; box baffles cost more and reduce cold spots for serious warmth. Choose construction from the product’s climate claim and retail price—not from a generic “premium” label.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 8,
+    tags: ["process", "materials"],
+    series: "process-problems",
+    coverImage: "/images/article-baffle-construction.jpg",
+    coverAlt: "Detail of quilted down jacket baffles on a workshop table",
+    primaryKeyword: "sewn-through vs box baffle",
+    secondaryKeywords: [
+      "down jacket baffle construction",
+      "box baffle OEM",
+      "quilted down cold spots",
+    ],
+    relatedProductSlugs: [
+      "nordic-expedition-parka",
+      "oversized-tech-utility",
+      "neon-crop-bubble",
+    ],
+    sections: [
+      {
+        heading: "Sewn-through / channel quilting",
+        body: [
+          "Face and lining are stitched together, forming channels. It is efficient for fashion crops, bombers, and mid-weight city styles.",
+          "Expect visible quilt lines and some heat loss at stitch rows. Manage with channel width, fill weight, and denser shell fabrics.",
+        ],
+      },
+      {
+        heading: "Box baffle and hybrid maps",
+        body: [
+          "Box baffles create three-dimensional chambers that keep down lofted away from stitch bridges—better for cold-weather claims.",
+          "Hybrids (baffle body + sewn-through sleeves/hood) control cost while protecting the core.",
+          "More pattern pieces and sewing minutes mean higher MOQ sensitivity—brief this early.",
+        ],
+      },
+      {
+        heading: "Process controls that prevent returns",
+        body: [
+          "Lock channel width and fill grams per chamber on the size chart—not a single jacket average only.",
+          "Train operators on fill nozzles and weighing; rework after close is expensive.",
+          "Proto in the actual construction you will bulk—switching from sewn-through sample to box-baffle bulk changes fit and cost overnight.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a fashion bubble jacket use box baffles?",
+        answer:
+          "Yes, but many fashion bubbles intentionally use sewn-through channels for the rounded look. Use baffles when warmth and loft retention are the priority.",
+      },
+      {
+        question: "Which construction leaks less?",
+        answer:
+          "Leakage depends more on fabric, needle, and seam finishing than baffle type. Both constructions need anti-leak discipline.",
+      },
+    ],
+  },
+  {
+    slug: "down-leakage-causes-and-factory-fixes",
+    title: "Down Leakage: Causes and Factory Fixes",
+    excerpt:
+      "Why down escapes at seams and needle holes—and the practical OEM fixes brands should demand before bulk.",
+    answerLead:
+      "Down leakage usually comes from fabric porosity, needle damage, seam type, and aggressive fill pressure—not “bad luck.” Fix it with fabric selection, needle/SPI control, seam sealing or tape where needed, and QC light-box checks before shipment.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 8,
+    tags: ["process", "sourcing"],
+    series: "process-problems",
+    coverImage: "/images/article-down-leakage-fixes.jpg",
+    coverAlt: "QC close-up of down fibers near a jacket stitch line",
+    primaryKeyword: "down leakage causes and fixes",
+    secondaryKeywords: [
+      "anti leak down jacket factory",
+      "down escaping seams",
+      "OEM down proof fabric",
+    ],
+    relatedProductSlugs: [
+      "reversible-mirror-shell",
+      "alpine-city-puffer",
+      "racing-stripe-bomber",
+    ],
+    sections: [
+      {
+        heading: "Root causes factories see every season",
+        body: [
+          "Shell or lining not truly down-proof under the chosen needle size.",
+          "Overly dense stitching or wrong needle point creating micro-perforations.",
+          "High fill pressure forcing clusters through weak points at corners and pocket bags.",
+          "Secondary operations (logo embroidery, eyelets) punched after fill without reinforcement.",
+        ],
+      },
+      {
+        heading: "Process fixes that actually stick",
+        body: [
+          "Approve fabric with a down-proof test relevant to your construction—not only a supplier claim.",
+          "Standardize needle type, SPI, and presser-foot pressure; re-train when operators change.",
+          "Use seam tape, binding, or hot-melt edge finishing on critical stress seams when the style needs it.",
+          "Fill in controlled doses; avoid “stuff then beat” methods that drive fibers into holes.",
+        ],
+      },
+      {
+        heading: "Brand-side acceptance tests",
+        body: [
+          "Light-box or dark-room fiber check on PP and bulk audits.",
+          "Tumble or wear simulation on hero sizes before green-light.",
+          "Define a maximum visible fiber count per panel for AQL conversations—subjective “looks fine” fails at scale.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a little leakage normal?",
+        answer:
+          "Occasional fibers can appear on any down garment, but continuous leakage at seams is a defect. Set an explicit tolerance with your OEM.",
+      },
+      {
+        question: "Will thicker fabric always stop leaks?",
+        answer:
+          "Not if needle damage or open weaves remain. Calendering, coating, and sewing method matter as much as GSM.",
+      },
+    ],
+  },
+  {
+    slug: "cold-spots-and-uneven-loft-in-down-jackets",
+    title: "Cold Spots & Uneven Loft in Down Jackets",
+    excerpt:
+      "Diagnose flat baffles and cold spots—fill distribution, chamber design, migration—and how brands and factories correct them.",
+    answerLead:
+      "Cold spots appear when chambers are underfilled, down migrates, or stitch bridges crush loft. Fix with chamber-level fill weights, smarter baffle maps, migration barriers, and inline weighing—not by simply “adding more down” at the end.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 7,
+    tags: ["process", "materials"],
+    series: "process-problems",
+    coverImage: "/images/article-cold-spots-uneven-loft.jpg",
+    coverAlt: "Puffer jacket laid flat showing uneven baffle loft",
+    primaryKeyword: "down jacket cold spots uneven loft",
+    secondaryKeywords: [
+      "uneven down fill OEM",
+      "baffle underfilled jacket",
+      "down migration fix",
+    ],
+    relatedProductSlugs: ["pastel-cloud-coat", "nordic-expedition-parka"],
+    sections: [
+      {
+        heading: "How uneven loft happens",
+        body: [
+          "Operators fill by eye instead of grams-per-chamber charts.",
+          "Long vertical channels let down drop with wear and packing.",
+          "Tight sewn-through lines compress loft exactly where customers feel wind.",
+          "Size grading changes chamber volume but fill weights stay copied from M.",
+        ],
+      },
+      {
+        heading: "Factory corrections",
+        body: [
+          "Publish a fill map per size; weigh chambers or zone groups during sewing.",
+          "Add internal walls, mesh barriers, or shorter channels where migration shows in wear tests.",
+          "Balance shoulder, chest, and hem zones—fashion crops often starve the upper chest.",
+          "Inspect finished goods on a form under consistent light before packing.",
+        ],
+      },
+      {
+        heading: "What brands should put in the tech pack",
+        body: [
+          "Target loft look (photo references) plus numeric fill weights.",
+          "Packing method: vacuum vs gently compressed—over-vacuuming creates temporary flat panels and support tickets.",
+          "A “revive loft” steam/tumble note for warehouse and retail staff.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can steaming fix a permanently underfilled baffle?",
+        answer:
+          "Steaming helps loft recovery after compression, but it cannot create clusters that were never filled. Underfill needs rework or remake.",
+      },
+      {
+        question: "Do box baffles eliminate cold spots?",
+        answer:
+          "They reduce stitch-line bridges, but poor fill distribution can still leave empty corners. Process control remains essential.",
+      },
+    ],
+  },
+  {
+    slug: "washing-clumping-and-loft-recovery-for-downwear",
+    title: "Washing, Clumping & Loft Recovery for Downwear",
+    excerpt:
+      "Everyday care problems—clumping after wash, flat loft, odor—and the process + care-label fixes brands should ship with every style.",
+    answerLead:
+      "Clumping after wash is usually residual detergent, insufficient rinse, or incomplete drying—not “destroyed down.” Brands should pair factory wash testing with clear care labels: gentle cycle, low heat or air-dry with tennis balls / dryer balls, and full dry before storage.",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 7,
+    tags: ["care", "process"],
+    series: "process-problems",
+    coverImage: "/images/article-wash-loft-recovery.jpg",
+    coverAlt: "Cream down jacket air-drying beside a bright window",
+    primaryKeyword: "down jacket washing clumping loft recovery",
+    secondaryKeywords: [
+      "how to fix clumped down jacket",
+      "down loft recovery after wash",
+      "OEM down care label",
+    ],
+    relatedProductSlugs: ["featherlight-packable", "atelier-quilted-liner"],
+    sections: [
+      {
+        heading: "Problems customers hit after laundry day",
+        body: [
+          "Wet clumps that stay dense if the dryer stops early.",
+          "Soap residue that stiffens baffles and holds odor.",
+          "Shell water spots or dye migration when wash temp is too high.",
+          "Stored damp jackets that smell even when loft looks okay.",
+        ],
+      },
+      {
+        heading: "What factories should validate before bulk",
+        body: [
+          "Run care-label wash tests on PP samples with the actual shell, lining, and down lot.",
+          "Document loft recovery time and any leakage after wash.",
+          "Confirm trims (badges, elastic, printed film) survive the same cycle you print on the label.",
+        ],
+      },
+      {
+        heading: "Care copy that reduces tickets",
+        body: [
+          "Prefer: wash separately, mild detergent, extra rinse, low dryer heat with dryer balls, or air-dry with periodic fluff.",
+          "Tell customers loft returns after full dry—partial dry looks like a defect.",
+          "For fashion shells with special coatings, state “wipe clean / spot clean” honestly if machine wash is risky.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can clumped down be saved at home?",
+        answer:
+          "Often yes: rewash with minimal detergent, rinse thoroughly, then dry completely while breaking clumps by hand or with dryer balls. If chambers were underfilled, recovery will still look thin.",
+      },
+      {
+        question: "Should every down jacket be machine-washable?",
+        answer:
+          "No. Some coated or highly fashion-finished shells are better spot-cleaned. Match the claim to tested reality.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {
@@ -622,4 +1148,8 @@ export function getArticle(slug: string) {
 export function getArticlesByTag(tag?: ArticleTag) {
   if (!tag) return articles;
   return articles.filter((a) => a.tags.includes(tag));
+}
+
+export function getArticlesBySeries(series: ArticleSeries) {
+  return articles.filter((article) => article.series === series);
 }

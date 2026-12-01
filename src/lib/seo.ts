@@ -120,6 +120,7 @@ export function articleJsonLd(input: {
   path: string;
   publishedAt: string;
   updatedAt: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -128,7 +129,7 @@ export function articleJsonLd(input: {
     description: input.description,
     datePublished: input.publishedAt,
     dateModified: input.updatedAt,
-    image: absoluteUrl(siteConfig.images.insights),
+    image: absoluteUrl(input.image || siteConfig.images.insights),
     author: {
       "@type": "Organization",
       name: siteConfig.name,
