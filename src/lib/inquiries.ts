@@ -1,5 +1,12 @@
 import { siteConfig } from "@/content/site";
 
+export type InquiryAttachment = {
+  key: string;
+  name: string;
+  type: string;
+  size: number;
+};
+
 export type InquiryInput = {
   company: string;
   contactName: string;
@@ -11,11 +18,13 @@ export type InquiryInput = {
   message: string;
   timeline: string;
   website?: string; // honeypot
+  attachments?: InquiryAttachment[];
 };
 
 export type InquiryRecord = Omit<InquiryInput, "website"> & {
   id: string;
   createdAt: string;
+  attachments: InquiryAttachment[];
 };
 
 type KvLike = {
@@ -28,7 +37,30 @@ type KvLike = {
   }): Promise<{ keys: { name: string }[]; list_complete: boolean; cursor?: string }>;
 };
 
+type R2Like = {
+  put(
+    key: string,
+    value: ArrayBuffer | Uint8Array | string,
+    options?: { httpMetadata?: { contentType?: string } },
+  ): Promise<unknown>;
+  get(key: string): Promise<{
+    arrayBuffer(): Promise<ArrayBuffer>;
+    httpMetadata?: { contentType?: string };
+  } | null>;
+};
+
 const memoryStore = new Map<string, string>();
+const memoryFiles = new Map<string, { bytes: Uint8Array; type: string }>();
+
+const ALLOWED_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "application/pdf",
+]);
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 function memoryKv(): KvLike {
   return {
@@ -48,8 +80,39 @@ function memoryKv(): KvLike {
   };
 }
 
+function memoryR2(): R2Like {
+  return {
+    async put(key, value, options) {
+      const bytes =
+        typeof value === "string"
+          ? new TextEncoder().encode(value)
+          : value instanceof Uint8Array
+            ? value
+            : new Uint8Array(value);
+      memoryFiles.set(key, {
+        bytes,
+        type: options?.httpMetadata?.contentType || "application/octet-stream",
+      });
+    },
+    async get(key) {
+      const hit = memoryFiles.get(key);
+      if (!hit) return null;
+      return {
+        async arrayBuffer() {
+          return hit.bytes.buffer.slice(
+            hit.bytes.byteOffset,
+            hit.bytes.byteOffset + hit.bytes.byteLength,
+          );
+        },
+        httpMetadata: { contentType: hit.type },
+      };
+    },
+  };
+}
+
 async function readEnv(): Promise<{
   INQUIRIES?: KvLike;
+  INQUIRY_FILES?: R2Like;
   INQUIRY_ADMIN_KEY?: string;
   RESEND_API_KEY?: string;
   INQUIRY_NOTIFY_EMAIL?: string;
@@ -63,6 +126,7 @@ async function readEnv(): Promise<{
     const { env } = await import("cloudflare:workers");
     return {
       INQUIRIES: env.INQUIRIES,
+      INQUIRY_FILES: env.INQUIRY_FILES,
       INQUIRY_ADMIN_KEY: env.INQUIRY_ADMIN_KEY || fromProcess.INQUIRY_ADMIN_KEY,
       RESEND_API_KEY: env.RESEND_API_KEY || fromProcess.RESEND_API_KEY,
       INQUIRY_NOTIFY_EMAIL:
@@ -79,7 +143,13 @@ async function getInquiryKv(): Promise<KvLike> {
   return memoryKv();
 }
 
-function makeId() {
+async function getInquiryFiles(): Promise<R2Like> {
+  const env = await readEnv();
+  if (env.INQUIRY_FILES) return env.INQUIRY_FILES;
+  return memoryR2();
+}
+
+export function makeInquiryId() {
   const rand =
     typeof crypto !== "undefined" && "randomUUID" in crypto
       ? crypto.randomUUID().slice(0, 8)
@@ -87,14 +157,16 @@ function makeId() {
   return `LC-${rand.toUpperCase()}`;
 }
 
+function safeFileName(name: string) {
+  return name.replace(/[^\w.\-()+ ]+/g, "_").slice(0, 120) || "upload.bin";
+}
+
 export function validateInquiry(input: InquiryInput) {
   const errors: string[] = [];
-  if (!input.company?.trim()) errors.push("Company is required.");
   if (!input.contactName?.trim()) errors.push("Contact name is required.");
   if (!input.email?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) {
     errors.push("A valid work email is required.");
   }
-  if (!input.country?.trim()) errors.push("Country / region is required.");
   if (!input.message?.trim() || input.message.trim().length < 20) {
     errors.push("Please describe your project in at least 20 characters.");
   }
@@ -117,6 +189,54 @@ export async function assertAdminKey(provided?: string | null) {
   return { ok: true as const };
 }
 
+export async function storeInquiryFiles(
+  inquiryId: string,
+  files: File[],
+): Promise<{ attachments: InquiryAttachment[]; errors: string[] }> {
+  const errors: string[] = [];
+  if (files.length > MAX_FILES) {
+    errors.push(`You can upload up to ${MAX_FILES} files.`);
+    return { attachments: [], errors };
+  }
+
+  const bucket = await getInquiryFiles();
+  const attachments: InquiryAttachment[] = [];
+
+  for (const file of files) {
+    if (!ALLOWED_TYPES.has(file.type)) {
+      errors.push(`${file.name}: only JPG, PNG, WEBP, GIF, or PDF allowed.`);
+      continue;
+    }
+    if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
+      errors.push(`${file.name}: each file must be under 5MB.`);
+      continue;
+    }
+
+    const key = `inquiry/${inquiryId}/${Date.now()}-${safeFileName(file.name)}`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    await bucket.put(key, bytes, {
+      httpMetadata: { contentType: file.type },
+    });
+    attachments.push({
+      key,
+      name: file.name,
+      type: file.type,
+      size: file.size,
+    });
+  }
+
+  return { attachments, errors };
+}
+
+function uint8ToBase64(bytes: Uint8Array) {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
 async function notifyEmail(record: InquiryRecord) {
   const env = await readEnv();
   const to = env.INQUIRY_NOTIFY_EMAIL?.trim() || siteConfig.email;
@@ -125,22 +245,37 @@ async function notifyEmail(record: InquiryRecord) {
     return { sent: false as const, reason: "RESEND_API_KEY not set" };
   }
 
-  const subject = `[Leap Clothes] New inquiry ${record.id} — ${record.company}`;
+  const subject = `[Leap Clothes] New inquiry ${record.id} — ${record.contactName}`;
   const text = [
     `Inquiry ID: ${record.id}`,
     `Created: ${record.createdAt}`,
-    `Company: ${record.company}`,
     `Contact: ${record.contactName}`,
     `Email: ${record.email}`,
-    `Country: ${record.country}`,
-    `Product: ${record.productInterest}`,
+    `Company: ${record.company || "—"}`,
+    `Country: ${record.country || "—"}`,
+    `Product: ${record.productInterest || "—"}`,
     `MOQ: ${record.moq || "—"}`,
-    `Fill: ${record.fillPreference}`,
+    `Fill: ${record.fillPreference || "—"}`,
     `Timeline: ${record.timeline || "—"}`,
+    `Attachments: ${record.attachments.length}`,
     "",
     "Message:",
     record.message,
   ].join("\n");
+
+  const emailAttachments: { filename: string; content: string }[] = [];
+  if (record.attachments.length) {
+    const bucket = await getInquiryFiles();
+    for (const file of record.attachments.slice(0, 3)) {
+      const obj = await bucket.get(file.key);
+      if (!obj) continue;
+      const buffer = new Uint8Array(await obj.arrayBuffer());
+      emailAttachments.push({
+        filename: file.name,
+        content: uint8ToBase64(buffer),
+      });
+    }
+  }
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -154,6 +289,7 @@ async function notifyEmail(record: InquiryRecord) {
         to: [to],
         subject,
         text,
+        attachments: emailAttachments.length ? emailAttachments : undefined,
       }),
     });
     if (!response.ok) {
@@ -169,7 +305,10 @@ async function notifyEmail(record: InquiryRecord) {
   }
 }
 
-export async function createInquiry(input: InquiryInput) {
+export async function createInquiry(
+  input: InquiryInput,
+  options?: { id?: string },
+) {
   if (input.website?.trim()) {
     return {
       id: `LC-HP-${Date.now().toString(36).toUpperCase()}`,
@@ -183,7 +322,7 @@ export async function createInquiry(input: InquiryInput) {
   }
 
   const record: InquiryRecord = {
-    id: makeId(),
+    id: options?.id || makeInquiryId(),
     createdAt: new Date().toISOString(),
     company: input.company.trim(),
     contactName: input.contactName.trim(),
@@ -194,13 +333,13 @@ export async function createInquiry(input: InquiryInput) {
     fillPreference: input.fillPreference || "Undecided",
     message: input.message.trim(),
     timeline: input.timeline || "",
+    attachments: input.attachments || [],
   };
 
   const kv = await getInquiryKv();
   await kv.put(`inquiry:${record.id}`, JSON.stringify(record));
   await kv.put(`inquiry:latest:${record.createdAt}:${record.id}`, record.id);
 
-  // Best-effort email; never block the buyer response.
   void notifyEmail(record);
 
   return { id: record.id, createdAt: record.createdAt };
@@ -218,7 +357,6 @@ export async function listInquiries(limit = 50) {
     .filter((name) => /^inquiry:LC-[A-Z0-9]+$/i.test(name))
     .slice(0, limit);
 
-  // Also include any AD- leftovers from earlier deploys.
   const legacy = await kv.list({ prefix: "inquiry:AD-", limit: 50 });
   const legacyKeys = legacy.keys
     .map((k) => k.name)
@@ -230,7 +368,11 @@ export async function listInquiries(limit = 50) {
     const raw = await kv.get(key);
     if (!raw) continue;
     try {
-      records.push(JSON.parse(raw) as InquiryRecord);
+      const parsed = JSON.parse(raw) as InquiryRecord;
+      records.push({
+        ...parsed,
+        attachments: parsed.attachments || [],
+      });
     } catch {
       // skip corrupt
     }
@@ -240,13 +382,8 @@ export async function listInquiries(limit = 50) {
   return records;
 }
 
-export async function getInquiry(id: string) {
-  const kv = await getInquiryKv();
-  const raw = await kv.get(`inquiry:${id}`);
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as InquiryRecord;
-  } catch {
-    return null;
-  }
+export async function getInquiryFile(key: string) {
+  if (!key.startsWith("inquiry/")) return null;
+  const bucket = await getInquiryFiles();
+  return bucket.get(key);
 }

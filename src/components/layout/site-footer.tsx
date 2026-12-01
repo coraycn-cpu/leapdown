@@ -60,7 +60,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp {siteConfig.whatsapp}
+                WhatsApp {siteConfig.whatsapp} · {siteConfig.contactPerson}
               </a>
             </li>
             <li>{siteConfig.address.fullEn}</li>

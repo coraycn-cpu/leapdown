@@ -10,9 +10,10 @@ export const siteConfig = {
   url: "https://leapclothes.com",
   locale: "en_US",
   email: "corayusa@gmail.com",
-  phone: "+8613382382888",
-  whatsapp: "+8613382382888",
-  whatsappUrl: "https://wa.me/8613382382888",
+  contactPerson: "Yam",
+  phone: "+8613392382888",
+  whatsapp: "+8613392382888",
+  whatsappUrl: "https://wa.me/8613392382888",
   address: {
     street: "虎门太沙路39号2楼201",
     streetEn: "Room 201, 2nd Floor, No. 39 Taisha Road, Humen",

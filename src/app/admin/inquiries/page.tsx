@@ -101,6 +101,15 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
               <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--ad-ink)]">
                 {item.message}
               </p>
+              {item.attachments?.length ? (
+                <ul className="mt-3 space-y-1 text-xs text-[color:var(--ad-teal)]">
+                  {item.attachments.map((file) => (
+                    <li key={file.key}>
+                      Attachment: {file.name} ({Math.round(file.size / 1024)} KB)
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </li>
           ))}
         </ul>

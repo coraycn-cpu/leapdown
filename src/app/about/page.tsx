@@ -57,7 +57,7 @@ export default function AboutPage() {
             ["Brand", `${siteConfig.name} / ${siteConfig.chineseName}`],
             ["Legal entity", siteConfig.legalNameEn],
             ["Address", siteConfig.address.fullEn],
-            ["WhatsApp", siteConfig.whatsapp],
+            ["WhatsApp", `${siteConfig.whatsapp} · ${siteConfig.contactPerson}`],
           ].map(([label, value]) => (
             <div key={label} className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5">
               <dt className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">

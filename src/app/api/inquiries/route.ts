@@ -3,6 +3,8 @@ import {
   assertAdminKey,
   createInquiry,
   listInquiries,
+  makeInquiryId,
+  storeInquiryFiles,
   type InquiryInput,
 } from "@/lib/inquiries";
 
@@ -26,29 +28,75 @@ export async function GET(request: Request) {
   return NextResponse.json({ ok: true, count: inquiries.length, inquiries });
 }
 
+function asString(value: FormDataEntryValue | null) {
+  return typeof value === "string" ? value : "";
+}
+
 export async function POST(request: Request) {
-  let body: Partial<InquiryInput>;
+  const contentType = request.headers.get("content-type") || "";
+
+  let input: InquiryInput;
+  let files: File[] = [];
+
   try {
-    body = (await request.json()) as Partial<InquiryInput>;
+    if (contentType.includes("multipart/form-data")) {
+      const form = await request.formData();
+      input = {
+        company: asString(form.get("company")),
+        contactName: asString(form.get("contactName")),
+        email: asString(form.get("email")),
+        country: asString(form.get("country")),
+        productInterest: asString(form.get("productInterest")) || "Custom / Other",
+        moq: asString(form.get("moq")),
+        fillPreference: asString(form.get("fillPreference")) || "Undecided",
+        message: asString(form.get("message")),
+        timeline: asString(form.get("timeline")),
+        website: asString(form.get("website")),
+      };
+      files = form
+        .getAll("files")
+        .filter((entry): entry is File => entry instanceof File && entry.size > 0);
+    } else {
+      const body = (await request.json()) as Partial<InquiryInput>;
+      input = {
+        company: body.company ?? "",
+        contactName: body.contactName ?? "",
+        email: body.email ?? "",
+        country: body.country ?? "",
+        productInterest: body.productInterest ?? "Custom / Other",
+        moq: body.moq ?? "",
+        fillPreference: body.fillPreference ?? "Undecided",
+        message: body.message ?? "",
+        timeline: body.timeline ?? "",
+        website: body.website ?? "",
+      };
+    }
   } catch {
     return NextResponse.json(
-      { ok: false, errors: ["Invalid JSON body."] },
+      { ok: false, errors: ["Invalid request body."] },
       { status: 400 },
     );
   }
 
-  const result = await createInquiry({
-    company: body.company ?? "",
-    contactName: body.contactName ?? "",
-    email: body.email ?? "",
-    country: body.country ?? "",
-    productInterest: body.productInterest ?? "Custom / Other",
-    moq: body.moq ?? "",
-    fillPreference: body.fillPreference ?? "Undecided",
-    message: body.message ?? "",
-    timeline: body.timeline ?? "",
-    website: body.website ?? "",
-  });
+  const inquiryId = makeInquiryId();
+  const uploaded = files.length
+    ? await storeInquiryFiles(inquiryId, files)
+    : { attachments: [], errors: [] as string[] };
+
+  if (uploaded.errors.length) {
+    return NextResponse.json(
+      { ok: false, errors: uploaded.errors },
+      { status: 400 },
+    );
+  }
+
+  const result = await createInquiry(
+    {
+      ...input,
+      attachments: uploaded.attachments,
+    },
+    { id: inquiryId },
+  );
 
   if ("errors" in result && result.errors) {
     return NextResponse.json(

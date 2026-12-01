@@ -17,8 +17,23 @@ declare module "cloudflare:workers" {
   export const env: CloudflareEnv;
 }
 
+interface R2ObjectBody {
+  arrayBuffer(): Promise<ArrayBuffer>;
+  httpMetadata?: { contentType?: string };
+}
+
+interface R2Bucket {
+  put(
+    key: string,
+    value: ArrayBuffer | Uint8Array | string,
+    options?: { httpMetadata?: { contentType?: string } },
+  ): Promise<unknown>;
+  get(key: string): Promise<R2ObjectBody | null>;
+}
+
 interface CloudflareEnv {
   INQUIRIES?: KVNamespace;
+  INQUIRY_FILES?: R2Bucket;
   ASSETS?: unknown;
   NEXT_PUBLIC_SITE_URL?: string;
   INQUIRY_NOTIFY_EMAIL?: string;

@@ -19,6 +19,8 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       // B2B inquiry storage for /api/inquiries (auto-provisioned KV)
       INQUIRIES: bindings.kv(),
+      // Design draft uploads (images / PDF) for inquiries
+      INQUIRY_FILES: bindings.r2(),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
       // Default notify inbox (override in dashboard if needed)
       INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),

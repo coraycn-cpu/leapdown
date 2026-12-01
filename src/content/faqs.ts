@@ -27,11 +27,11 @@ export const siteFaqs = [
   {
     question: "How do inquiries work?",
     answer:
-      "Submit the inquire form with company details, target MOQ, and fill preference. Our sourcing desk at corayusa@gmail.com / WhatsApp +8613382382888 replies with feasibility, timing, and next-step sampling options.",
+      "Submit the inquire form with your name, work email, and project details. Our sourcing desk (Yam) at corayusa@gmail.com / WhatsApp +8613392382888 replies with feasibility, timing, and next-step sampling options.",
   },
   {
     question: "Where is Leap Clothes based?",
     answer:
-      "Leap Clothes is the export brand of Dongguan Jianmai Supply Chain Co., Ltd., located at Room 201, 2nd Floor, No. 39 Taisha Road, Humen, Dongguan, Guangdong, China. WhatsApp: +8613382382888.",
+      "Leap Clothes is the export brand of Dongguan Jianmai Supply Chain Co., Ltd., located at Room 201, 2nd Floor, No. 39 Taisha Road, Humen, Dongguan, Guangdong, China. Contact Yam on WhatsApp: +8613392382888.",
   },
 ] as const;
