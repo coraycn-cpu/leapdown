@@ -293,7 +293,7 @@ async function notifyEmail(record: InquiryRecord) {
   const env = await readEnv();
   const to = env.INQUIRY_NOTIFY_EMAIL?.trim() || "corayusa@gmail.com";
   const fromEmail =
-    env.INQUIRY_FROM_EMAIL?.trim() || "inquiries@leapclothes.com";
+    env.INQUIRY_FROM_EMAIL?.trim() || "welcome@leapclothes.com";
   const { subject, text, html } = buildInquiryEmail(record);
   const files = await loadEmailAttachments(record);
 
