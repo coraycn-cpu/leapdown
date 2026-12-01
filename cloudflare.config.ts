@@ -20,9 +20,10 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       // Inquiry records + uploaded design drafts
       INQUIRIES: bindings.kv(),
-      // Keep vars/secrets ONLY in Dashboard to avoid Git-deploy conflicts:
+      // Keep vars/secrets ONLY in Dashboard (not here) to avoid Git-deploy conflicts:
       // NEXT_PUBLIC_SITE_URL, INQUIRY_NOTIFY_EMAIL, INQUIRY_FROM_EMAIL,
-      // INQUIRY_ADMIN_KEY, and optional RESEND_API_KEY / INQUIRY_EMAIL binding.
+      // INQUIRY_ADMIN_KEY, CF_ACCOUNT_ID, CF_EMAIL_API_TOKEN.
+      // Do NOT add send_email / INQUIRY_EMAIL here — use Email Sending REST instead.
     },
   }),
 });
