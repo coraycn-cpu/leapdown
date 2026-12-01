@@ -20,17 +20,15 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       // B2B inquiry storage + design-draft blobs for /api/inquiries
       INQUIRIES: bindings.kv(),
+      // Cloudflare Email Sending (domain onboarded; destination verified)
+      INQUIRY_EMAIL: bindings.sendEmail({
+        destinationAddress: "corayusa@gmail.com",
+      }),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
       INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),
+      // Must be an address on the onboarded leapclothes.com domain
       INQUIRY_FROM_EMAIL: bindings.text("inquiries@leapclothes.com"),
-      // Do NOT declare sendEmail here until Email Sending is onboarded for
-      // leapclothes.com and corayusa@gmail.com is a verified destination.
-      // Then add binding manually in Dashboard:
-      //   Bindings → Send Email → name INQUIRY_EMAIL
-      //   destination_address = corayusa@gmail.com
-      // Code already reads env.INQUIRY_EMAIL when present.
-      // Optional fallback secret: RESEND_API_KEY
-      // Required for admin inbox: INQUIRY_ADMIN_KEY
+      // Required secret in Dashboard: INQUIRY_ADMIN_KEY
     },
   }),
 });
