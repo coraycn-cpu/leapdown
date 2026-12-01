@@ -68,28 +68,28 @@ export default function CapabilitiesPage() {
         description="10+ years focused on down production. 50+ brand partners. Free fabric/trim matching, process standards, and piece-by-piece QC—so your product quality stays protected from sample to shipment."
         primaryCta={{ href: servicePitch.ctaHref, label: servicePitch.ctaLabel }}
         secondaryCta={{ href: "/products", label: "See programs" }}
-      />
-      <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {serviceStats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
+              className="rounded-xl border border-[color:var(--ad-line)] bg-white/85 px-4 py-3"
             >
-              <p className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+              <p className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
                 {stat.value}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[color:var(--ad-ink)]">
+              <p className="text-sm font-semibold text-[color:var(--ad-ink)]">
                 {stat.label}
               </p>
-              <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+              <p className="mt-0.5 text-xs text-[color:var(--ad-muted)]">
                 {stat.detail}
               </p>
             </div>
           ))}
         </div>
-      </section>
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-6 sm:px-6 lg:grid-cols-2">
+      </PageHero>
+
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:px-6 lg:grid-cols-2">
         <div className="media-frame aspect-[16/10]">
           <Image
             src={siteConfig.images.workshop}
@@ -107,17 +107,18 @@ export default function CapabilitiesPage() {
           />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-2">
+
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+        <div className="grid gap-4 md:grid-cols-2">
           {blocks.map((block) => (
             <article
               key={block.title}
-              className="rounded-3xl border border-[color:var(--ad-line)] bg-white/80 p-7"
+              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
             >
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
+              <h2 className="font-[family-name:var(--font-display)] text-xl text-[color:var(--ad-ink)]">
                 {block.title}
               </h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-3 space-y-2">
                 {block.items.map((item) => (
                   <li
                     key={item}
@@ -131,41 +132,46 @@ export default function CapabilitiesPage() {
           ))}
         </div>
       </section>
+
       <section className="border-y border-[color:var(--ad-line)] bg-white/60">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-            Included service promises
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {serviceOffers.map((offer) => (
-              <article key={offer.title}>
-                <h3 className="text-lg font-semibold text-[color:var(--ad-ink)]">
-                  {offer.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
-                  {offer.body}
-                </p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceTimeline.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
-              >
-                <h3 className="font-semibold text-[color:var(--ad-ink)]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
-                  {item.body}
-                </p>
-              </article>
-            ))}
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] sm:text-3xl">
+                Included service promises
+              </h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {serviceOffers.map((offer) => (
+                  <article key={offer.title}>
+                    <h3 className="text-sm font-semibold text-[color:var(--ad-ink)]">
+                      {offer.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                      {offer.body}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {serviceTimeline.map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-xl border border-[color:var(--ad-line)] bg-white/80 p-4"
+                >
+                  <h3 className="text-sm font-semibold text-[color:var(--ad-ink)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+                    {item.body}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
           <Link
             href={servicePitch.ctaHref}
-            className={cn(buttonVariants({ size: "lg" }), "mt-10")}
+            className={cn(buttonVariants({ size: "lg" }), "mt-8")}
           >
             {servicePitch.ctaLabel}
           </Link>

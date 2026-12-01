@@ -28,9 +28,28 @@ export default function AboutPage() {
         title="立品服饰 · a downwear partner with 10+ years of focus"
         description={`${siteConfig.legalNameEn} / ${siteConfig.legalName} operates Leap Clothes (${siteConfig.chineseName}) for domestic and international brands that need private-label duck and goose down with real technical backup.`}
         primaryCta={{ href: servicePitch.ctaHref, label: servicePitch.ctaLabel }}
-      />
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="space-y-6 text-[color:var(--ad-muted)] leading-relaxed">
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {serviceStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-[color:var(--ad-line)] bg-white/85 px-4 py-3"
+            >
+              <p className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
+                {stat.value}
+              </p>
+              <p className="text-sm font-semibold text-[color:var(--ad-ink)]">
+                {stat.label}
+              </p>
+              <p className="mt-0.5 text-xs text-[color:var(--ad-muted)]">
+                {stat.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </PageHero>
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-4 text-sm leading-relaxed text-[color:var(--ad-muted)] sm:text-base">
           <p>
             Leap Clothes has specialized in down production for more than a
             decade. We have supported 50+ brand partners at home and abroad,
@@ -52,12 +71,12 @@ export default function AboutPage() {
           </p>
           <Link
             href={servicePitch.ctaHref}
-            className={cn(buttonVariants({ size: "lg" }))}
+            className={cn(buttonVariants({ size: "lg" }), "mt-2")}
           >
             {servicePitch.ctaLabel}
           </Link>
         </div>
-        <div className="media-frame aspect-[4/5]">
+        <div className="media-frame aspect-[5/4] lg:aspect-[4/5]">
           <Image
             src={siteConfig.images.about}
             alt="Leap Clothes creative studio team with sample jackets"
@@ -66,28 +85,8 @@ export default function AboutPage() {
           />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-5"
-            >
-              <p className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-sm font-semibold text-[color:var(--ad-ink)]">
-                {stat.label}
-              </p>
-              <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
-                {stat.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
       <section className="border-y border-[color:var(--ad-line)] bg-white/60">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
             How we support your product
           </h2>
@@ -117,8 +116,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Brand", `${siteConfig.name} / ${siteConfig.chineseName}`],
             ["Legal entity", siteConfig.legalNameEn],

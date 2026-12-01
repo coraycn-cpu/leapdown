@@ -29,7 +29,7 @@ export default async function InquirePage({ searchParams }: Props) {
         title="Start an inquiry — we reply within 24 hours"
         description="Share your name, work email, and project brief. Optional design drafts help us match fabrics/trims faster. Custom from 50 pcs; sample fees can be credited on bulk."
       />
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 pb-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <div className="order-2 space-y-6 lg:order-1">
           <div className="media-frame aspect-[16/10] max-h-[280px] sm:aspect-[4/5] sm:max-h-[420px] lg:max-h-[520px]">
             <Image

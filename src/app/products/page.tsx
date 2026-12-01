@@ -21,23 +21,23 @@ export default function ProductsPage() {
         description="Each program is a manufacturable starting point—fill power ranges, shell options, MOQ guidance, and sampling timing included."
         primaryCta={{ href: "/inquire", label: "Request a quote" }}
       />
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-2">
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="grid gap-5 md:grid-cols-2">
           {products.map((product) => (
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
-              className="group overflow-hidden rounded-3xl border border-[color:var(--ad-line)] bg-white/80 transition hover:border-[color:var(--ad-teal)]/50"
+              className="group overflow-hidden rounded-2xl border border-[color:var(--ad-line)] bg-white/80 transition hover:border-[color:var(--ad-teal)]/50"
             >
-              <div className="media-frame rounded-none border-0 aspect-[16/11]">
+              <div className="media-frame rounded-none border-0 aspect-[16/10]">
                 <Image
                   src={product.image}
                   alt={product.shortName}
                   width={960}
-                  height={660}
+                  height={600}
                 />
               </div>
-              <div className="p-7">
+              <div className="p-5">
                 <p className="text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
                   {product.fill} · {product.primaryKeyword}
                 </p>

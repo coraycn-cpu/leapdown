@@ -30,7 +30,7 @@ export default function FaqPage() {
         description="These questions are structured for answer engines and buyer onboarding. Each reply is written to be cited without extra fluff."
         primaryCta={{ href: "/inquire", label: "Ask us directly" }}
       />
-      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <Accordion>
           {siteFaqs.map((faq, index) => (
             <AccordionItem key={faq.question} value={`faq-${index}`}>

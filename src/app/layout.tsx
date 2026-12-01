@@ -84,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col overflow-x-hidden font-[family-name:var(--font-body)]">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <SiteHeader />
-        <main className="flex-1 pb-24 sm:pb-20">{children}</main>
+        <main className="flex-1 pb-16 sm:pb-14">{children}</main>
         <SiteFooter />
         <WhatsappFloat />
       </body>
