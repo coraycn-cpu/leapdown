@@ -34,20 +34,20 @@ Authenticate with Cloudflare (`npx cf auth login` or API token) before the first
 
 ### Inquiry inbox & email
 
-Dashboard variables (do not also hardcode the same names in `cloudflare.config.ts`):
+Follow Cloudflare Email Service docs:
+- Workers binding API: https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
+- REST API (used by this project for Git deploys): https://developers.cloudflare.com/email-service/api/send-emails/rest-api/
+
+**Important:** delete any empty Dashboard binding named `INQUIRY_EMAIL` (value `—`). That incomplete Email binding breaks Workers Git deploys.
+
+Dashboard variables:
 
 - `INQUIRY_ADMIN_KEY` (secret)
 - `INQUIRY_NOTIFY_EMAIL=corayusa@gmail.com`
-- `INQUIRY_FROM_EMAIL=welcome@leapclothes.com` (optional)
+- `INQUIRY_FROM_EMAIL=welcome@leapclothes.com`
 - `NEXT_PUBLIC_SITE_URL=https://leapclothes.com`
-
-Email delivery options (pick one):
-
-1. **Resend (recommended if Workers Git deploy keeps failing on Email bindings)**  
-   Add secret `RESEND_API_KEY`, then inquiries email `corayusa@gmail.com`.
-2. **Cloudflare Email Sending**  
-   Only after a green deploy: Bindings → Send Email → name `INQUIRY_EMAIL`, destination `corayusa@gmail.com`.  
-   An empty Email binding (value `—`) will break deploys — delete it first.
+- `CF_ACCOUNT_ID` = your Cloudflare account id
+- `CF_EMAIL_API_TOKEN` = API token with Email Sending permission (secret)
 
 Inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
 

@@ -47,4 +47,6 @@ interface CloudflareEnv {
   INQUIRY_FROM_EMAIL?: string;
   INQUIRY_ADMIN_KEY?: string;
   RESEND_API_KEY?: string;
+  CF_ACCOUNT_ID?: string;
+  CF_EMAIL_API_TOKEN?: string;
 }

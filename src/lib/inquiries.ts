@@ -91,12 +91,16 @@ async function readEnv(): Promise<{
   RESEND_API_KEY?: string;
   INQUIRY_NOTIFY_EMAIL?: string;
   INQUIRY_FROM_EMAIL?: string;
+  CF_ACCOUNT_ID?: string;
+  CF_EMAIL_API_TOKEN?: string;
 }> {
   const fromProcess = {
     INQUIRY_ADMIN_KEY: process.env.INQUIRY_ADMIN_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     INQUIRY_NOTIFY_EMAIL: process.env.INQUIRY_NOTIFY_EMAIL,
     INQUIRY_FROM_EMAIL: process.env.INQUIRY_FROM_EMAIL,
+    CF_ACCOUNT_ID: process.env.CF_ACCOUNT_ID,
+    CF_EMAIL_API_TOKEN: process.env.CF_EMAIL_API_TOKEN,
   };
   try {
     const { env } = await import("cloudflare:workers");
@@ -108,6 +112,8 @@ async function readEnv(): Promise<{
       INQUIRY_NOTIFY_EMAIL:
         env.INQUIRY_NOTIFY_EMAIL || fromProcess.INQUIRY_NOTIFY_EMAIL,
       INQUIRY_FROM_EMAIL: env.INQUIRY_FROM_EMAIL || fromProcess.INQUIRY_FROM_EMAIL,
+      CF_ACCOUNT_ID: env.CF_ACCOUNT_ID || fromProcess.CF_ACCOUNT_ID,
+      CF_EMAIL_API_TOKEN: env.CF_EMAIL_API_TOKEN || fromProcess.CF_EMAIL_API_TOKEN,
     };
   } catch {
     return fromProcess;
@@ -296,32 +302,88 @@ async function notifyEmail(record: InquiryRecord) {
     env.INQUIRY_FROM_EMAIL?.trim() || "welcome@leapclothes.com";
   const { subject, text, html } = buildInquiryEmail(record);
   const files = await loadEmailAttachments(record);
+  const attachmentPayload = files.map((file) => ({
+    content: file.content,
+    filename: file.filename,
+    type: file.type,
+    disposition: "attachment" as const,
+  }));
 
-  // 1) Prefer Cloudflare Email Sending binding (no third-party API key)
+  // 1) Cloudflare Email Sending REST API
+  // Docs: https://developers.cloudflare.com/email-service/api/send-emails/rest-api/
+  // Prefer this for Git-connected Workers — no send_email binding required.
+  const accountId = env.CF_ACCOUNT_ID?.trim();
+  const cfToken = env.CF_EMAIL_API_TOKEN?.trim();
+  if (accountId && cfToken) {
+    try {
+      const response = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/email/sending/send`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${cfToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            to,
+            from: fromEmail,
+            subject,
+            text,
+            html,
+            reply_to: record.email,
+            attachments: attachmentPayload.length ? attachmentPayload : undefined,
+          }),
+        },
+      );
+      const payload = (await response.json()) as {
+        success?: boolean;
+        errors?: { message?: string; code?: number }[];
+        result?: { message_id?: string };
+      };
+      if (response.ok && payload.success) {
+        return {
+          sent: true as const,
+          via: "cloudflare-email-rest",
+          id: payload.result?.message_id,
+        };
+      }
+      const reason =
+        payload.errors?.map((e) => e.message || String(e.code)).join("; ") ||
+        `HTTP ${response.status}`;
+      if (!env.INQUIRY_EMAIL?.send && !env.RESEND_API_KEY?.trim()) {
+        return { sent: false as const, reason };
+      }
+    } catch (error) {
+      if (!env.INQUIRY_EMAIL?.send && !env.RESEND_API_KEY?.trim()) {
+        return {
+          sent: false as const,
+          reason: error instanceof Error ? error.message : "cloudflare rest email failed",
+        };
+      }
+    }
+  }
+
+  // 2) Optional Workers send_email binding
+  // Docs: https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
   if (env.INQUIRY_EMAIL?.send) {
     try {
+      // Use plain strings (docs basic usage). EmailAddress objects require both email+name.
       const result = await env.INQUIRY_EMAIL.send({
-        to: { email: to, name: "Leap Clothes Sourcing" },
-        from: { email: fromEmail, name: "Leap Clothes Inquiries" },
-        replyTo: { email: record.email, name: record.contactName },
+        to,
+        from: fromEmail,
+        replyTo: record.email,
         subject,
         text,
         html,
-        attachments: files.map((file) => ({
-          content: file.content,
-          filename: file.filename,
-          type: file.type,
-          disposition: "attachment" as const,
-        })),
+        attachments: attachmentPayload,
       });
-      return { sent: true as const, via: "cloudflare-email", id: result.messageId };
+      return { sent: true as const, via: "cloudflare-email-binding", id: result.messageId };
     } catch (error) {
       const message = error instanceof Error ? error.message : "cloudflare email failed";
       const code =
         error instanceof Error && "code" in error
           ? String((error as Error & { code?: string }).code)
           : "";
-      // Fall through to Resend if configured
       if (!env.RESEND_API_KEY?.trim()) {
         return {
           sent: false as const,
@@ -331,13 +393,13 @@ async function notifyEmail(record: InquiryRecord) {
     }
   }
 
-  // 2) Optional Resend fallback
+  // 3) Optional Resend fallback
   const apiKey = env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     return {
       sent: false as const,
       reason:
-        "Cloudflare Email binding unavailable and RESEND_API_KEY not set",
+        "Set CF_ACCOUNT_ID + CF_EMAIL_API_TOKEN (recommended), or INQUIRY_EMAIL binding, or RESEND_API_KEY",
     };
   }
 
