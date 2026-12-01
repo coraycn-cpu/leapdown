@@ -18,15 +18,11 @@ export default defineConfig({
     env: {
       ...cache.env,
       ASSETS: bindings.assets(),
-      // B2B inquiry storage + design-draft blobs for /api/inquiries
+      // Inquiry records + uploaded design drafts
       INQUIRIES: bindings.kv(),
-      NEXT_PUBLIC_SITE_URL: bindings.text("https://leapclothes.com"),
-      INQUIRY_NOTIFY_EMAIL: bindings.text("corayusa@gmail.com"),
-      // Match Cloudflare Email Sending sample sender on leapclothes.com
-      INQUIRY_FROM_EMAIL: bindings.text("welcome@leapclothes.com"),
-      // INQUIRY_EMAIL (send_email) must be added in Dashboard Bindings only.
-      // Declaring bindings.sendEmail() in this file breaks Workers Git deploys.
-      // Required secret in Dashboard: INQUIRY_ADMIN_KEY
+      // Keep vars/secrets ONLY in Dashboard to avoid Git-deploy conflicts:
+      // NEXT_PUBLIC_SITE_URL, INQUIRY_NOTIFY_EMAIL, INQUIRY_FROM_EMAIL,
+      // INQUIRY_ADMIN_KEY, and optional RESEND_API_KEY / INQUIRY_EMAIL binding.
     },
   }),
 });

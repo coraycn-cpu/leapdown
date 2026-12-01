@@ -34,13 +34,22 @@ Authenticate with Cloudflare (`npx cf auth login` or API token) before the first
 
 ### Inquiry inbox & email
 
-1. In the Worker settings, add secret **`INQUIRY_ADMIN_KEY`** (long random string).
-2. Enable **Cloudflare Email Sending** for `leapclothes.com`, verify **`corayusa@gmail.com`**.
-3. Keep **Send Email** binding only in Dashboard (do not put it in `cloudflare.config.ts` — Git deploy fails):
-   - Binding name: `INQUIRY_EMAIL`
-   - Optional destination: `corayusa@gmail.com`
-4. After each successful deploy, confirm the `INQUIRY_EMAIL` binding still exists; re-add if missing.
-5. Open inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
+Dashboard variables (do not also hardcode the same names in `cloudflare.config.ts`):
+
+- `INQUIRY_ADMIN_KEY` (secret)
+- `INQUIRY_NOTIFY_EMAIL=corayusa@gmail.com`
+- `INQUIRY_FROM_EMAIL=welcome@leapclothes.com` (optional)
+- `NEXT_PUBLIC_SITE_URL=https://leapclothes.com`
+
+Email delivery options (pick one):
+
+1. **Resend (recommended if Workers Git deploy keeps failing on Email bindings)**  
+   Add secret `RESEND_API_KEY`, then inquiries email `corayusa@gmail.com`.
+2. **Cloudflare Email Sending**  
+   Only after a green deploy: Bindings → Send Email → name `INQUIRY_EMAIL`, destination `corayusa@gmail.com`.  
+   An empty Email binding (value `—`) will break deploys — delete it first.
+
+Inbox: `https://leapclothes.com/admin/inquiries?key=YOUR_KEY`
 
 Company / sourcing desk: 东莞市捡麦供应链有限公司 · 东莞市虎门太沙路39号2楼201 · Yam · WhatsApp `+8613392382888`.
 
