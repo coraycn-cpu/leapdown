@@ -11,13 +11,11 @@ export function WhatsappFloat() {
       href={whatsappHref()}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with Leap Clothes on WhatsApp"
-      className="group fixed right-4 bottom-4 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_40px_-12px_rgba(37,211,102,0.9)] transition hover:scale-[1.03] hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:right-6 sm:bottom-6"
+      aria-label="Chat on WhatsApp"
+      title="WhatsApp"
+      className="fixed right-4 bottom-4 z-50 inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgba(37,211,102,0.95)] transition hover:scale-105 hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:right-5 sm:bottom-5"
     >
-      <span className="flex size-8 items-center justify-center rounded-full bg-white/15">
-        <WhatsappIcon className="size-5" />
-      </span>
-      <span className="pr-1">WhatsApp {siteConfig.whatsapp}</span>
+      <WhatsappIcon className="size-7" />
     </a>
   );
 }

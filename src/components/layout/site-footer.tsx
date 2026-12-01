@@ -63,8 +63,8 @@ export function SiteFooter() {
                 WhatsApp {siteConfig.whatsapp} · {siteConfig.contactPerson}
               </a>
             </li>
-            <li>{siteConfig.address.fullEn}</li>
-            <li className="text-white/55">{siteConfig.legalNameEn}</li>
+            <li className="break-words">{siteConfig.address.fullEn}</li>
+            <li className="break-words text-white/55">{siteConfig.legalNameEn}</li>
             <li>
               <a
                 href={siteConfig.url}

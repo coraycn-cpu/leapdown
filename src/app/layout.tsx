@@ -74,10 +74,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-[family-name:var(--font-body)]">
+      <body className="flex min-h-full flex-col overflow-x-hidden font-[family-name:var(--font-body)]">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pb-20">{children}</main>
         <SiteFooter />
         <WhatsappFloat />
       </body>

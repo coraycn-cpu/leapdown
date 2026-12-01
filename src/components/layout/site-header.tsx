@@ -20,7 +20,7 @@ export function SiteHeader() {
             alt={`${siteConfig.name} / ${siteConfig.chineseName}`}
             width={160}
             height={50}
-            className="h-9 w-auto"
+            className="h-8 w-auto sm:h-9"
             priority
           />
         </Link>

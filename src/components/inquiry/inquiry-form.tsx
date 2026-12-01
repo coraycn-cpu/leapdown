@@ -87,7 +87,7 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
     <form
       onSubmit={onSubmit}
       encType="multipart/form-data"
-      className="relative rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-6 shadow-[0_20px_60px_-40px_rgba(11,31,51,0.45)] sm:p-8"
+      className="relative rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-4 shadow-[0_20px_60px_-40px_rgba(11,31,51,0.45)] sm:p-8"
       noValidate
     >
       <div className="grid gap-5 sm:grid-cols-2">

@@ -31,7 +31,7 @@ export default function HomePage() {
           <p className="animate-rise text-xs font-semibold tracking-[0.28em] text-[color:var(--ad-mint)] uppercase">
             {siteConfig.chineseName} · leapclothes.com
           </p>
-          <h1 className="animate-rise-delay mt-4 max-w-3xl font-[family-name:var(--font-display)] text-5xl leading-[0.95] tracking-tight text-white sm:text-7xl">
+          <h1 className="animate-rise-delay mt-4 max-w-3xl font-[family-name:var(--font-display)] text-[2.6rem] leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
             {siteConfig.name}
           </h1>
           <div className="animate-shimmer-line mt-5 h-1 w-36 rounded-full bg-[linear-gradient(90deg,var(--ad-coral),var(--ad-mint))]" />
@@ -39,12 +39,12 @@ export default function HomePage() {
             {siteConfig.tagline}. Duck & goose down OEM for emerging labels that
             want street energy, clean sampling, and export-ready QC.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <Link
               href="/inquire"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "bg-[color:var(--ad-coral)] text-white hover:bg-white hover:text-[color:var(--ad-ink)]",
+                "w-full justify-center bg-[color:var(--ad-coral)] text-white hover:bg-white hover:text-[color:var(--ad-ink)] sm:w-auto",
               )}
             >
               Start a sourcing inquiry
@@ -53,7 +53,7 @@ export default function HomePage() {
               href="/products"
               className={cn(
                 buttonVariants({ size: "lg", variant: "outline" }),
-                "border-white/40 bg-white/10 text-white hover:bg-white hover:text-[color:var(--ad-ink)]",
+                "w-full justify-center border-white/40 bg-white/10 text-white hover:bg-white hover:text-[color:var(--ad-ink)] sm:w-auto",
               )}
             >
               Browse product programs

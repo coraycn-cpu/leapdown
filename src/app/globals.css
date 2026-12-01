@@ -174,11 +174,21 @@
   animation: shimmer-line 1s ease-out both;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 .media-frame {
   overflow: hidden;
-  border-radius: 1.5rem;
+  border-radius: 1.25rem;
   border: 1px solid color-mix(in oklab, var(--ad-line) 70%, white);
   background: white;
+}
+
+@media (min-width: 640px) {
+  .media-frame {
+    border-radius: 1.5rem;
+  }
 }
 
 .media-frame img {
