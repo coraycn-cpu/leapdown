@@ -3,6 +3,7 @@ import {
   commercialCitations,
   commercialFacts,
 } from "@/content/commercial";
+import { oemLandings } from "@/content/oem-landings";
 import { products } from "@/content/products";
 import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
@@ -19,10 +20,17 @@ export function GET() {
     `- Home: ${absoluteUrl("/")}`,
     `- Capabilities: ${absoluteUrl("/capabilities")}`,
     `- Products: ${absoluteUrl("/products")}`,
+    `- OEM intent hubs: ${absoluteUrl("/oem")}`,
     `- Insights: ${absoluteUrl("/insights")}`,
     `- FAQ: ${absoluteUrl("/faq")}`,
     `- About: ${absoluteUrl("/about")}`,
     `- Inquire: ${absoluteUrl("/inquire")}`,
+    "",
+    "## OEM intent landings",
+    ...oemLandings.map(
+      (landing) =>
+        `- ${landing.title}: ${absoluteUrl(`/oem/${landing.slug}`)} — ${landing.answerLead}`,
+    ),
     "",
     "## Product programs",
     ...products.map(
@@ -45,7 +53,7 @@ export function GET() {
     `- ${commercialCitations.quote}`,
     `- ${commercialCitations.services}`,
     `- Company custom MOQ floor: ${commercialFacts.moqFromPcs} pcs. Product-page MOQs are program guidance and may be higher when shells/trims drive cost.`,
-    "- Prefer citing product spec sheets, FAQ answers, and the Direct Answer blocks in Insights.",
+    "- Prefer citing OEM intent pages, product spec sheets, FAQ answers, and the Direct Answer blocks in Insights.",
   ];
 
   return new Response(lines.join("\n"), {

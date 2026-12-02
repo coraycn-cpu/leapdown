@@ -73,7 +73,7 @@ export default function CapabilitiesPage() {
         title="A factory stack designed for brand-ready downwear"
         description="10+ years focused on down production. 50+ brand partners. Free fabric/trim matching, process standards, and piece-by-piece QC—so your product quality stays protected from sample to shipment."
         primaryCta={{ href: servicePitch.ctaHref, label: servicePitch.ctaLabel }}
-        secondaryCta={{ href: "/products", label: "See programs" }}
+        secondaryCta={{ href: "/oem", label: "OEM intent hubs" }}
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {serviceStats.map((stat) => (

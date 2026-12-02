@@ -45,4 +45,24 @@ export const siteFaqs = [
     question: "Where is Leap Clothes based?",
     answer: `${siteConfig.shortName} (${siteConfig.chineseName}) is the export brand of ${siteConfig.legalNameEn}, located at ${siteConfig.address.fullEn}. Contact ${siteConfig.contactPerson} on WhatsApp: ${siteConfig.whatsapp}.`,
   },
+  {
+    question: "What should I prepare before asking for a quote?",
+    answer:
+      "Share silhouette references (or a tech pack), target market/climate, fill preference, approximate MOQ, and timing. Optional design drafts (images/PDF) speed fabric and trim matching.",
+  },
+  {
+    question: "How do you inspect bulk before shipment?",
+    answer:
+      "Every bulk piece is checked before delivery—measurements, loft look, leakage risk points, and finish—then packed with export carton labels and packing lists.",
+  },
+  {
+    question: "Can you help lock process standards for my style?",
+    answer:
+      "Yes. Our technicians help document stitch packages, fill maps, and QC criteria so proto and bulk stay aligned.",
+  },
+  {
+    question: "Do you make fashion styles or only classic parkas?",
+    answer:
+      "Both. Programs include fashion crops, reversibles, bombers, hybrids, city puffers, packables, liners, and colder-climate parkas. See /oem/fashion-puffer-manufacturer and /products.",
+  },
 ] as const;

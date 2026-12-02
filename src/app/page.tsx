@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
 import { siteFaqs } from "@/content/faqs";
+import { oemLandings } from "@/content/oem-landings";
 import { products } from "@/content/products";
 import {
   serviceOffers,
@@ -183,6 +184,43 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+              OEM by intent
+            </h2>
+            <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+              Land on low MOQ, goose private label, RDS-ready, or fashion puffer
+              manufacturing—then inquire.
+            </p>
+          </div>
+          <Link
+            href="/oem"
+            className="text-sm font-semibold text-[color:var(--ad-teal)]"
+          >
+            All OEM hubs →
+          </Link>
+        </div>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {oemLandings.map((landing) => (
+            <li key={landing.slug}>
+              <Link
+                href={`/oem/${landing.slug}`}
+                className="block border-l-2 border-[color:var(--ad-coral)] pl-3 hover:border-[color:var(--ad-teal)]"
+              >
+                <p className="text-xs tracking-[0.16em] text-[color:var(--ad-teal)] uppercase">
+                  {landing.eyebrow}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[color:var(--ad-ink)]">
+                  {landing.h1}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">

@@ -1294,6 +1294,128 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "down-jacket-cost-drivers-for-small-brands",
+    title: "Down Jacket Cost Drivers for Small Brands",
+    excerpt:
+      "Understand what really drives OEM pricing—shell, fill, trims, construction minutes, and compliance—so small brands can brief factories without sticker shock.",
+    answerLead:
+      "Down jacket cost is rarely “fill power alone.” Shell fabric and dye lots, fill weight, zipper/trim MOQs, baffle complexity, and certification paperwork usually move the quote more than a 50 FP bump. Brief those levers first to keep pilots affordable.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 7,
+    tags: ["sourcing", "materials"],
+    coverImage: "/images/article-down-jacket-cost-drivers.jpg",
+    coverAlt: "Fabric swatches, zippers, and down clusters on a studio table",
+    primaryKeyword: "down jacket cost drivers for small brands",
+    secondaryKeywords: [
+      "OEM down jacket pricing",
+      "what affects puffer cost",
+      "low MOQ down jacket cost",
+    ],
+    relatedProductSlugs: ["neon-crop-bubble", "alpine-city-puffer"],
+    sections: [
+      {
+        heading: "The five levers that move most quotes",
+        body: [
+          "Shell + colorways: specialty fabrics and extra dye lots dominate early cost.",
+          "Fill species, content ratio, FP, and grams per size—not hangtag marketing words.",
+          "Trims: branded zips, snaps, and woven labels often have their own MOQs.",
+          "Construction minutes: reversible, box baffle, and embroidery add labor fast.",
+          "Compliance & packing: RDS pathways, testing, carton marks, and export docs.",
+        ],
+      },
+      {
+        heading: "How small brands keep pilots sane",
+        body: [
+          "Share colorways and start with one hero color when possible.",
+          "Ask for fill weight maps, not only FP numbers.",
+          "Use factory-suggested trims for the first run, then upgrade after sell-through.",
+          "Align certification needs with the markets you will actually sell into this season.",
+        ],
+      },
+      {
+        heading: "What to put in the first inquire",
+        body: [
+          "Silhouette references, target retail price band, climate market, MOQ range, and timing.",
+          "Leap Clothes replies with feasibility and pricing direction—typically within 24 hours of a clear brief.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does higher fill power always cost more overall?",
+        answer:
+          "Per kilogram, usually yes—but a higher-FP jacket may use less fill weight. Model total BOM cost with construction, not FP alone.",
+      },
+      {
+        question: "Where should I start if budget is tight?",
+        answer:
+          "City duck programs with shared blocks and limited colorways. Upgrade goose and complex constructions once the silhouette proves demand.",
+      },
+    ],
+  },
+  {
+    slug: "packing-and-shipping-down-jackets-for-export",
+    title: "Packing and Shipping Down Jackets for Export",
+    excerpt:
+      "A practical export packing checklist for down jackets—compression limits, carton marks, humidity, and loft recovery notes for warehouse and retail teams.",
+    answerLead:
+      "Export packing for downwear must protect loft without crushing chambers permanently. Use agreed compression ratios, clear carton marks, humidity-aware storage, and a loft-recovery note for warehouses—so customers do not open “flat” jackets that were only over-compressed.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 6,
+    tags: ["process", "sourcing"],
+    coverImage: "/images/article-export-packing-down-jackets.jpg",
+    coverAlt: "Folded down jackets packed in open export cartons",
+    primaryKeyword: "packing and shipping down jackets for export",
+    secondaryKeywords: [
+      "export packing down outerwear",
+      "down jacket carton packing",
+      "loft recovery after shipping",
+    ],
+    relatedProductSlugs: [
+      "featherlight-packable-jacket",
+      "nordic-expedition-parka",
+    ],
+    sections: [
+      {
+        heading: "Packing rules that prevent support tickets",
+        body: [
+          "Agree vacuum vs gentle compression per style—fashion shells and coated fabrics often hate hard vacuum.",
+          "Keep size ratios honest in cartons so retail replenishment is not chaotic.",
+          "Include a short loft-revive note (steam / dryer balls / hang time) for warehouse staff.",
+        ],
+      },
+      {
+        heading: "Marks, docs, and humidity",
+        body: [
+          "Carton labels should match PO, style, color, size breakdown, and destination.",
+          "Avoid long damp storage; moisture plus compression creates odor and clumping complaints.",
+          "Align packing lists with what customs and your 3PL expect before the first bulk drop.",
+        ],
+      },
+      {
+        heading: "How Leap Clothes handles export packing",
+        body: [
+          "Export carton labeling and packing lists are part of the commercial conversation early—not an afterthought at ship week.",
+          "Piece-by-piece outgoing checks happen before cartons close.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Will vacuum packing ruin loft forever?",
+        answer:
+          "Usually not if compression is controlled and jackets are fully fluffed after arrival. Permanent thin look more often means underfill, not packing alone.",
+      },
+      {
+        question: "Who writes the loft recovery note?",
+        answer:
+          "We can include a short note aligned to the care label and packing method approved on PP samples.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {

@@ -45,6 +45,7 @@ export const siteConfig = {
   },
   nav: [
     { href: "/capabilities", label: "Capabilities" },
+    { href: "/oem", label: "OEM" },
     { href: "/products", label: "Products" },
     { href: "/insights", label: "Insights" },
     { href: "/faq", label: "FAQ" },
