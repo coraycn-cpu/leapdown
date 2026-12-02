@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
+import { caseStudies } from "@/content/cases";
 import { siteFaqs } from "@/content/faqs";
 import { oemLandings } from "@/content/oem-landings";
 import { products } from "@/content/products";
@@ -221,6 +222,55 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="border-y border-[color:var(--ad-line)] bg-white/70">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
+                Case studies
+              </h2>
+              <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+                Anonymized pilots: fashion DTC, EU city private label, RDS-ready
+                expedition.
+              </p>
+            </div>
+            <Link
+              href="/cases"
+              className="text-sm font-semibold text-[color:var(--ad-teal)]"
+            >
+              All cases →
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {caseStudies.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/cases/${item.slug}`}
+                className="group block"
+              >
+                <div className="media-frame aspect-[4/5]">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={720}
+                    height={900}
+                  />
+                </div>
+                <p className="mt-3 text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
+                  {item.category}
+                </p>
+                <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl text-[color:var(--ad-ink)] group-hover:underline">
+                  {item.title}
+                </h3>
+                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                  {item.result}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">

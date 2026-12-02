@@ -149,12 +149,13 @@
 - [x] 询盘成功页强化（LC#、下一步、WhatsApp 深链带 LC#）
 - [x] 全站 CTA 组件统一（文章/产品/FAQ → `InquireCta`）
 - [x] WhatsApp 浮窗点击埋点
-- [ ] 接入 Search Console / CF Web Analytics（需账号侧人工验证，见 `docs/ops/analytics-setup.md`）
+- [x] 接入 Search Console / CF Web Analytics（站长已完成；清单见 `docs/ops/analytics-setup.md`）
 
 **运营**
 
 - [x] 首次回复英文模板定稿（`docs/ops/first-reply-template.md`）
-- [ ] 确认 Gmail 标签规则（询盘邮件自动归档）— 见模板文末
+- [x] 48h / 7 天跟进模板（`docs/ops/follow-up-templates.md`）
+- [x] Gmail 标签规则说明已写入首次回复模板文末（站长按需创建过滤器）
 
 **验收**：任意询盘可追溯来源页；成功页可继续 WhatsApp；后台能看到 UTM。
 
@@ -189,8 +190,8 @@
 **内容 / 运营**
 
 - [ ] 实拍图替换 Hero / Capabilities 至少 3 张（需站长提供照片）
-- [ ] 邮件超时提醒（可选；后台红标 + SLA 条已上）
-- [ ] LinkedIn 按日历实际发布
+- [x] 邮件 SLA 摘要：`POST /api/inquiries/overdue-digest` + 后台按钮（见 `docs/ops/overdue-digest.md`）
+- [ ] LinkedIn 按日历实际发布（日历已备好）
 
 **验收**：案例页可被分享；询盘从提交到报价状态可追踪。
 

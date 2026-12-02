@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryFollowUpForm } from "@/components/admin/inquiry-follow-up-form";
+import { OverdueDigestButton } from "@/components/admin/overdue-digest-button";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import {
   assertAdminKey,
+  getAttentionReason,
   getEmailConfigStatus,
   isFollowUpOverdue,
   listInquiries,
@@ -65,8 +67,9 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
       )
     : allInquiries;
 
-  const overdueCount = allInquiries.filter((item) => isFollowUpOverdue(item))
-    .length;
+  const overdueCount = allInquiries.filter((item) =>
+    Boolean(getAttentionReason(item)),
+  ).length;
   const now = Date.now();
   const dayMs = 24 * 60 * 60 * 1000;
   const todayNew = allInquiries.filter(
@@ -140,6 +143,14 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
               Lead magnet inbox →
             </Link>
           </p>
+          <OverdueDigestButton adminKey={key} />
+          <p className="mt-2 text-xs text-[color:var(--ad-muted)]">
+            Cron tip: daily{" "}
+            <code>
+              POST /api/inquiries/overdue-digest?key=… 
+            </code>{" "}
+            (or Cron Trigger / external scheduler).
+          </p>
           <p className="mt-3 max-w-2xl text-sm text-[color:var(--ad-muted)]">
             Email config: Account ID{" "}
             {emailConfig.accountIdValid
@@ -198,7 +209,8 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
           <ul className="mt-8 space-y-4">
             {result.items.map((item) => {
               const status = normalizeInquiryStatus(item.status);
-              const overdue = isFollowUpOverdue(item);
+              const attention = getAttentionReason(item);
+              const overdue = Boolean(attention) || isFollowUpOverdue(item);
               return (
                 <li
                   key={item.id}
@@ -214,9 +226,14 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
                       <span className="ml-2 rounded-full bg-[color:var(--ad-mist)] px-2 py-0.5 text-xs font-medium tracking-wide uppercase">
                         {status}
                       </span>
-                      {overdue ? (
+                      {attention === "follow_up_overdue" ? (
                         <span className="ml-2 text-xs font-semibold text-red-700">
                           FOLLOW-UP OVERDUE
+                        </span>
+                      ) : null}
+                      {attention === "first_response_sla" ? (
+                        <span className="ml-2 text-xs font-semibold text-red-700">
+                          24H RESPONSE SLA
                         </span>
                       ) : null}
                     </p>

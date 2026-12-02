@@ -3,15 +3,21 @@ import { formatAttribution } from "@/lib/attribution";
 import { siteConfig } from "@/content/site";
 import {
   INQUIRY_STATUSES,
+  getAttentionReason,
+  isFirstResponseOverdue,
   isFollowUpOverdue,
   normalizeInquiryStatus,
+  type AttentionReason,
   type InquiryStatus,
 } from "@/lib/inquiry-status";
 
 export {
   INQUIRY_STATUSES,
+  getAttentionReason,
+  isFirstResponseOverdue,
   isFollowUpOverdue,
   normalizeInquiryStatus,
+  type AttentionReason,
   type InquiryStatus,
 };
 
@@ -336,19 +342,26 @@ function buildInquiryEmail(record: InquiryRecord) {
   return { subject, text, html };
 }
 
-async function notifyEmail(record: InquiryRecord) {
+type OutboundEmail = {
+  to?: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string;
+  attachments?: {
+    content: string;
+    filename: string;
+    type: string;
+    disposition: "attachment" | "inline";
+  }[];
+};
+
+async function sendSiteEmail(message: OutboundEmail) {
   const env = await readEnv();
-  const to = env.INQUIRY_NOTIFY_EMAIL?.trim() || "corayusa@gmail.com";
+  const to = message.to?.trim() || env.INQUIRY_NOTIFY_EMAIL?.trim() || "corayusa@gmail.com";
   const fromEmail =
     env.INQUIRY_FROM_EMAIL?.trim() || "welcome@leapclothes.com";
-  const { subject, text, html } = buildInquiryEmail(record);
-  const files = await loadEmailAttachments(record);
-  const attachmentPayload = files.map((file) => ({
-    content: file.content,
-    filename: file.filename,
-    type: file.type,
-    disposition: "attachment" as const,
-  }));
+  const attachmentPayload = message.attachments || [];
 
   // 1) Cloudflare Email Sending REST API
   // Docs: https://developers.cloudflare.com/email-service/api/send-emails/rest-api/
@@ -375,10 +388,10 @@ async function notifyEmail(record: InquiryRecord) {
           body: JSON.stringify({
             to,
             from: fromEmail,
-            subject,
-            text,
-            html,
-            reply_to: record.email,
+            subject: message.subject,
+            text: message.text,
+            html: message.html,
+            reply_to: message.replyTo,
             attachments: attachmentPayload.length ? attachmentPayload : undefined,
           }),
         },
@@ -419,15 +432,15 @@ async function notifyEmail(record: InquiryRecord) {
       const result = await env.INQUIRY_EMAIL.send({
         to,
         from: fromEmail,
-        replyTo: record.email,
-        subject,
-        text,
-        html,
+        replyTo: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
         attachments: attachmentPayload,
       });
       return { sent: true as const, via: "cloudflare-email-binding", id: result.messageId };
     } catch (error) {
-      const message = error instanceof Error ? error.message : "cloudflare email failed";
+      const messageText = error instanceof Error ? error.message : "cloudflare email failed";
       const code =
         error instanceof Error && "code" in error
           ? String((error as Error & { code?: string }).code)
@@ -435,7 +448,7 @@ async function notifyEmail(record: InquiryRecord) {
       if (!env.RESEND_API_KEY?.trim()) {
         return {
           sent: false as const,
-          reason: code ? `${code}: ${message}` : message,
+          reason: code ? `${code}: ${messageText}` : messageText,
         };
       }
     }
@@ -461,11 +474,11 @@ async function notifyEmail(record: InquiryRecord) {
       body: JSON.stringify({
         from: `Leap Clothes Inquiries <${fromEmail}>`,
         to: [to],
-        reply_to: record.email,
-        subject,
-        text,
-        html,
-        attachments: files.map((file) => ({
+        reply_to: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+        attachments: attachmentPayload.map((file) => ({
           filename: file.filename,
           content: file.content,
         })),
@@ -482,6 +495,23 @@ async function notifyEmail(record: InquiryRecord) {
       reason: error instanceof Error ? error.message : "email failed",
     };
   }
+}
+
+async function notifyEmail(record: InquiryRecord) {
+  const { subject, text, html } = buildInquiryEmail(record);
+  const files = await loadEmailAttachments(record);
+  return sendSiteEmail({
+    subject,
+    text,
+    html,
+    replyTo: record.email,
+    attachments: files.map((file) => ({
+      content: file.content,
+      filename: file.filename,
+      type: file.type,
+      disposition: "attachment" as const,
+    })),
+  });
 }
 
 export async function createInquiry(
@@ -695,6 +725,93 @@ export async function updateInquiryFollowUp(
   const kv = await getInquiryKv();
   await kv.put(`inquiry:${updated.id}`, JSON.stringify(updated));
   return { ok: true as const, inquiry: updated };
+}
+
+export type AttentionInquiry = InquiryRecord & {
+  attention: AttentionReason;
+};
+
+export async function listAttentionInquiries(limit = 200) {
+  const records = await listInquiries(limit);
+  const now = Date.now();
+  const flagged: AttentionInquiry[] = [];
+  for (const record of records) {
+    const attention = getAttentionReason(record, now);
+    if (!attention) continue;
+    flagged.push({ ...record, attention });
+  }
+  return flagged;
+}
+
+export async function sendOverdueDigest(options?: { dryRun?: boolean }) {
+  const items = await listAttentionInquiries(200);
+  const summary = items.map((item) => ({
+    id: item.id,
+    status: normalizeInquiryStatus(item.status),
+    attention: item.attention,
+    contactName: item.contactName,
+    email: item.email,
+    company: item.company || "",
+    createdAt: item.createdAt,
+    nextFollowUpAt: item.nextFollowUpAt || null,
+  }));
+
+  if (options?.dryRun) {
+    return { dryRun: true as const, count: summary.length, items: summary };
+  }
+
+  if (!summary.length) {
+    return {
+      dryRun: false as const,
+      count: 0,
+      items: summary,
+      notify: {
+        sent: true as const,
+        via: "skipped-empty",
+        checkedAt: new Date().toISOString(),
+      },
+    };
+  }
+
+  const lines = summary.map(
+    (item) =>
+      `- ${item.id} [${item.attention}] status=${item.status} · ${item.contactName} <${item.email}> · ${item.company || "—"} · created ${item.createdAt}${item.nextFollowUpAt ? ` · follow-up ${item.nextFollowUpAt}` : ""}`,
+  );
+  const subject = `[Leap Clothes] ${summary.length} inquiry SLA alert${summary.length === 1 ? "" : "s"}`;
+  const text = [
+    `Attention needed on ${summary.length} inquiry record(s).`,
+    "",
+    ...lines,
+    "",
+    "Open: https://leapclothes.com/admin/inquiries",
+  ].join("\n");
+  const html = `
+    <div style="font-family:Arial,sans-serif;line-height:1.5;color:#14284a">
+      <h2 style="margin:0 0 12px">Inquiry SLA alerts</h2>
+      <p>${summary.length} record(s) need attention (first-response &gt;24h still new, or follow-up date passed).</p>
+      <ul>${summary
+        .map(
+          (item) =>
+            `<li><strong>${item.id}</strong> · ${item.attention} · ${item.status}<br/>${item.contactName} &lt;${item.email}&gt; · ${item.company || "—"}</li>`,
+        )
+        .join("")}</ul>
+      <p><a href="https://leapclothes.com/admin/inquiries">Open inquiry inbox</a></p>
+    </div>
+  `;
+
+  const notify = await sendSiteEmail({ subject, text, html });
+  return {
+    dryRun: false as const,
+    count: summary.length,
+    items: summary,
+    notify: {
+      sent: notify.sent,
+      via: "via" in notify ? notify.via : undefined,
+      id: "id" in notify ? notify.id : undefined,
+      reason: "reason" in notify ? notify.reason : undefined,
+      checkedAt: new Date().toISOString(),
+    } satisfies EmailNotifyResult,
+  };
 }
 
 export async function getInquiryFile(key: string) {
