@@ -21,7 +21,8 @@ export function SiteFooter() {
           />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
             {siteConfig.chineseName} · 10+ years in down OEM/ODM, 50+ brands,
-            custom from 50 pcs, samples in ~2 weeks, quotes within 24 hours.
+            custom from 50 pcs, samples in ~2 weeks, sample fees refunded at
+            150 bulk pcs/style, quotes within 24 hours.
           </p>
         </div>
         <div>

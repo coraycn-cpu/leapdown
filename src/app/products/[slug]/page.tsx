@@ -7,8 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { articles } from "@/content/articles";
 import { getProduct, products } from "@/content/products";
 import {
-  absoluteUrl,
   breadcrumbJsonLd,
+  buildPageMetadata,
   faqJsonLd,
   productJsonLd,
 } from "@/lib/seo";
@@ -26,18 +26,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return {
+  return buildPageMetadata({
     title: product.name,
     description: product.summary,
-    keywords: [product.primaryKeyword, product.fill, "OEM", "ODM", "Leap Clothes"],
-    alternates: { canonical: absoluteUrl(`/products/${product.slug}`) },
-    openGraph: {
-      title: product.name,
-      description: product.summary,
-      url: absoluteUrl(`/products/${product.slug}`),
-      images: [{ url: absoluteUrl(product.image) }],
-    },
-  };
+    path: `/products/${product.slug}`,
+    image: product.image,
+    keywords: [
+      product.primaryKeyword,
+      product.fill,
+      "OEM",
+      "ODM",
+      "Leap Clothes",
+    ],
+  });
 }
 
 export default async function ProductDetailPage({ params }: Props) {
@@ -70,6 +71,8 @@ export default async function ProductDetailPage({ params }: Props) {
             path: `/products/${product.slug}`,
             category: `${product.fill} down jacket`,
             image: product.image,
+            moq: product.moq,
+            leadTime: product.leadTime,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

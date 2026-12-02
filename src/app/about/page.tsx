@@ -10,15 +10,22 @@ import {
   serviceTimeline,
 } from "@/content/services";
 import { siteConfig } from "@/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Leap Clothes Factory",
   description:
-    "About Leap Clothes (立品服饰): 10+ years in down production, 50+ brand partners, 10+ designers, MOQ from 50 pcs, and 24-hour quote replies from Dongguan Jianmai Supply Chain Co., Ltd.",
-  alternates: { canonical: absoluteUrl("/about") },
-};
+    "About Leap Clothes (立品服饰): 10+ years in down production, 50+ brand partners, 10+ designers, MOQ from 50 pcs, sample fees refunded at 150 bulk pcs/style, and 24-hour quote replies from Dongguan Jianmai Supply Chain Co., Ltd.",
+  path: "/about",
+  image: siteConfig.images.about,
+  keywords: [
+    "Leap Clothes",
+    "立品服饰",
+    "Dongguan Jianmai Supply Chain",
+    "down jacket factory Dongguan",
+  ],
+});
 
 export default function AboutPage() {
   return (

@@ -4,19 +4,25 @@ import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
 import { serviceTimeline } from "@/content/services";
 import { siteConfig } from "@/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Props = {
   searchParams: Promise<{ product?: string }>;
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Request a Down Jacket OEM Quote",
   description:
-    "Inquire with Leap Clothes for custom duck or goose down jackets. MOQ from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks, 24-hour quote replies.",
-  alternates: { canonical: absoluteUrl("/inquire") },
+    "Inquire with Leap Clothes for custom duck or goose down jackets. MOQ from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks, sample fees refunded at 150 bulk pcs/style, 24-hour quote replies.",
+  path: "/inquire",
+  image: siteConfig.images.inquire,
   robots: { index: true, follow: true },
-};
+  keywords: [
+    "down jacket OEM quote",
+    "custom goose down inquiry",
+    "private label down jacket China",
+  ],
+});
 
 export default async function InquirePage({ searchParams }: Props) {
   const params = await searchParams;

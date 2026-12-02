@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { commercialCitations, commercialFacts } from "@/content/commercial";
 import { getSiteUrl, siteConfig } from "@/content/site";
 
 export function absoluteUrl(path = "/") {
@@ -11,12 +13,64 @@ export function pageTitle(title?: string) {
   return `${title} | ${siteConfig.name}`;
 }
 
+type PageMetadataInput = {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  keywords?: string[];
+  type?: "website" | "article";
+  robots?: Metadata["robots"];
+};
+
+/** Shared title / description / canonical / OG / Twitter for marketing pages. */
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  image,
+  keywords,
+  type = "website",
+  robots,
+}: PageMetadataInput): Metadata {
+  const url = absoluteUrl(path);
+  const ogImage = absoluteUrl(image || siteConfig.images.hero);
+  const fullTitle = pageTitle(title);
+
+  return {
+    title,
+    description,
+    keywords,
+    alternates: { canonical: url },
+    robots,
+    openGraph: {
+      type,
+      locale: siteConfig.locale,
+      url,
+      siteName: siteConfig.name,
+      title: fullTitle,
+      description,
+      images: [{ url: ogImage, alt: `${siteConfig.shortName} — ${title}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
-    alternateName: [siteConfig.shortName, siteConfig.chineseName, siteConfig.legalName],
+    alternateName: [
+      siteConfig.shortName,
+      siteConfig.chineseName,
+      siteConfig.legalName,
+    ],
     legalName: siteConfig.legalNameEn,
     url: absoluteUrl("/"),
     email: siteConfig.email,
@@ -31,7 +85,50 @@ export function organizationJsonLd() {
       addressRegion: siteConfig.address.region,
       addressCountry: siteConfig.address.country,
     },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: siteConfig.email,
+        telephone: siteConfig.phone,
+        availableLanguage: ["English", "Chinese"],
+        areaServed: "Worldwide",
+      },
+    ],
+    knowsAbout: [
+      "custom down jacket OEM",
+      "goose down jacket ODM",
+      "duck down private label",
+      "low MOQ down outerwear",
+    ],
+    slogan: siteConfig.tagline,
+    foundingLocation: {
+      "@type": "Place",
+      name: `${siteConfig.address.locality}, ${siteConfig.address.region}, China`,
+    },
     sameAs: [siteConfig.social.linkedin],
+    additionalProperty: [
+      {
+        "@type": "PropertyValue",
+        name: "Minimum order quantity",
+        value: `${commercialFacts.moqFromPcs} pcs`,
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Sample fee refund threshold",
+        value: `${commercialFacts.sampleFeeRefundBulkPcs} bulk pcs per style (cumulative)`,
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Sample lead time",
+        value: `~${commercialFacts.sampleWeeks} weeks`,
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Bulk lead time from",
+        value: `~${commercialFacts.bulkFromWeeks} weeks`,
+      },
+    ],
   };
 }
 
@@ -42,10 +139,13 @@ export function websiteJsonLd() {
     name: siteConfig.name,
     url: absoluteUrl("/"),
     description: siteConfig.description,
+    inLanguage: "en",
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
+      url: absoluteUrl("/"),
     },
+    about: commercialCitations.identity,
   };
 }
 
@@ -87,13 +187,17 @@ export function productJsonLd(input: {
   path: string;
   category: string;
   image?: string;
+  moq?: string;
+  leadTime?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: input.name,
     description: input.description,
-    image: input.image ? absoluteUrl(input.image) : absoluteUrl(siteConfig.images.hero),
+    image: input.image
+      ? absoluteUrl(input.image)
+      : absoluteUrl(siteConfig.images.hero),
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
@@ -102,15 +206,37 @@ export function productJsonLd(input: {
     url: absoluteUrl(input.path),
     manufacturer: {
       "@type": "Organization",
-      name: siteConfig.legalName,
+      name: siteConfig.legalNameEn,
+      alternateName: siteConfig.legalName,
+      url: absoluteUrl("/"),
     },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
-      url: absoluteUrl("/inquire"),
-      description: "Custom OEM/ODM quotation on request",
-    },
+    // Quote-based B2B OEM: omit priced Offer to avoid invalid Product rich-result claims.
+    isRelatedTo: absoluteUrl("/inquire"),
+    additionalProperty: [
+      ...(input.moq
+        ? [
+            {
+              "@type": "PropertyValue",
+              name: "MOQ",
+              value: input.moq,
+            },
+          ]
+        : []),
+      ...(input.leadTime
+        ? [
+            {
+              "@type": "PropertyValue",
+              name: "Lead time",
+              value: input.leadTime,
+            },
+          ]
+        : []),
+      {
+        "@type": "PropertyValue",
+        name: "Company custom MOQ floor",
+        value: `${commercialFacts.moqFromPcs} pcs`,
+      },
+    ],
   };
 }
 
@@ -143,6 +269,10 @@ export function articleJsonLd(input: {
         url: absoluteUrl(siteConfig.logos.horizontal),
       },
     },
-    mainEntityOfPage: absoluteUrl(input.path),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": absoluteUrl(input.path),
+    },
+    inLanguage: "en",
   };
 }

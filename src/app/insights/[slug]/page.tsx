@@ -16,11 +16,14 @@ import {
   getArticle,
 } from "@/content/articles";
 import { products } from "@/content/products";
+import { siteConfig } from "@/content/site";
 import {
   absoluteUrl,
   articleJsonLd,
   breadcrumbJsonLd,
+  buildPageMetadata,
   faqJsonLd,
+  pageTitle,
 } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -36,28 +39,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  const ogImage = article.coverImage
-    ? absoluteUrl(article.coverImage)
-    : undefined;
-  return {
+  const base = buildPageMetadata({
     title: article.title,
     description: article.excerpt,
+    path: `/insights/${article.slug}`,
+    image: article.coverImage || siteConfig.images.insights,
     keywords: [article.primaryKeyword, ...article.secondaryKeywords],
-    alternates: { canonical: absoluteUrl(`/insights/${article.slug}`) },
+    type: "article",
+  });
+
+  return {
+    ...base,
     openGraph: {
       type: "article",
-      title: article.title,
-      description: article.excerpt,
+      locale: siteConfig.locale,
       url: absoluteUrl(`/insights/${article.slug}`),
+      siteName: siteConfig.name,
+      title: pageTitle(article.title),
+      description: article.excerpt,
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
-      images: ogImage ? [{ url: ogImage }] : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: article.title,
-      description: article.excerpt,
-      images: ogImage ? [ogImage] : undefined,
+      images: [
+        {
+          url: absoluteUrl(
+            article.coverImage || siteConfig.images.insights,
+          ),
+          alt: article.title,
+        },
+      ],
     },
   };
 }
