@@ -201,14 +201,18 @@
 
 ---
 
-## 8. 后续迭代（非本期）
+## 8. 后续迭代
+
+**第 2 期（引流获客闭环）已单列：** 见 [`docs/PHASE-2-GROWTH-PLAN.md`](./PHASE-2-GROWTH-PLAN.md)。
+
+其余长期项：
 
 - 多语言（DE / JA / FR）与 hreflang  
 - Headless CMS（Sanity / Contentful）  
-- 询盘邮件通知 + CRM（HubSpot）  
-- 案例库与下载技术包（需邮箱）  
-- Search Console / Analytics / 转化事件  
-- 图片 CDN 与工厂实拍素材替换  
+- 完整 CRM（HubSpot 等；二期先用轻量状态机）  
+- 案例库与下载技术包（需邮箱）— 纳入二期 2.2/2.3  
+- Search Console / Analytics / 转化事件 — 纳入二期 2.1  
+- 图片 CDN 与工厂实拍素材替换 — 纳入二期 2.3  
 
 ---
 
