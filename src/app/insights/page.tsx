@@ -10,16 +10,22 @@ import {
 } from "@/content/articles";
 import { siteConfig } from "@/content/site";
 import { paginate, parsePage } from "@/lib/pagination";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 const PAGE_SIZE = 6;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Downwear Sourcing Insights",
   description:
     "Guides on duck vs goose down grades, fill power, baffle construction, leakage fixes, and loft recovery for apparel brands.",
-  alternates: { canonical: absoluteUrl("/insights") },
-};
+  path: "/insights",
+  image: siteConfig.images.insights,
+  keywords: [
+    "down jacket sourcing guide",
+    "fill power explained",
+    "down leakage factory fixes",
+  ],
+});
 
 type Props = {
   searchParams: Promise<{ page?: string }>;

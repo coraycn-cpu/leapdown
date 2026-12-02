@@ -10,15 +10,20 @@ import {
 import { PageHero } from "@/components/ui/page-hero";
 import { buttonVariants } from "@/components/ui/button";
 import { siteFaqs } from "@/content/faqs";
-import { absoluteUrl, faqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, faqJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "FAQ for Down Jacket OEM Buyers",
   description:
-    "Answers on MOQ, duck vs goose down, sampling timelines, export markets, and how Leap Clothes inquiries work.",
-  alternates: { canonical: absoluteUrl("/faq") },
-};
+    "Answers on MOQ from 50 pcs, sample fee refund at 150 bulk pcs/style, duck vs goose down, sampling timelines, export markets, and Leap Clothes inquiries.",
+  path: "/faq",
+  keywords: [
+    "down jacket OEM FAQ",
+    "custom down MOQ 50",
+    "sample fee refund down jacket",
+  ],
+});
 
 export default function FaqPage() {
   return (

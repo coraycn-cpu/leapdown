@@ -4,17 +4,24 @@ import Link from "next/link";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
 import { products } from "@/content/products";
+import { siteConfig } from "@/content/site";
 import { paginate, parsePage } from "@/lib/pagination";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 
 const PAGE_SIZE = 6;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Down Jacket Product Programs",
   description:
-    "Browse Leap Clothes OEM/ODM programs for duck down, goose down, hybrid packable, and quilted liner jackets with MOQ and lead-time guidance.",
-  alternates: { canonical: absoluteUrl("/products") },
-};
+    "Browse Leap Clothes OEM/ODM programs for duck down, goose down, hybrid packable, and quilted liner jackets with MOQ and lead-time guidance. Company custom floor from 50 pcs.",
+  path: "/products",
+  image: siteConfig.images.hero,
+  keywords: [
+    "down jacket OEM programs",
+    "goose down ODM",
+    "private label duck down",
+  ],
+});
 
 type Props = {
   searchParams: Promise<{ page?: string }>;

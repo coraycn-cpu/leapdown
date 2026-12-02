@@ -194,7 +194,7 @@ export const articles: Article[] = [
       {
         question: "What is a realistic MOQ after sampling?",
         answer:
-          "For many duck down city styles, pilot runs can start around 150–300 pieces per colorway, then scale. Exact MOQ depends on shell specials and trims.",
+          "Leap Clothes custom programs can start from 50 pieces. Many duck-down city colorways still quote pilot runs around 150–300 pieces when shell dye lots or trim minimums drive cost—exact MOQ depends on the BOM, then scales after sell-through.",
       },
     ],
   },
@@ -282,7 +282,7 @@ export const articles: Article[] = [
       {
         question: "Can I run under 200 pieces?",
         answer:
-          "Sometimes, especially on liners or when using available shell stock. Expect higher unit cost and confirm trim availability first.",
+          "Yes—Leap Clothes custom starts from 50 pcs. Sub-200 runs are common on liners or stock shell colors; expect higher unit cost when custom dyes or branded trims set higher floors, and confirm trim availability first.",
       },
     ],
   },

@@ -10,15 +10,21 @@ import {
   serviceTimeline,
 } from "@/content/services";
 import { siteConfig } from "@/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Down Jacket Manufacturing Capabilities",
   description:
-    "Leap Clothes capabilities: 10+ years down production, free fabric/trim matching, process standards, piece-by-piece QC, MOQ from 50 pcs, samples in 2 weeks, bulk from 4 weeks.",
-  alternates: { canonical: absoluteUrl("/capabilities") },
-};
+    "Leap Clothes capabilities: 10+ years down production, free fabric/trim matching, process standards, piece-by-piece QC, MOQ from 50 pcs, samples in 2 weeks, bulk from 4 weeks, sample fees refunded at 150 bulk pcs/style.",
+  path: "/capabilities",
+  image: siteConfig.images.workshop,
+  keywords: [
+    "down jacket manufacturer China",
+    "duck goose down OEM capabilities",
+    "low MOQ down factory",
+  ],
+});
 
 const blocks = [
   {

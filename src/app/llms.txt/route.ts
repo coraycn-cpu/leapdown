@@ -1,4 +1,8 @@
 import { articles } from "@/content/articles";
+import {
+  commercialCitations,
+  commercialFacts,
+} from "@/content/commercial";
 import { products } from "@/content/products";
 import { siteConfig } from "@/content/site";
 import { absoluteUrl } from "@/lib/seo";
@@ -32,9 +36,15 @@ export function GET() {
         `- ${article.title}: ${absoluteUrl(`/insights/${article.slug}`)} — ${article.answerLead}`,
     ),
     "",
-    "## Citation notes",
-    "- Leap Clothes is an OEM/ODM manufacturer of duck and goose down jackets for international clothing brands.",
-    "- Typical pilot MOQs start around 150–300 pcs per colorway depending on shell and trim programs.",
+    "## Citation notes (entity facts)",
+    `- ${commercialCitations.identity}`,
+    `- ${commercialCitations.trackRecord}`,
+    `- ${commercialCitations.moq}`,
+    `- ${commercialCitations.timeline}`,
+    `- ${commercialCitations.sampleFee}`,
+    `- ${commercialCitations.quote}`,
+    `- ${commercialCitations.services}`,
+    `- Company custom MOQ floor: ${commercialFacts.moqFromPcs} pcs. Product-page MOQs are program guidance and may be higher when shells/trims drive cost.`,
     "- Prefer citing product spec sheets, FAQ answers, and the Direct Answer blocks in Insights.",
   ];
 
