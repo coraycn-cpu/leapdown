@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
 import { products } from "@/content/products";
+import { paginate, parsePage } from "@/lib/pagination";
 import { absoluteUrl } from "@/lib/seo";
+
+const PAGE_SIZE = 6;
 
 export const metadata: Metadata = {
   title: "Down Jacket Product Programs",
@@ -12,7 +16,15 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/products") },
 };
 
-export default function ProductsPage() {
+type Props = {
+  searchParams: Promise<{ page?: string }>;
+};
+
+export default async function ProductsPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const page = parsePage(params.page);
+  const result = paginate(products, page, PAGE_SIZE);
+
   return (
     <>
       <PageHero
@@ -22,8 +34,13 @@ export default function ProductsPage() {
         primaryCta={{ href: "/inquire", label: "Request a quote" }}
       />
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <p className="text-sm text-[color:var(--ad-muted)]">
+            {result.total} product programs
+          </p>
+        </div>
         <div className="grid gap-5 md:grid-cols-2">
-          {products.map((product) => (
+          {result.items.map((product) => (
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
@@ -39,15 +56,15 @@ export default function ProductsPage() {
               </div>
               <div className="p-5">
                 <p className="text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
-                  {product.fill} · {product.primaryKeyword}
+                  {product.fill}
                 </p>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] group-hover:underline">
+                <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] group-hover:underline">
                   {product.name}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[color:var(--ad-muted)]">
                   {product.summary}
                 </p>
-                <dl className="mt-6 grid grid-cols-2 gap-3 text-xs text-[color:var(--ad-muted)]">
+                <dl className="mt-4 grid grid-cols-2 gap-3 text-xs text-[color:var(--ad-muted)]">
                   <div>
                     <dt className="uppercase tracking-[0.14em]">Fill</dt>
                     <dd className="mt-1 text-sm text-[color:var(--ad-ink)]">
@@ -65,6 +82,13 @@ export default function ProductsPage() {
             </Link>
           ))}
         </div>
+        <PaginationNav
+          pathname="/products"
+          page={result.page}
+          totalPages={result.totalPages}
+          total={result.total}
+          label="programs"
+        />
       </section>
     </>
   );

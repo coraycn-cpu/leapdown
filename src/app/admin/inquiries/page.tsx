@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import {
   assertAdminKey,
   getEmailConfigStatus,
   listInquiries,
 } from "@/lib/inquiries";
+import { paginate, parsePage } from "@/lib/pagination";
 
 export const metadata: Metadata = {
   title: "Inquiry inbox",
   robots: { index: false, follow: false },
 };
 
+const PAGE_SIZE = 10;
+
 type Props = {
-  searchParams: Promise<{ key?: string }>;
+  searchParams: Promise<{ key?: string; page?: string }>;
 };
 
 export default async function AdminInquiriesPage({ searchParams }: Props) {
@@ -38,12 +42,13 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
   }
 
   const [inquiries, emailConfig] = await Promise.all([
-    listInquiries(100),
+    listInquiries(200),
     getEmailConfigStatus(),
   ]);
+  const result = paginate(inquiries, parsePage(params.page), PAGE_SIZE);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
@@ -70,87 +75,105 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
           </p>
           <p className="mt-1 text-xs text-[color:var(--ad-muted)]">
             Diagnose:{" "}
-            <code>/api/inquiries/email-status?key=…</code> (GET config / POST send test)
+            <code>/api/inquiries/email-status?key=…</code> (GET config / POST send
+            test)
           </p>
         </div>
       </div>
 
       {inquiries.length === 0 ? (
-        <p className="mt-10 rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-8 text-[color:var(--ad-muted)]">
+        <p className="mt-8 rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-8 text-[color:var(--ad-muted)]">
           No inquiries yet. Submit one via /inquire to verify the pipeline.
         </p>
       ) : (
-        <ul className="mt-10 space-y-4">
-          {inquiries.map((item) => (
-            <li
-              key={item.id}
-              className="rounded-2xl border border-[color:var(--ad-line)] bg-white/85 p-5"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-semibold text-[color:var(--ad-ink)]">
-                  {item.id} · {item.company}
+        <>
+          <ul className="mt-8 space-y-4">
+            {result.items.map((item) => (
+              <li
+                key={item.id}
+                className="rounded-2xl border border-[color:var(--ad-line)] bg-white/85 p-5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold text-[color:var(--ad-ink)]">
+                    {item.id} · {item.company || "—"}
+                  </p>
+                  <p className="text-xs text-[color:var(--ad-muted)]">
+                    {new Date(item.createdAt).toLocaleString("zh-CN", {
+                      timeZone: "Asia/Shanghai",
+                    })}{" "}
+                    (Asia/Shanghai)
+                  </p>
+                </div>
+                <dl className="mt-4 grid gap-2 text-sm text-[color:var(--ad-muted)] sm:grid-cols-2">
+                  <div>
+                    <dt className="text-xs tracking-[0.12em] uppercase">Contact</dt>
+                    <dd className="text-[color:var(--ad-ink)]">
+                      {item.contactName} ·{" "}
+                      <a className="underline" href={`mailto:${item.email}`}>
+                        {item.email}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs tracking-[0.12em] uppercase">Market</dt>
+                    <dd className="text-[color:var(--ad-ink)]">
+                      {item.country || "—"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs tracking-[0.12em] uppercase">Product</dt>
+                    <dd className="text-[color:var(--ad-ink)]">
+                      {item.productInterest}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs tracking-[0.12em] uppercase">
+                      MOQ / Fill / Timeline
+                    </dt>
+                    <dd className="text-[color:var(--ad-ink)]">
+                      {item.moq || "—"} · {item.fillPreference} ·{" "}
+                      {item.timeline || "—"}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--ad-ink)]">
+                  {item.message}
                 </p>
-                <p className="text-xs text-[color:var(--ad-muted)]">
-                  {new Date(item.createdAt).toLocaleString("zh-CN", {
-                    timeZone: "Asia/Shanghai",
-                  })}{" "}
-                  (Asia/Shanghai)
-                </p>
-              </div>
-              <dl className="mt-4 grid gap-2 text-sm text-[color:var(--ad-muted)] sm:grid-cols-2">
-                <div>
-                  <dt className="uppercase tracking-[0.12em] text-xs">Contact</dt>
-                  <dd className="text-[color:var(--ad-ink)]">
-                    {item.contactName} ·{" "}
-                    <a className="underline" href={`mailto:${item.email}`}>
-                      {item.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="uppercase tracking-[0.12em] text-xs">Market</dt>
-                  <dd className="text-[color:var(--ad-ink)]">{item.country}</dd>
-                </div>
-                <div>
-                  <dt className="uppercase tracking-[0.12em] text-xs">Product</dt>
-                  <dd className="text-[color:var(--ad-ink)]">{item.productInterest}</dd>
-                </div>
-                <div>
-                  <dt className="uppercase tracking-[0.12em] text-xs">MOQ / Fill / Timeline</dt>
-                  <dd className="text-[color:var(--ad-ink)]">
-                    {item.moq || "—"} · {item.fillPreference} · {item.timeline || "—"}
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--ad-ink)]">
-                {item.message}
-              </p>
-              {item.attachments?.length ? (
-                <ul className="mt-3 space-y-1 text-xs text-[color:var(--ad-teal)]">
-                  {item.attachments.map((file) => (
-                    <li key={file.key}>
-                      Attachment: {file.name} ({Math.round(file.size / 1024)} KB)
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {item.emailNotify ? (
-                <p
-                  className={`mt-3 text-xs ${
-                    item.emailNotify.sent
-                      ? "text-[color:var(--ad-teal)]"
-                      : "text-red-700"
-                  }`}
-                >
-                  Email:{" "}
-                  {item.emailNotify.sent
-                    ? `sent via ${item.emailNotify.via || "unknown"}`
-                    : `failed — ${item.emailNotify.reason || "unknown error"}`}
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+                {item.attachments?.length ? (
+                  <ul className="mt-3 space-y-1 text-xs text-[color:var(--ad-teal)]">
+                    {item.attachments.map((file) => (
+                      <li key={file.key}>
+                        Attachment: {file.name} ({Math.round(file.size / 1024)} KB)
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {item.emailNotify ? (
+                  <p
+                    className={`mt-3 text-xs ${
+                      item.emailNotify.sent
+                        ? "text-[color:var(--ad-teal)]"
+                        : "text-red-700"
+                    }`}
+                  >
+                    Email:{" "}
+                    {item.emailNotify.sent
+                      ? `sent via ${item.emailNotify.via || "unknown"}`
+                      : `failed — ${item.emailNotify.reason || "unknown error"}`}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <PaginationNav
+            pathname="/admin/inquiries"
+            page={result.page}
+            totalPages={result.totalPages}
+            total={result.total}
+            label="inquiries"
+            extraQuery={{ key }}
+          />
+        </>
       )}
     </main>
   );

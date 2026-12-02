@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
 import {
   articles,
   articleSeriesMeta,
   type Article,
-  type ArticleSeries,
 } from "@/content/articles";
 import { siteConfig } from "@/content/site";
+import { paginate, parsePage } from "@/lib/pagination";
 import { absoluteUrl } from "@/lib/seo";
+
+const PAGE_SIZE = 6;
 
 export const metadata: Metadata = {
   title: "Downwear Sourcing Insights",
@@ -18,85 +21,61 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl("/insights") },
 };
 
+type Props = {
+  searchParams: Promise<{ page?: string }>;
+};
+
+function coverFor(article: Article) {
+  return {
+    src: article.coverImage || siteConfig.images.insights,
+    alt: article.coverAlt || article.title,
+  };
+}
+
 function ArticleCard({ article }: { article: Article }) {
+  const cover = coverFor(article);
   return (
-    <article className="border-b border-[color:var(--ad-line)] pb-5">
-      <div className="grid gap-4 md:grid-cols-[200px_1fr] md:items-start">
-        {article.coverImage ? (
-          <Link
-            href={`/insights/${article.slug}`}
-            className="media-frame aspect-[16/10] overflow-hidden"
-          >
-            <Image
-              src={article.coverImage}
-              alt={article.coverAlt || article.title}
-              width={640}
-              height={400}
-              className="h-full w-full object-cover"
-            />
+    <article className="overflow-hidden rounded-2xl border border-[color:var(--ad-line)] bg-white/80">
+      <Link
+        href={`/insights/${article.slug}`}
+        className="media-frame block aspect-[16/10] overflow-hidden rounded-none border-0"
+      >
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          width={640}
+          height={400}
+          className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+        />
+      </Link>
+      <div className="p-4 sm:p-5">
+        <p className="text-[0.7rem] tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">
+          {article.series
+            ? `${articleSeriesMeta[article.series].title} · `
+            : ""}
+          {article.tags.join(" · ")} · {article.readingMinutes} min
+        </p>
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl leading-snug text-[color:var(--ad-ink)] sm:text-2xl">
+          <Link href={`/insights/${article.slug}`} className="hover:underline">
+            {article.title}
           </Link>
-        ) : null}
-        <div>
-          <p className="text-xs tracking-[0.16em] text-[color:var(--ad-muted)] uppercase">
-            {article.series
-              ? `${articleSeriesMeta[article.series].title} · `
-              : ""}
-            {article.tags.join(" · ")} · {article.readingMinutes} min read
-          </p>
-          <h2 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] sm:text-3xl">
-            <Link href={`/insights/${article.slug}`} className="hover:underline">
-              {article.title}
-            </Link>
-          </h2>
-          <p className="mt-3 max-w-3xl text-[color:var(--ad-muted)]">
-            {article.excerpt}
-          </p>
-          <p className="mt-4 text-xs text-[color:var(--ad-teal)]">
-            Primary keyword: {article.primaryKeyword}
-          </p>
-        </div>
+        </h2>
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[color:var(--ad-muted)]">
+          {article.excerpt}
+        </p>
       </div>
     </article>
   );
 }
 
-function SeriesBlock({
-  series,
-  items,
-}: {
-  series: ArticleSeries;
-  items: Article[];
-}) {
-  const meta = articleSeriesMeta[series];
-  return (
-    <section className="mb-10">
-      <div className="mb-5 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
-          Series
-        </p>
-        <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)] sm:text-3xl">
-          {meta.title}
-        </h2>
-        <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
-          {meta.description}
-        </p>
-      </div>
-      <div className="grid gap-5">
-        {items.map((article) => (
-          <ArticleCard key={article.slug} article={article} />
-        ))}
-      </div>
-    </section>
-  );
-}
+export default async function InsightsPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const page = parsePage(params.page);
 
-export default function InsightsPage() {
-  const seriesOrder: ArticleSeries[] = ["down-grades", "process-problems"];
-  const seriesArticles = seriesOrder.map((series) => ({
-    series,
-    items: articles.filter((article) => article.series === series),
-  }));
-  const otherArticles = articles.filter((article) => !article.series);
+  const sorted = [...articles].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+  const result = paginate(sorted, page, PAGE_SIZE);
 
   return (
     <>
@@ -104,9 +83,24 @@ export default function InsightsPage() {
         eyebrow="Article system"
         title="Guides that answer how brands choose a down OEM"
         description="Two deep series on down grades and factory process problems, plus practical sourcing notes. Every insight opens with a direct answer for AEO."
-      />
+      >
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(articleSeriesMeta).map(([key, meta]) => (
+            <span
+              key={key}
+              className="rounded-full border border-[color:var(--ad-line)] bg-white/80 px-3 py-1 text-xs text-[color:var(--ad-ink)]"
+            >
+              {meta.title}
+            </span>
+          ))}
+          <span className="rounded-full border border-[color:var(--ad-line)] bg-white/80 px-3 py-1 text-xs text-[color:var(--ad-muted)]">
+            {articles.length} guides
+          </span>
+        </div>
+      </PageHero>
+
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
-        <div className="media-frame aspect-[21/8] mb-8">
+        <div className="media-frame aspect-[21/8] mb-6">
           <Image
             src={siteConfig.images.insights}
             alt="Youthful down materials photography for Leap Clothes insights"
@@ -116,30 +110,32 @@ export default function InsightsPage() {
           />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-        {seriesArticles.map(({ series, items }) =>
-          items.length ? (
-            <SeriesBlock key={series} series={series} items={items} />
-          ) : null,
-        )}
 
-        {otherArticles.length ? (
-          <section>
-            <div className="mb-8 max-w-3xl">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
-                More insights
-              </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-                Sourcing & style notes
-              </h2>
-            </div>
-            <div className="grid gap-8">
-              {otherArticles.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
-              ))}
-            </div>
-          </section>
-        ) : null}
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
+              All insights
+            </h2>
+            <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+              Newest first · {result.total} articles
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          {result.items.map((article) => (
+            <ArticleCard key={article.slug} article={article} />
+          ))}
+        </div>
+
+        <PaginationNav
+          pathname="/insights"
+          page={result.page}
+          totalPages={result.totalPages}
+          total={result.total}
+          label="articles"
+        />
       </section>
     </>
   );
