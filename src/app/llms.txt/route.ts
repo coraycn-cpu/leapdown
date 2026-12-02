@@ -23,6 +23,7 @@ export function GET() {
     `- Products: ${absoluteUrl("/products")}`,
     `- OEM intent hubs: ${absoluteUrl("/oem")}`,
     `- Case studies: ${absoluteUrl("/cases")}`,
+    `- OEM brief / quote prep: ${absoluteUrl("/resources/oem-brief")}`,
     `- Insights: ${absoluteUrl("/insights")}`,
     `- FAQ: ${absoluteUrl("/faq")}`,
     `- About: ${absoluteUrl("/about")}`,

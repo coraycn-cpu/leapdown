@@ -1416,6 +1416,77 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "qc-checklist-before-accepting-bulk-downwear",
+    title: "QC Checklist Before Accepting Bulk Downwear",
+    excerpt:
+      "A practical inbound QC checklist for brands receiving bulk down jackets—measurements, loft, leakage, trims, packing, and documentation.",
+    answerLead:
+      "Before accepting bulk downwear, check measurements against the PP size set, loft consistency across sizes, leakage risk points, trim/branding accuracy, carton marks vs PO, and care/hangtag claims. Piece-level factory QC helps—but brand-side spot checks still catch carton and labeling mistakes early.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 7,
+    tags: ["process", "sourcing"],
+    series: "process-problems",
+    coverImage: "/images/capabilities-sample-room.jpg",
+    coverAlt: "Sample room inspection of down jackets before bulk acceptance",
+    primaryKeyword: "QC checklist before accepting bulk downwear",
+    secondaryKeywords: [
+      "down jacket bulk QC checklist",
+      "incoming inspection puffer jackets",
+      "accepting OEM down jacket shipment",
+    ],
+    relatedProductSlugs: ["alpine-city-puffer", "nordic-expedition-parka"],
+    sections: [
+      {
+        heading: "Pull these references before cartons open",
+        body: [
+          "Approved PP sample or sealed size set photos.",
+          "Measurement chart with tolerances by size.",
+          "Fill map / loft notes and care-label text.",
+          "PO size breakdown and carton packing list.",
+        ],
+      },
+      {
+        heading: "Piece-level checks that catch expensive defects",
+        body: [
+          "Measurements: chest, length, sleeve, hood opening vs chart.",
+          "Loft look: no collapsed chambers or obvious underfill in hero panels.",
+          "Leakage risk: needle holes, zipper ends, pocket bags, logo stitch zones.",
+          "Trims & branding: zipper brand, woven labels, hangtags match the approved set.",
+          "Shade: compare colorways across sizes and cartons under daylight-like light.",
+        ],
+      },
+      {
+        heading: "Carton and document checks",
+        body: [
+          "Carton marks match style, color, size ratio, and destination.",
+          "Packing list totals match PO; note short-ships before warehouse putaway.",
+          "If RDS-ready claims are on hangtags, confirm lot docs travel with the shipment narrative your retailer expects.",
+        ],
+      },
+      {
+        heading: "How Leap Clothes reduces inbound surprises",
+        body: [
+          "Every bulk piece is checked before delivery—measurements, loft look, leakage risk points, and finish.",
+          "Export carton labeling and packing lists are agreed early, not improvised at ship week.",
+          "Use our quote prep checklist at /resources/oem-brief so QC criteria are written before sampling ends.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What sample size should I inspect on arrival?",
+        answer:
+          "For first programs, inspect a full size run plus a random carton. Increase sampling if you find shade or leakage issues.",
+      },
+      {
+        question: "Factory QC means I can skip inbound checks?",
+        answer:
+          "No. Factory piece checks catch construction defects; inbound checks still catch packing, labeling, and transit compression issues.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {

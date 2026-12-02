@@ -173,6 +173,7 @@ export const oemLandings: OemLanding[] = [
       "rds-scope-certificate-vs-transaction-certificate",
       "down-cleanliness-oxygen-number-turbidity",
       "packing-and-shipping-down-jackets-for-export",
+      "qc-checklist-before-accepting-bulk-downwear",
     ],
     faqs: [
       {

@@ -38,6 +38,16 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link href="/cases" className="hover:text-white">
+                Cases
+              </Link>
+            </li>
+            <li>
+              <Link href="/resources/oem-brief" className="hover:text-white">
+                OEM brief
+              </Link>
+            </li>
+            <li>
               <Link href="/inquire" className="hover:text-white">
                 Inquire
               </Link>

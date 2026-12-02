@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/products",
     "/oem",
     "/cases",
+    "/resources/oem-brief",
     "/insights",
     "/faq",
     "/about",
@@ -21,7 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority:
-      path === "" ? 1 : path === "/oem" || path === "/cases" ? 0.85 : 0.8,
+      path === ""
+        ? 1
+        : path === "/oem" || path === "/cases" || path === "/resources/oem-brief"
+          ? 0.85
+          : 0.8,
   }));
 
   const oemRoutes = oemLandings.map((landing) => ({

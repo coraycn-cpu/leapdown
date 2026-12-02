@@ -171,7 +171,7 @@
 **运营**
 
 - [x] Search Console / Analytics 已由站长完成（Sprint 2.1 尾）
-- [ ] LinkedIn 发布日历（8 条）
+- [x] LinkedIn 发布日历（8 条）— 见 `docs/ops/linkedin-calendar.md`（发布勾选由站长完成）
 
 **验收**：意图页进入索引；内链从文章可 2 跳到询盘。
 
@@ -181,13 +181,16 @@
 
 - [x] `/cases` 案例模块（3 个起步）+ 详情页
 - [x] 后台询盘状态（new/quoted/sampling/won/lost）+ 备注 + 下次跟进日 + 状态筛选
-- [x] 跟进超时红标（后台 overdue）
-- [ ] （可选）邮箱下载 lead magnet + 双轨线索列表
+- [x] 跟进超时红标（后台 overdue）+ SLA 摘要（New 24h / Overdue / Active 7d）
+- [x] 邮箱下载 lead magnet：`/resources/oem-brief` + KV 线索列表 `/admin/leads`
+- [x] 报价前准备清单可分享页（同上）
+- [x] 增补 QC Insights：`qc-checklist-before-accepting-bulk-downwear`
 
 **内容 / 运营**
 
-- [ ] 实拍图替换 Hero / Capabilities 至少 3 张
-- [ ] 邮件超时提醒（可选；后台红标已上）
+- [ ] 实拍图替换 Hero / Capabilities 至少 3 张（需站长提供照片）
+- [ ] 邮件超时提醒（可选；后台红标 + SLA 条已上）
+- [ ] LinkedIn 按日历实际发布
 
 **验收**：案例页可被分享；询盘从提交到报价状态可追踪。
 

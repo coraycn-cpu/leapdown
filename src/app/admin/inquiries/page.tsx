@@ -67,6 +67,19 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
 
   const overdueCount = allInquiries.filter((item) => isFollowUpOverdue(item))
     .length;
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const todayNew = allInquiries.filter(
+    (item) => now - Date.parse(item.createdAt) < dayMs,
+  ).length;
+  const weekQuoted = allInquiries.filter((item) => {
+    const status = normalizeInquiryStatus(item.status);
+    if (status !== "quoted" && status !== "sampling" && status !== "won") {
+      return false;
+    }
+    const stamp = Date.parse(item.updatedAt || item.createdAt);
+    return Number.isFinite(stamp) && now - stamp < 7 * dayMs;
+  }).length;
   const result = paginate(inquiries, parsePage(params.page), PAGE_SIZE);
 
   return (
@@ -88,6 +101,44 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
                 {overdueCount === 1 ? "" : "s"}
               </span>
             ) : null}
+          </p>
+          <dl className="mt-4 grid max-w-xl grid-cols-3 gap-3 text-sm">
+            <div className="rounded-xl border border-[color:var(--ad-line)] bg-white/80 p-3">
+              <dt className="text-xs tracking-[0.12em] text-[color:var(--ad-muted)] uppercase">
+                New 24h
+              </dt>
+              <dd className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
+                {todayNew}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-[color:var(--ad-line)] bg-white/80 p-3">
+              <dt className="text-xs tracking-[0.12em] text-[color:var(--ad-muted)] uppercase">
+                Overdue
+              </dt>
+              <dd
+                className={`mt-1 font-[family-name:var(--font-display)] text-2xl ${
+                  overdueCount ? "text-red-700" : "text-[color:var(--ad-ink)]"
+                }`}
+              >
+                {overdueCount}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-[color:var(--ad-line)] bg-white/80 p-3">
+              <dt className="text-xs tracking-[0.12em] text-[color:var(--ad-muted)] uppercase">
+                Active 7d
+              </dt>
+              <dd className="mt-1 font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
+                {weekQuoted}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-3 text-sm">
+            <Link
+              href={`/admin/leads?key=${encodeURIComponent(key)}`}
+              className="text-[color:var(--ad-teal)] hover:underline"
+            >
+              Lead magnet inbox →
+            </Link>
           </p>
           <p className="mt-3 max-w-2xl text-sm text-[color:var(--ad-muted)]">
             Email config: Account ID{" "}
