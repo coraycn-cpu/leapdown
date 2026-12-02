@@ -249,7 +249,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-2 max-w-xl text-sm text-white/75">
               Custom from 50 pcs · samples in ~2 weeks · bulk from ~4 weeks ·
-              sample fees refundable on bulk.
+              sample fees refunded at 150 bulk pcs per style (cumulative).
             </p>
           </div>
           <Link

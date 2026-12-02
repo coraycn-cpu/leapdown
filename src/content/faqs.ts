@@ -22,7 +22,7 @@ export const siteFaqs = [
   {
     question: "Is the sample development fee refundable?",
     answer:
-      "Yes. Sample development fees can be credited back when you proceed to bulk production on the approved style.",
+      "Yes. Sample development fees are credited when bulk production for that single style reaches 150 pieces. Orders for the same style can accumulate toward the 150-piece threshold.",
   },
   {
     question: "What services are included beyond sewing?",

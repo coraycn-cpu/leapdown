@@ -40,7 +40,7 @@ export const serviceOffers = [
   },
   {
     title: "Sample fee refundable",
-    body: "Sample development fees can be credited back when you proceed to bulk on the approved style.",
+    body: "Sample fees are credited when bulk for that single style reaches 150 pcs (orders can accumulate toward 150).",
   },
 ] as const;
 

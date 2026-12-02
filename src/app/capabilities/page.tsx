@@ -54,7 +54,7 @@ const blocks = [
       "Quote direction within 24 hours of a clear brief",
       "Sample development typically ~2 weeks",
       "Bulk delivery windows from ~4 weeks",
-      "Custom MOQ from 50 pcs; sample fees refundable on bulk",
+      "Custom MOQ from 50 pcs; sample fees refunded at 150 bulk pcs/style (cumulative)",
     ],
   },
 ];

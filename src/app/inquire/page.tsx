@@ -27,7 +27,7 @@ export default async function InquirePage({ searchParams }: Props) {
       <PageHero
         eyebrow="Inquiry system"
         title="Start an inquiry — we reply within 24 hours"
-        description="Share your name, work email, and project brief. Optional design drafts help us match fabrics/trims faster. Custom from 50 pcs; sample fees can be credited on bulk."
+        description="Share your name, work email, and project brief. Optional design drafts help us match fabrics/trims faster. Custom from 50 pcs; sample fees credited when a style reaches 150 bulk pcs (cumulative)."
       />
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 pb-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <div className="order-2 space-y-6 lg:order-1">

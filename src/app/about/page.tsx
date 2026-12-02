@@ -61,8 +61,9 @@ export default function AboutPage() {
             write process standards, and inspect every piece before delivery.
             Custom programs start from 50 pcs, samples typically land in about
             2 weeks, and bulk windows commonly start from about 4 weeks. Sample
-            development fees can be credited when you move to bulk, and we aim
-            to reply with pricing direction within 24 hours.
+            development fees are credited once bulk for that single style
+            reaches 150 pcs (orders can accumulate), and we aim to reply with
+            pricing direction within 24 hours.
           </p>
           <p>
             Our sourcing desk is based in Humen, Dongguan—English-ready for SME
