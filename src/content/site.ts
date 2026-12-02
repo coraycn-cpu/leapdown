@@ -47,6 +47,7 @@ export const siteConfig = {
     { href: "/capabilities", label: "Capabilities" },
     { href: "/oem", label: "OEM" },
     { href: "/products", label: "Products" },
+    { href: "/cases", label: "Cases" },
     { href: "/insights", label: "Insights" },
     { href: "/faq", label: "FAQ" },
     { href: "/about", label: "About" },

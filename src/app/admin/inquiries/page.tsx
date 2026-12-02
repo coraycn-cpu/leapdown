@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { InquiryFollowUpForm } from "@/components/admin/inquiry-follow-up-form";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import {
   assertAdminKey,
   getEmailConfigStatus,
+  isFollowUpOverdue,
   listInquiries,
+  normalizeInquiryStatus,
+  INQUIRY_STATUSES,
+  type InquiryStatus,
 } from "@/lib/inquiries";
 import { formatAttribution } from "@/lib/attribution";
 import { paginate, parsePage } from "@/lib/pagination";
@@ -16,7 +22,7 @@ export const metadata: Metadata = {
 const PAGE_SIZE = 10;
 
 type Props = {
-  searchParams: Promise<{ key?: string; page?: string }>;
+  searchParams: Promise<{ key?: string; page?: string; status?: string }>;
 };
 
 export default async function AdminInquiriesPage({ searchParams }: Props) {
@@ -42,10 +48,25 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
     );
   }
 
-  const [inquiries, emailConfig] = await Promise.all([
+  const statusFilter =
+    params.status &&
+    (INQUIRY_STATUSES as readonly string[]).includes(params.status)
+      ? (params.status as InquiryStatus)
+      : undefined;
+
+  const [allInquiries, emailConfig] = await Promise.all([
     listInquiries(200),
     getEmailConfigStatus(),
   ]);
+
+  const inquiries = statusFilter
+    ? allInquiries.filter(
+        (item) => normalizeInquiryStatus(item.status) === statusFilter,
+      )
+    : allInquiries;
+
+  const overdueCount = allInquiries.filter((item) => isFollowUpOverdue(item))
+    .length;
   const result = paginate(inquiries, parsePage(params.page), PAGE_SIZE);
 
   return (
@@ -59,7 +80,14 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
             Inquiry inbox
           </h1>
           <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
-            {inquiries.length} recent records from Cloudflare KV
+            {allInquiries.length} recent records from Cloudflare KV
+            {statusFilter ? ` · showing ${statusFilter}` : ""}
+            {overdueCount ? (
+              <span className="ml-2 text-red-700">
+                · {overdueCount} overdue follow-up
+                {overdueCount === 1 ? "" : "s"}
+              </span>
+            ) : null}
           </p>
           <p className="mt-3 max-w-2xl text-sm text-[color:var(--ad-muted)]">
             Email config: Account ID{" "}
@@ -82,97 +110,155 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
         </div>
       </div>
 
+      <div className="mt-6 flex flex-wrap gap-2 text-sm">
+        <Link
+          href={`/admin/inquiries?key=${encodeURIComponent(key)}`}
+          className={`rounded-full border px-3 py-1 ${
+            !statusFilter
+              ? "border-[color:var(--ad-navy)] bg-[color:var(--ad-navy)] text-white"
+              : "border-[color:var(--ad-line)] text-[color:var(--ad-ink)]"
+          }`}
+        >
+          All
+        </Link>
+        {INQUIRY_STATUSES.map((status) => (
+          <Link
+            key={status}
+            href={`/admin/inquiries?key=${encodeURIComponent(key)}&status=${status}`}
+            className={`rounded-full border px-3 py-1 ${
+              statusFilter === status
+                ? "border-[color:var(--ad-navy)] bg-[color:var(--ad-navy)] text-white"
+                : "border-[color:var(--ad-line)] text-[color:var(--ad-ink)]"
+            }`}
+          >
+            {status}
+          </Link>
+        ))}
+      </div>
+
       {inquiries.length === 0 ? (
         <p className="mt-8 rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-8 text-[color:var(--ad-muted)]">
-          No inquiries yet. Submit one via /inquire to verify the pipeline.
+          {statusFilter
+            ? `No inquiries with status “${statusFilter}”.`
+            : "No inquiries yet. Submit one via /inquire to verify the pipeline."}
         </p>
       ) : (
         <>
           <ul className="mt-8 space-y-4">
-            {result.items.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-2xl border border-[color:var(--ad-line)] bg-white/85 p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-semibold text-[color:var(--ad-ink)]">
-                    {item.id} · {item.company || "—"}
+            {result.items.map((item) => {
+              const status = normalizeInquiryStatus(item.status);
+              const overdue = isFollowUpOverdue(item);
+              return (
+                <li
+                  key={item.id}
+                  className={`rounded-2xl border bg-white/85 p-5 ${
+                    overdue
+                      ? "border-red-400"
+                      : "border-[color:var(--ad-line)]"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-semibold text-[color:var(--ad-ink)]">
+                      {item.id} · {item.company || "—"}
+                      <span className="ml-2 rounded-full bg-[color:var(--ad-mist)] px-2 py-0.5 text-xs font-medium tracking-wide uppercase">
+                        {status}
+                      </span>
+                      {overdue ? (
+                        <span className="ml-2 text-xs font-semibold text-red-700">
+                          FOLLOW-UP OVERDUE
+                        </span>
+                      ) : null}
+                    </p>
+                    <p className="text-xs text-[color:var(--ad-muted)]">
+                      {new Date(item.createdAt).toLocaleString("zh-CN", {
+                        timeZone: "Asia/Shanghai",
+                      })}{" "}
+                      (Asia/Shanghai)
+                    </p>
+                  </div>
+                  <dl className="mt-4 grid gap-2 text-sm text-[color:var(--ad-muted)] sm:grid-cols-2">
+                    <div>
+                      <dt className="text-xs tracking-[0.12em] uppercase">
+                        Contact
+                      </dt>
+                      <dd className="text-[color:var(--ad-ink)]">
+                        {item.contactName} ·{" "}
+                        <a className="underline" href={`mailto:${item.email}`}>
+                          {item.email}
+                        </a>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs tracking-[0.12em] uppercase">
+                        Market
+                      </dt>
+                      <dd className="text-[color:var(--ad-ink)]">
+                        {item.country || "—"}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs tracking-[0.12em] uppercase">
+                        Product
+                      </dt>
+                      <dd className="text-[color:var(--ad-ink)]">
+                        {item.productInterest}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs tracking-[0.12em] uppercase">
+                        MOQ / Fill / Timeline
+                      </dt>
+                      <dd className="text-[color:var(--ad-ink)]">
+                        {item.moq || "—"} · {item.fillPreference} ·{" "}
+                        {item.timeline || "—"}
+                      </dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs tracking-[0.12em] uppercase">
+                        Attribution
+                      </dt>
+                      <dd className="text-[color:var(--ad-ink)]">
+                        {formatAttribution(item.attribution)}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--ad-ink)]">
+                    {item.message}
                   </p>
-                  <p className="text-xs text-[color:var(--ad-muted)]">
-                    {new Date(item.createdAt).toLocaleString("zh-CN", {
-                      timeZone: "Asia/Shanghai",
-                    })}{" "}
-                    (Asia/Shanghai)
-                  </p>
-                </div>
-                <dl className="mt-4 grid gap-2 text-sm text-[color:var(--ad-muted)] sm:grid-cols-2">
-                  <div>
-                    <dt className="text-xs tracking-[0.12em] uppercase">Contact</dt>
-                    <dd className="text-[color:var(--ad-ink)]">
-                      {item.contactName} ·{" "}
-                      <a className="underline" href={`mailto:${item.email}`}>
-                        {item.email}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs tracking-[0.12em] uppercase">Market</dt>
-                    <dd className="text-[color:var(--ad-ink)]">
-                      {item.country || "—"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs tracking-[0.12em] uppercase">Product</dt>
-                    <dd className="text-[color:var(--ad-ink)]">
-                      {item.productInterest}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs tracking-[0.12em] uppercase">
-                      MOQ / Fill / Timeline
-                    </dt>
-                    <dd className="text-[color:var(--ad-ink)]">
-                      {item.moq || "—"} · {item.fillPreference} ·{" "}
-                      {item.timeline || "—"}
-                    </dd>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <dt className="text-xs tracking-[0.12em] uppercase">
-                      Attribution
-                    </dt>
-                    <dd className="text-[color:var(--ad-ink)]">
-                      {formatAttribution(item.attribution)}
-                    </dd>
-                  </div>
-                </dl>
-                <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--ad-ink)]">
-                  {item.message}
-                </p>
-                {item.attachments?.length ? (
-                  <ul className="mt-3 space-y-1 text-xs text-[color:var(--ad-teal)]">
-                    {item.attachments.map((file) => (
-                      <li key={file.key}>
-                        Attachment: {file.name} ({Math.round(file.size / 1024)} KB)
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {item.emailNotify ? (
-                  <p
-                    className={`mt-3 text-xs ${
-                      item.emailNotify.sent
-                        ? "text-[color:var(--ad-teal)]"
-                        : "text-red-700"
-                    }`}
-                  >
-                    Email:{" "}
-                    {item.emailNotify.sent
-                      ? `sent via ${item.emailNotify.via || "unknown"}`
-                      : `failed — ${item.emailNotify.reason || "unknown error"}`}
-                  </p>
-                ) : null}
-              </li>
-            ))}
+                  {item.attachments?.length ? (
+                    <ul className="mt-3 space-y-1 text-xs text-[color:var(--ad-teal)]">
+                      {item.attachments.map((file) => (
+                        <li key={file.key}>
+                          Attachment: {file.name} (
+                          {Math.round(file.size / 1024)} KB)
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {item.emailNotify ? (
+                    <p
+                      className={`mt-3 text-xs ${
+                        item.emailNotify.sent
+                          ? "text-[color:var(--ad-teal)]"
+                          : "text-red-700"
+                      }`}
+                    >
+                      Email:{" "}
+                      {item.emailNotify.sent
+                        ? `sent via ${item.emailNotify.via || "unknown"}`
+                        : `failed — ${item.emailNotify.reason || "unknown error"}`}
+                    </p>
+                  ) : null}
+                  <InquiryFollowUpForm
+                    inquiryId={item.id}
+                    adminKey={key}
+                    status={status}
+                    notes={item.notes || ""}
+                    nextFollowUpAt={item.nextFollowUpAt}
+                  />
+                </li>
+              );
+            })}
           </ul>
           <PaginationNav
             pathname="/admin/inquiries"
@@ -180,7 +266,10 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
             totalPages={result.totalPages}
             total={result.total}
             label="inquiries"
-            extraQuery={{ key }}
+            extraQuery={{
+              key,
+              ...(statusFilter ? { status: statusFilter } : {}),
+            }}
           />
         </>
       )}

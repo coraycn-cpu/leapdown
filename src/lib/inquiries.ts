@@ -1,6 +1,19 @@
 import type { InquiryAttribution } from "@/lib/attribution";
 import { formatAttribution } from "@/lib/attribution";
 import { siteConfig } from "@/content/site";
+import {
+  INQUIRY_STATUSES,
+  isFollowUpOverdue,
+  normalizeInquiryStatus,
+  type InquiryStatus,
+} from "@/lib/inquiry-status";
+
+export {
+  INQUIRY_STATUSES,
+  isFollowUpOverdue,
+  normalizeInquiryStatus,
+  type InquiryStatus,
+};
 
 export type InquiryAttachment = {
   key: string;
@@ -38,6 +51,10 @@ export type InquiryRecord = Omit<InquiryInput, "website"> & {
   attachments: InquiryAttachment[];
   emailNotify?: EmailNotifyResult;
   attribution?: InquiryAttribution;
+  status?: InquiryStatus;
+  notes?: string;
+  nextFollowUpAt?: string;
+  updatedAt?: string;
 };
 
 function isCloudflareAccountId(value: string) {
@@ -486,6 +503,7 @@ export async function createInquiry(
   const record: InquiryRecord = {
     id: options?.id || makeInquiryId(),
     createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
     company: input.company.trim(),
     contactName: input.contactName.trim(),
     email: input.email.trim().toLowerCase(),
@@ -497,6 +515,8 @@ export async function createInquiry(
     timeline: input.timeline || "",
     attachments: input.attachments || [],
     attribution: input.attribution,
+    status: "new",
+    notes: "",
   };
 
   const kv = await getInquiryKv();
@@ -598,6 +618,8 @@ export async function listInquiries(limit = 50) {
       records.push({
         ...parsed,
         attachments: parsed.attachments || [],
+        status: normalizeInquiryStatus(parsed.status),
+        notes: parsed.notes || "",
       });
     } catch {
       // skip corrupt
@@ -606,6 +628,73 @@ export async function listInquiries(limit = 50) {
 
   records.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   return records;
+}
+
+export async function getInquiry(id: string) {
+  if (!/^LC-[A-Z0-9]+$/i.test(id) && !/^AD-[A-Z0-9]+$/i.test(id)) {
+    return null;
+  }
+  const kv = await getInquiryKv();
+  const raw = await kv.get(`inquiry:${id}`);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as InquiryRecord;
+    return {
+      ...parsed,
+      attachments: parsed.attachments || [],
+      status: normalizeInquiryStatus(parsed.status),
+      notes: parsed.notes || "",
+    } satisfies InquiryRecord;
+  } catch {
+    return null;
+  }
+}
+
+export async function updateInquiryFollowUp(
+  id: string,
+  patch: {
+    status?: InquiryStatus;
+    notes?: string;
+    nextFollowUpAt?: string | null;
+  },
+) {
+  const existing = await getInquiry(id);
+  if (!existing) {
+    return { ok: false as const, error: "Inquiry not found." };
+  }
+
+  if (patch.status && !(INQUIRY_STATUSES as readonly string[]).includes(patch.status)) {
+    return { ok: false as const, error: "Invalid status." };
+  }
+
+  let nextFollowUpAt = existing.nextFollowUpAt;
+  if (patch.nextFollowUpAt === null) {
+    nextFollowUpAt = undefined;
+  } else if (typeof patch.nextFollowUpAt === "string") {
+    const trimmed = patch.nextFollowUpAt.trim();
+    if (!trimmed) {
+      nextFollowUpAt = undefined;
+    } else {
+      const parsed = Date.parse(trimmed);
+      if (!Number.isFinite(parsed)) {
+        return { ok: false as const, error: "Invalid follow-up date." };
+      }
+      nextFollowUpAt = new Date(parsed).toISOString();
+    }
+  }
+
+  const updated: InquiryRecord = {
+    ...existing,
+    status: patch.status ?? existing.status ?? "new",
+    notes:
+      typeof patch.notes === "string" ? patch.notes.trim().slice(0, 2000) : existing.notes || "",
+    nextFollowUpAt,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const kv = await getInquiryKv();
+  await kv.put(`inquiry:${updated.id}`, JSON.stringify(updated));
+  return { ok: true as const, inquiry: updated };
 }
 
 export async function getInquiryFile(key: string) {
