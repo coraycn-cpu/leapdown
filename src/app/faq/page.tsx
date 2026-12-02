@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   Accordion,
@@ -8,10 +8,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PageHero } from "@/components/ui/page-hero";
-import { buttonVariants } from "@/components/ui/button";
 import { siteFaqs } from "@/content/faqs";
 import { buildPageMetadata, faqJsonLd } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "FAQ for Down Jacket OEM Buyers",
@@ -48,21 +46,12 @@ export default function FaqPage() {
             </AccordionItem>
           ))}
         </Accordion>
-        <div className="mt-12 rounded-2xl border border-[color:var(--ad-line)] bg-white/70 p-6">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
-            Still deciding between duck and goose?
-          </h2>
-          <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
-            Send your retail price architecture and climate market — we will
-            recommend a fill ladder before sampling.
-          </p>
-          <Link
-            href="/inquire"
-            className={cn(buttonVariants({ size: "lg" }), "mt-5")}
-          >
-            Start inquiry
-          </Link>
-        </div>
+        <InquireCta
+          className="mt-10"
+          tone="light"
+          title="Still deciding between duck and goose?"
+          description="Send your retail price architecture and climate market — we will recommend a fill ladder before sampling."
+        />
       </section>
     </>
   );

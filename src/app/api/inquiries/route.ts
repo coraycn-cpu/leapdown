@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { attributionFromFormData } from "@/lib/attribution";
 import {
   assertAdminKey,
   createInquiry,
@@ -39,8 +40,16 @@ export async function POST(request: Request) {
   let files: File[] = [];
 
   try {
+    const userAgent = request.headers.get("user-agent") || undefined;
+    const headerReferrer = request.headers.get("referer") || undefined;
+
     if (contentType.includes("multipart/form-data")) {
       const form = await request.formData();
+      const attribution = {
+        ...attributionFromFormData(form),
+        userAgent,
+        referrer: attributionFromFormData(form).referrer || headerReferrer,
+      };
       input = {
         company: asString(form.get("company")),
         contactName: asString(form.get("contactName")),
@@ -52,12 +61,15 @@ export async function POST(request: Request) {
         message: asString(form.get("message")),
         timeline: asString(form.get("timeline")),
         website: asString(form.get("website")),
+        attribution,
       };
       files = form
         .getAll("files")
         .filter((entry): entry is File => entry instanceof File && entry.size > 0);
     } else {
-      const body = (await request.json()) as Partial<InquiryInput>;
+      const body = (await request.json()) as Partial<InquiryInput> & {
+        attribution?: InquiryInput["attribution"];
+      };
       input = {
         company: body.company ?? "",
         contactName: body.contactName ?? "",
@@ -69,6 +81,11 @@ export async function POST(request: Request) {
         message: body.message ?? "",
         timeline: body.timeline ?? "",
         website: body.website ?? "",
+        attribution: {
+          ...(body.attribution || {}),
+          userAgent: body.attribution?.userAgent || userAgent,
+          referrer: body.attribution?.referrer || headerReferrer,
+        },
       };
     }
   } catch {

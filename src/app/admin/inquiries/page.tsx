@@ -5,6 +5,7 @@ import {
   getEmailConfigStatus,
   listInquiries,
 } from "@/lib/inquiries";
+import { formatAttribution } from "@/lib/attribution";
 import { paginate, parsePage } from "@/lib/pagination";
 
 export const metadata: Metadata = {
@@ -133,6 +134,14 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
                     <dd className="text-[color:var(--ad-ink)]">
                       {item.moq || "—"} · {item.fillPreference} ·{" "}
                       {item.timeline || "—"}
+                    </dd>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs tracking-[0.12em] uppercase">
+                      Attribution
+                    </dt>
+                    <dd className="text-[color:var(--ad-ink)]">
+                      {formatAttribution(item.attribution)}
                     </dd>
                   </div>
                 </dl>

@@ -1,3 +1,5 @@
+import type { InquiryAttribution } from "@/lib/attribution";
+import { formatAttribution } from "@/lib/attribution";
 import { siteConfig } from "@/content/site";
 
 export type InquiryAttachment = {
@@ -19,6 +21,7 @@ export type InquiryInput = {
   timeline: string;
   website?: string; // honeypot
   attachments?: InquiryAttachment[];
+  attribution?: InquiryAttribution;
 };
 
 export type EmailNotifyResult = {
@@ -34,6 +37,7 @@ export type InquiryRecord = Omit<InquiryInput, "website"> & {
   createdAt: string;
   attachments: InquiryAttachment[];
   emailNotify?: EmailNotifyResult;
+  attribution?: InquiryAttribution;
 };
 
 function isCloudflareAccountId(value: string) {
@@ -282,6 +286,8 @@ function buildInquiryEmail(record: InquiryRecord) {
     `Fill: ${record.fillPreference || "—"}`,
     `Timeline: ${record.timeline || "—"}`,
     `Attachments: ${record.attachments.length}`,
+    `Attribution: ${formatAttribution(record.attribution)}`,
+    `User-Agent: ${record.attribution?.userAgent || "—"}`,
     "",
     "Message:",
     record.message,
@@ -300,6 +306,7 @@ function buildInquiryEmail(record: InquiryRecord) {
       <strong>Country:</strong> ${record.country || "—"}<br/>
       <strong>Product:</strong> ${record.productInterest || "—"}<br/>
       <strong>MOQ / Fill / Timeline:</strong> ${record.moq || "—"} · ${record.fillPreference || "—"} · ${record.timeline || "—"}</p>
+      <p><strong>Attribution:</strong> ${formatAttribution(record.attribution)}</p>
       <p><strong>Message</strong></p>
       <pre style="white-space:pre-wrap;background:#f4f7fb;padding:12px;border-radius:8px">${record.message
         .replace(/&/g, "&amp;")
@@ -489,6 +496,7 @@ export async function createInquiry(
     message: input.message.trim(),
     timeline: input.timeline || "",
     attachments: input.attachments || [],
+    attribution: input.attribution,
   };
 
   const kv = await getInquiryKv();

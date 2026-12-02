@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { articles } from "@/content/articles";
@@ -180,7 +181,8 @@ export default async function ProductDetailPage({ params }: Props) {
             ) : null}
           </div>
 
-          <aside className="h-fit rounded-3xl border border-[color:var(--ad-line)] bg-white/90 p-6">
+          <aside className="space-y-6">
+            <div className="h-fit rounded-3xl border border-[color:var(--ad-line)] bg-white/90 p-6">
             <h2 className="text-xs font-semibold tracking-[0.18em] text-[color:var(--ad-muted)] uppercase">
               Spec sheet
             </h2>
@@ -216,6 +218,14 @@ export default async function ProductDetailPage({ params }: Props) {
                 </dd>
               </div>
             </dl>
+            </div>
+            <InquireCta
+              tone="light"
+              product={product.shortName}
+              title={`Inquire about ${product.shortName}`}
+              description="Tell us your market and MOQ — we reply with fill options and sampling timing within 24 hours."
+              primaryLabel="Request a quote"
+            />
           </aside>
         </div>
       </article>

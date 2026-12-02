@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   Accordion,
@@ -9,7 +10,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { buttonVariants } from "@/components/ui/button";
 import {
   articleSeriesMeta,
   articles,
@@ -25,7 +25,6 @@ import {
   faqJsonLd,
   pageTitle,
 } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -187,24 +186,11 @@ export default async function InsightDetailPage({ params }: Props) {
             </section>
           ) : null}
 
-          <div className="mt-12 rounded-2xl bg-[color:var(--ad-ink)] p-8 text-white">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl">
-              Need a factory brief reviewed?
-            </h2>
-            <p className="mt-2 text-white/70">
-              Send your tech pack or reference sample notes — we will map MOQ,
-              fill, and sampling timing.
-            </p>
-            <Link
-              href="/inquire"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-6 bg-[color:var(--ad-glacier)] text-[color:var(--ad-ink)] hover:bg-white",
-              )}
-            >
-              Inquire now
-            </Link>
-          </div>
+          <InquireCta
+            className="mt-12"
+            title="Need a factory brief reviewed?"
+            description="Send your tech pack or reference sample notes — we will map MOQ, fill, and sampling timing within 24 hours."
+          />
         </div>
       </article>
     </>

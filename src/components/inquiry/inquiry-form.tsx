@@ -1,11 +1,18 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { products } from "@/content/products";
+import { siteConfig } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackEvent } from "@/lib/analytics";
+import {
+  captureAttributionFromLocation,
+  readStoredAttribution,
+  type StoredAttribution,
+} from "@/lib/attribution";
 
 type InquiryFormProps = {
   defaultProduct?: string;
@@ -17,14 +24,45 @@ type FormState =
   | { status: "success"; id: string }
   | { status: "error"; messages: string[] };
 
+function whatsappFollowUpHref(inquiryId: string) {
+  const text = encodeURIComponent(
+    `Hi Leap Clothes — following up on inquiry ${inquiryId}. ${siteConfig.whatsappMessage}`,
+  );
+  return `${siteConfig.whatsappUrl}?text=${text}`;
+}
+
 export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormProps) {
   const [state, setState] = useState<FormState>({ status: "idle" });
   const [fileNames, setFileNames] = useState<string[]>([]);
+  const [attribution, setAttribution] = useState<StoredAttribution | null>(null);
+
+  useEffect(() => {
+    const captured = captureAttributionFromLocation(
+      window.location.search,
+      window.location.pathname,
+      document.referrer || "",
+    );
+    setAttribution(captured);
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+
+    const latest = readStoredAttribution() || attribution;
+    if (latest) {
+      data.set("utm_source", latest.utmSource || "");
+      data.set("utm_medium", latest.utmMedium || "");
+      data.set("utm_campaign", latest.utmCampaign || "");
+      data.set("utm_content", latest.utmContent || "");
+      data.set("utm_term", latest.utmTerm || "");
+      data.set("landing_path", latest.landingPath || window.location.pathname);
+      data.set("referrer", latest.referrer || document.referrer || "");
+    } else {
+      data.set("landing_path", window.location.pathname);
+      data.set("referrer", document.referrer || "");
+    }
 
     setState({ status: "submitting" });
 
@@ -48,6 +86,17 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
         return;
       }
 
+      trackEvent("inquire_submit", {
+        inquiryId: payload.id,
+        path: window.location.pathname,
+        attribution: {
+          utmSource: latest?.utmSource,
+          utmMedium: latest?.utmMedium,
+          utmCampaign: latest?.utmCampaign,
+          landingPath: latest?.landingPath || window.location.pathname,
+        },
+      });
+
       setState({ status: "success", id: payload.id });
       setFileNames([]);
       form.reset();
@@ -60,25 +109,46 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
   }
 
   if (state.status === "success") {
+    const wa = whatsappFollowUpHref(state.id);
     return (
       <div className="rounded-2xl border border-[color:var(--ad-line)] bg-white/80 p-8 shadow-[0_20px_60px_-40px_rgba(11,31,51,0.45)]">
         <p className="text-xs font-semibold tracking-[0.2em] text-[color:var(--ad-teal)] uppercase">
           Inquiry received
         </p>
         <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-          Thanks — we will reply shortly.
+          Thanks — next steps are clear.
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[color:var(--ad-muted)]">
-          Your inquiry ID is <span className="font-semibold text-[color:var(--ad-ink)]">{state.id}</span>.
-          Keep it for follow-up. Our sourcing desk usually responds within one business day.
+          Your inquiry ID is{" "}
+          <span className="font-semibold text-[color:var(--ad-ink)]">{state.id}</span>.
+          Keep it for follow-up. Yam aims to reply with pricing direction within{" "}
+          <strong className="text-[color:var(--ad-ink)]">24 hours</strong>.
         </p>
-        <Button
-          type="button"
-          className="mt-6"
-          onClick={() => setState({ status: "idle" })}
-        >
-          Submit another inquiry
-        </Button>
+        <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm text-[color:var(--ad-muted)]">
+          <li>We review silhouette, fill preference, and MOQ.</li>
+          <li>You receive a feasibility + pricing direction note.</li>
+          <li>Optional: continue on WhatsApp with your inquiry ID for faster clarifications.</li>
+        </ol>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={wa}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() =>
+              trackEvent("whatsapp_click", {
+                label: "inquiry_success",
+                inquiryId: state.id,
+                href: wa,
+              })
+            }
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#25D366] px-4 text-sm font-medium text-white hover:bg-[#1ebe57]"
+          >
+            Continue on WhatsApp
+          </a>
+          <Button type="button" variant="outline" onClick={() => setState({ status: "idle" })}>
+            Submit another inquiry
+          </Button>
+        </div>
       </div>
     );
   }
@@ -183,7 +253,14 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
         </Field>
       </div>
 
-      {/* Honeypot */}
+      {/* Attribution + honeypot */}
+      <input type="hidden" name="utm_source" value={attribution?.utmSource || ""} />
+      <input type="hidden" name="utm_medium" value={attribution?.utmMedium || ""} />
+      <input type="hidden" name="utm_campaign" value={attribution?.utmCampaign || ""} />
+      <input type="hidden" name="utm_content" value={attribution?.utmContent || ""} />
+      <input type="hidden" name="utm_term" value={attribution?.utmTerm || ""} />
+      <input type="hidden" name="landing_path" value={attribution?.landingPath || ""} />
+      <input type="hidden" name="referrer" value={attribution?.referrer || ""} />
       <div className="absolute -left-[9999px] opacity-0" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -199,7 +276,7 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-[color:var(--ad-muted)]">
-          Required: name, email, project details. Files stored securely for Yam.
+          Required: name, email, project details. 24h quote direction after submit.
         </p>
         <Button type="submit" disabled={state.status === "submitting"} size="lg">
           {state.status === "submitting" ? "Sending…" : "Send inquiry"}

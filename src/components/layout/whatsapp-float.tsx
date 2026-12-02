@@ -1,4 +1,7 @@
+"use client";
+
 import { siteConfig } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 
 function whatsappHref() {
   const text = encodeURIComponent(siteConfig.whatsappMessage);
@@ -6,13 +9,21 @@ function whatsappHref() {
 }
 
 export function WhatsappFloat() {
+  const href = whatsappHref();
   return (
     <a
-      href={whatsappHref()}
+      href={href}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
       title="WhatsApp"
+      onClick={() =>
+        trackEvent("whatsapp_click", {
+          label: "float",
+          href,
+          path: typeof window !== "undefined" ? window.location.pathname : undefined,
+        })
+      }
       className="fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 inline-flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgba(37,211,102,0.95)] transition hover:scale-105 hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:right-5 sm:bottom-5 sm:size-14"
     >
       <WhatsappIcon className="size-6 sm:size-7" />

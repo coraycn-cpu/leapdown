@@ -144,16 +144,17 @@
 
 **工程**
 
-- [ ] 接入 Search Console / Analytics（或 CF Web Analytics + 自定义转化日志）
-- [ ] 询盘写入 `utm_*`、`landingPath`、`userAgent`
-- [ ] 询盘成功页强化（LC#、下一步、WhatsApp 深链带 LC#）
-- [ ] 全站 CTA 组件统一（文章/产品/FAQ）
-- [ ] WhatsApp 点击埋点
+- [x] 轻量转化事件 `/api/events`（page_view / cta_click / inquire_submit / whatsapp_click）→ KV
+- [x] 询盘写入 `utm_*`、`landingPath`、`referrer`、`userAgent`
+- [x] 询盘成功页强化（LC#、下一步、WhatsApp 深链带 LC#）
+- [x] 全站 CTA 组件统一（文章/产品/FAQ → `InquireCta`）
+- [x] WhatsApp 浮窗点击埋点
+- [ ] 接入 Search Console / CF Web Analytics（需账号侧人工验证，见 `docs/ops/analytics-setup.md`）
 
 **运营**
 
-- [ ] 首次回复英文模板定稿
-- [ ] 确认 Gmail 标签规则（询盘邮件自动归档）
+- [x] 首次回复英文模板定稿（`docs/ops/first-reply-template.md`）
+- [ ] 确认 Gmail 标签规则（询盘邮件自动归档）— 见模板文末
 
 **验收**：任意询盘可追溯来源页；成功页可继续 WhatsApp；后台能看到 UTM。
 
