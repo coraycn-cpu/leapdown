@@ -120,6 +120,7 @@ export const articles: Article[] = [
     secondaryKeywords: [
       "responsible down standard brands",
       "downpass certification jackets",
+      "RDS transaction certificate",
     ],
     relatedProductSlugs: ["nordic-expedition-parka", "alpine-city-puffer"],
     sections: [
@@ -136,6 +137,7 @@ export const articles: Article[] = [
           "RDS is widely recognized across global outdoor and fashion supply chains.",
           "Downpass is frequently requested in parts of the European market and emphasizes testing plus traceability.",
           "Your OEM should tell you which pathway is already active for available lots—switching mid-season is expensive.",
+          "Once you pick a pathway, learn the paperwork layer: a site Scope Certificate is not the same as a shipment Transaction Certificate—see our dedicated SC vs TC guide for hangtag claims.",
         ],
       },
     ],
@@ -144,6 +146,11 @@ export const articles: Article[] = [
         question: "Can a factory support both RDS and Downpass?",
         answer:
           "Yes. Many export factories maintain dual pathways, but availability depends on current fill lots and the product’s target market.",
+      },
+      {
+        question: "Is a Scope Certificate enough to print an RDS hangtag?",
+        answer:
+          "Usually not. Hangtag claims need lot-level Transaction Certificate evidence for the fill used in your order, not only a factory Scope Certificate.",
       },
     ],
   },
@@ -1136,6 +1143,154 @@ export const articles: Article[] = [
         question: "Should every down jacket be machine-washable?",
         answer:
           "No. Some coated or highly fashion-finished shells are better spot-cleaned. Match the claim to tested reality.",
+      },
+    ],
+  },
+  {
+    slug: "down-jacket-sample-fee-refund-policy-for-brands",
+    title: "Down Jacket Sample Fees: What Brands Should Ask Before Paying",
+    excerpt:
+      "How OEM sample / development fees work, when they become a credit, and the questions that prevent “refundable” surprises.",
+    answerLead:
+      "Sample development fees pay for pattern work, small-lot materials, and prototype labor—not a catalog souvenir. At Leap Clothes (立品服饰), fees are credited when bulk for that single style reaches 150 pieces; orders for the same style can accumulate toward 150. Always confirm credit vs cash refund, per-style rules, and the quantity threshold in writing before you pay.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 8,
+    tags: ["sourcing"],
+    coverImage: "/images/capabilities-sample-room.jpg",
+    coverAlt:
+      "Sample room with down jacket prototypes and fabric boards ready for brand review",
+    primaryKeyword: "down jacket sample fee refund",
+    secondaryKeywords: [
+      "sample development fee OEM down jacket",
+      "is sample fee refundable after bulk order",
+      "custom puffer jacket sampling cost",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "atelier-quilted-liner",
+      "featherlight-packable-jacket",
+    ],
+    sections: [
+      {
+        heading: "What the fee actually covers",
+        body: [
+          "A usable down sample is not a free leftover from bulk. Pattern CAD, size checks, shell and lining cut from small yardage, fill purchased off the bulk price curve, zipper/trim kits, and skilled baffle filling all land in the first garment.",
+          "Revision rounds after fit or loft feedback are separate work. Ask whether the quoted fee includes one revision or only the first proto—then budget time for a salesman sample if photography or wholesale needs it.",
+        ],
+      },
+      {
+        heading: "Credit vs cash refund (and why the wording matters)",
+        body: [
+          "Most factories “refund” by crediting the bulk invoice for the same approved style—not by wiring cash back to your account. That is normal in OEM apparel; the risk is vague language that never states when the credit triggers.",
+          "Common traps: credit only if you hit a high MOQ in one PO; credit only on the first colorway; credit expires if you pause a season; credit applies to a different style in the same shipment. Put the trigger on the quotation.",
+        ],
+      },
+      {
+        heading: "Leap Clothes policy in plain numbers",
+        body: [
+          "Custom programs can start from 50 pieces. Sample / style development typically lands in about 2 weeks once materials and tech notes are clear.",
+          "Sample development fees are credited when bulk production for that single style reaches 150 pieces. Orders for the same style can accumulate toward the 150-piece threshold—so a 50 + 50 + 50 path can still unlock the credit if it is the same approved style.",
+          "If you sample three silhouettes and only one goes to bulk, only that style’s fee follows the 150-piece rule. Treat the other two as paid R&D unless you later produce them.",
+        ],
+      },
+      {
+        heading: "Buyer checklist before you pay the sample invoice",
+        body: [
+          "Confirm: same-style credit only; cumulative or single-PO quantity; credit line on deposit vs balance invoice; what happens if specs change after approval; revision fee schedule; sample lead time in calendar days.",
+          "Send a brief that includes silhouette references, target market, fill preference, target quantity, and certification needs so the first sample is closer to sellable bulk—not a decorative dead end.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a down jacket sample fee refundable after a bulk order?",
+        answer:
+          "Usually as an invoice credit for the same style, not a cash refund. At Leap Clothes, the credit applies when bulk for that single style reaches 150 pieces (orders can accumulate).",
+      },
+      {
+        question: "Does a 50-piece pilot unlock the sample-fee credit?",
+        answer:
+          "A 50-piece order meets our custom MOQ floor, but the sample-fee credit triggers at 150 bulk pieces for that style. You can accumulate multiple orders of the same style to reach 150.",
+      },
+      {
+        question: "What should I ask a factory that only says “refundable on bulk”?",
+        answer:
+          "Ask for the exact quantity threshold, whether quantity can accumulate, whether the credit is cash or invoice deduction, and whether a style change voids the credit.",
+      },
+    ],
+  },
+  {
+    slug: "rds-scope-certificate-vs-transaction-certificate",
+    title: "RDS Scope Certificate vs Transaction Certificate for Brands",
+    excerpt:
+      "Why a factory Scope Certificate is not enough for hangtag claims—and how Transaction Certificates protect your order.",
+    answerLead:
+      "An RDS Scope Certificate shows a site is audited and allowed to handle certified down. A Transaction Certificate (TC) documents certified volume for a specific shipment. Brands that need an on-product or hangtag claim must collect the TC chain for their lots—not only a factory SC PDF from last year’s audit.",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 8,
+    tags: ["certification", "sourcing"],
+    coverImage: "/images/insights-macro.jpg",
+    coverAlt:
+      "Macro view of down fill and shell fabric used in certified apparel programs",
+    primaryKeyword: "RDS transaction certificate vs scope certificate",
+    secondaryKeywords: [
+      "RDS TC down jacket",
+      "responsible down standard documents brands",
+      "RDS claim hangtag apparel",
+    ],
+    relatedProductSlugs: [
+      "nordic-expedition-parka",
+      "alpine-city-puffer",
+      "pastel-cloud-coat",
+    ],
+    sections: [
+      {
+        heading: "The two documents buyers confuse",
+        body: [
+          "Scope Certificate (SC): site-level, usually annual. It proves the organization was audited against the standard and may handle certified material under defined scopes.",
+          "Transaction Certificate (TC): shipment/lot-level. It reconciles certified input and output volumes between certified sites for a specific transfer. Your finished-goods claim depends on this chain holding together for your PO.",
+        ],
+      },
+      {
+        heading: "What this means in a private-label brief",
+        body: [
+          "Writing “RDS factory” in a lookbook is not the same as shipping an RDS claim. Marketplace and retailer teams increasingly ask for TC evidence tied to the fill lots inside your jackets.",
+          "Tell your OEM early whether you need: (1) RDS-ready sourcing without on-product claims, or (2) full claim support with TC documentation. Pathway (2) affects fill lead time, lot choice, and paperwork cost.",
+        ],
+      },
+      {
+        heading: "Practical steps before sampling",
+        body: [
+          "Ask which fill lots are currently available with a clean TC path for your target season.",
+          "Put species, fill power / test method, down content, cleanliness limits, and “TC required per lot” into the tech pack or PO notes.",
+          "Decide who pays TC / label-release fees and who stores the PDFs—brand, importer, or factory desk—so launch week is not a scramble.",
+        ],
+      },
+      {
+        heading: "How Leap Clothes supports the conversation",
+        body: [
+          "We maintain RDS-ready sourcing pathways for duck and goose programs and help brands choose whether a claim is required for the retail channel or whether “RDS-ready without hangtag claim” is enough for a first capsule.",
+          "Pair certification planning with free fabric/trim matching and process standards so the certified fill is not wasted on a construction that fails leakage or loft checks at PP.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a factory RDS Scope Certificate enough for my hangtag?",
+        answer:
+          "No. An SC shows capability. Hangtag or on-product claims need Transaction Certificate evidence for the material lots used in your order.",
+      },
+      {
+        question: "Do I need RDS TCs for every first collection?",
+        answer:
+          "Only if your channel requires the claim. Many SME launches start RDS-ready without hangtag claims, then add full TC documentation when a retailer or marketplace demands it.",
+      },
+      {
+        question: "RDS or Downpass—does the SC vs TC logic change?",
+        answer:
+          "The brand-level lesson is the same: site capability documents are not shipment evidence. Align the standard to your market, then collect the lot-level paperwork that standard requires.",
       },
     ],
   },
