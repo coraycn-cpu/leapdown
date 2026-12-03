@@ -60,6 +60,8 @@ export const articles: Article[] = [
     publishedAt: "2026-09-12",
     updatedAt: "2026-11-02",
     readingMinutes: 7,
+    coverImage: "/images/article-choose-fill-power.jpg",
+    coverAlt: "Down clusters and loft gauge on a studio table for fill power selection",
     tags: ["materials", "sourcing"],
     primaryKeyword: "how to choose fill power down jacket",
     secondaryKeywords: [
@@ -115,6 +117,8 @@ export const articles: Article[] = [
     publishedAt: "2026-08-03",
     updatedAt: "2026-10-21",
     readingMinutes: 6,
+    coverImage: "/images/article-rds-vs-downpass.jpg",
+    coverAlt: "Certification hangtags beside a folded down jacket on a desk",
     tags: ["certification", "sourcing"],
     primaryKeyword: "RDS vs Downpass",
     secondaryKeywords: [
@@ -164,6 +168,8 @@ export const articles: Article[] = [
     publishedAt: "2026-07-18",
     updatedAt: "2026-11-10",
     readingMinutes: 8,
+    coverImage: "/images/article-sampling-timeline.jpg",
+    coverAlt: "Down jacket samples hanging in a bright sample room with measuring tools",
     tags: ["process", "sourcing"],
     primaryKeyword: "down jacket sampling timeline",
     secondaryKeywords: [
@@ -215,6 +221,8 @@ export const articles: Article[] = [
     publishedAt: "2026-06-22",
     updatedAt: "2026-09-30",
     readingMinutes: 6,
+    coverImage: "/images/article-anti-leak-stitching.jpg",
+    coverAlt: "Macro view of anti-leak stitching along a down jacket seam",
     tags: ["process", "materials"],
     primaryKeyword: "anti-leak stitching down jacket",
     secondaryKeywords: [
@@ -260,6 +268,8 @@ export const articles: Article[] = [
     publishedAt: "2026-05-09",
     updatedAt: "2026-10-05",
     readingMinutes: 7,
+    coverImage: "/images/article-private-label-moq.jpg",
+    coverAlt: "Small-batch private label down jackets stacked in a garment workshop",
     tags: ["sourcing"],
     primaryKeyword: "private label down outerwear MOQ",
     secondaryKeywords: [
@@ -303,6 +313,8 @@ export const articles: Article[] = [
     publishedAt: "2026-11-18",
     updatedAt: "2026-12-01",
     readingMinutes: 6,
+    coverImage: "/images/product-neon-crop-bubble.jpg",
+    coverAlt: "Cropped bubble down jacket silhouette for DTC brands",
     tags: ["process", "sourcing"],
     primaryKeyword: "cropped bubble down jacket OEM",
     secondaryKeywords: [
@@ -346,6 +358,8 @@ export const articles: Article[] = [
     publishedAt: "2026-11-10",
     updatedAt: "2026-12-01",
     readingMinutes: 7,
+    coverImage: "/images/product-reversible-mirror-shell.jpg",
+    coverAlt: "Reversible dual-face down jacket shell sample",
     tags: ["process", "materials"],
     primaryKeyword: "reversible down jacket manufacturer",
     secondaryKeywords: [
@@ -389,6 +403,8 @@ export const articles: Article[] = [
     publishedAt: "2026-10-28",
     updatedAt: "2026-12-01",
     readingMinutes: 6,
+    coverImage: "/images/product-oversized-tech-utility.jpg",
+    coverAlt: "Oversized techwear utility down puffer for street brands",
     tags: ["process", "sourcing"],
     primaryKeyword: "techwear down jacket OEM China",
     secondaryKeywords: [
@@ -432,6 +448,8 @@ export const articles: Article[] = [
     publishedAt: "2026-10-12",
     updatedAt: "2026-12-01",
     readingMinutes: 8,
+    coverImage: "/images/product-denim-hybrid-trucker.jpg",
+    coverAlt: "Denim and down hybrid trucker jacket production reference",
     tags: ["materials", "process"],
     primaryKeyword: "denim down jacket manufacturer",
     secondaryKeywords: [
@@ -475,6 +493,8 @@ export const articles: Article[] = [
     publishedAt: "2026-09-30",
     updatedAt: "2026-12-01",
     readingMinutes: 6,
+    coverImage: "/images/product-pastel-cloud-coat.jpg",
+    coverAlt: "Pastel longline cloud down coat for campaign hero SKUs",
     tags: ["materials", "sourcing"],
     primaryKeyword: "pastel long down coat OEM",
     secondaryKeywords: [
@@ -518,6 +538,8 @@ export const articles: Article[] = [
     publishedAt: "2026-09-20",
     updatedAt: "2026-12-01",
     readingMinutes: 5,
+    coverImage: "/images/product-racing-stripe-bomber.jpg",
+    coverAlt: "Sport-lifestyle racing stripe down bomber jacket",
     tags: ["process", "sourcing"],
     primaryKeyword: "down bomber jacket OEM",
     secondaryKeywords: [
@@ -561,6 +583,8 @@ export const articles: Article[] = [
     publishedAt: "2026-08-22",
     updatedAt: "2026-12-01",
     readingMinutes: 5,
+    coverImage: "/images/article-brief-whatsapp-oem.jpg",
+    coverAlt: "Phone and fabric swatches for briefing a China down OEM",
     tags: ["sourcing"],
     primaryKeyword: "how to brief down jacket OEM China",
     secondaryKeywords: [
@@ -606,6 +630,8 @@ export const articles: Article[] = [
     publishedAt: "2026-08-01",
     updatedAt: "2026-12-01",
     readingMinutes: 7,
+    coverImage: "/images/article-manufacturer-selection.jpg",
+    coverAlt: "Buyer reviewing finished down jackets on a factory floor",
     tags: ["sourcing", "certification"],
     primaryKeyword: "custom down jacket manufacturer",
     secondaryKeywords: [
@@ -1157,9 +1183,8 @@ export const articles: Article[] = [
     updatedAt: "2026-12-02",
     readingMinutes: 8,
     tags: ["sourcing"],
-    coverImage: "/images/capabilities-sample-room.jpg",
-    coverAlt:
-      "Sample room with down jacket prototypes and fabric boards ready for brand review",
+    coverImage: "/images/article-sample-fee-refund.jpg",
+    coverAlt: "Sample jacket and development notes for sample fee refund policy",
     primaryKeyword: "down jacket sample fee refund",
     secondaryKeywords: [
       "sample development fee OEM down jacket",
@@ -1428,8 +1453,8 @@ export const articles: Article[] = [
     readingMinutes: 7,
     tags: ["process", "sourcing"],
     series: "process-problems",
-    coverImage: "/images/capabilities-sample-room.jpg",
-    coverAlt: "Sample room inspection of down jackets before bulk acceptance",
+    coverImage: "/images/article-qc-bulk-checklist.jpg",
+    coverAlt: "Checklist and measuring tape on cartons of bulk down jackets",
     primaryKeyword: "QC checklist before accepting bulk downwear",
     secondaryKeywords: [
       "down jacket bulk QC checklist",
