@@ -6,6 +6,7 @@ import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { articles } from "@/content/articles";
+import { commercialFacts } from "@/content/commercial";
 import { getProduct, products } from "@/content/products";
 import {
   breadcrumbJsonLd,
@@ -218,6 +219,11 @@ export default async function ProductDetailPage({ params }: Props) {
                 </dd>
               </div>
             </dl>
+            <p className="mt-5 border-t border-[color:var(--ad-line)] pt-4 text-xs leading-relaxed text-[color:var(--ad-muted)]">
+              Company custom floor: {commercialFacts.moqFromPcs} pcs. Program
+              MOQ above reflects typical shell/trim drivers for this silhouette;
+              pilots can often start leaner with stock shells—ask on inquiry.
+            </p>
             </div>
             <InquireCta
               tone="light"

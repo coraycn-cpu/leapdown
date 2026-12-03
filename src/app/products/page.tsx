@@ -37,13 +37,13 @@ export default async function ProductsPage({ searchParams }: Props) {
       <PageHero
         eyebrow="Product system"
         title="Programs with street energy and factory discipline"
-        description="Each program is a manufacturable starting point—fill power ranges, shell options, MOQ guidance, and sampling timing included."
+        description="Each program is a manufacturable starting point—fill power ranges, shell options, MOQ guidance, and sampling timing included. Company custom starts from 50 pcs; listed program MOQs show shell/trim-driven pilots."
         primaryCta={{ href: "/inquire", label: "Request a quote" }}
       />
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-5 flex items-end justify-between gap-4">
           <p className="text-sm text-[color:var(--ad-muted)]">
-            {result.total} product programs
+            {result.total} product programs · custom floor from 50 pcs
           </p>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
