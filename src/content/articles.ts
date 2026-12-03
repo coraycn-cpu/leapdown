@@ -175,6 +175,7 @@ export const articles: Article[] = [
     secondaryKeywords: [
       "OEM sampling schedule China",
       "low MOQ down jacket factory",
+      "fall winter down jacket production calendar",
     ],
     relatedProductSlugs: [
       "featherlight-packable-jacket",
@@ -186,6 +187,7 @@ export const articles: Article[] = [
         body: [
           "Send graded size charts, reference garments, shell preferences, and target retail price.",
           "Missing fill weight or baffle intent is the most common reason samples miss loft expectations.",
+          "At Leap Clothes, once materials and tech notes are clear, sample development typically lands in about 2 weeks—use the F/W production calendar article when you also need freight and peak-season buffers.",
         ],
       },
       {
@@ -1509,6 +1511,160 @@ export const articles: Article[] = [
         question: "Factory QC means I can skip inbound checks?",
         answer:
           "No. Factory piece checks catch construction defects; inbound checks still catch packing, labeling, and transit compression issues.",
+      },
+    ],
+  },
+  {
+    slug: "fall-winter-down-jacket-production-calendar",
+    title: "Fall/Winter Down Jacket Production Calendar for Brands",
+    excerpt:
+      "A realistic F/W calendar from brief to bulk shipping—quotes, materials, sampling, PP approval, and freight buffers for down jackets.",
+    answerLead:
+      "Plan fall/winter down programs backward from your in-store or DTC launch date with buffers for material booking, one sample revision, PP approval, bulk, QC/packing, and freight. At Leap Clothes, samples typically land in about 2 weeks and bulk windows commonly start from about 4 weeks after approval—peak season and custom shells add time, so lock briefs early.",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 8,
+    tags: ["sourcing"],
+    coverImage: "/images/article-sampling-timeline.jpg",
+    coverAlt:
+      "Calendar and sample jackets on a sourcing desk for fall winter planning",
+    primaryKeyword: "fall winter down jacket production calendar",
+    secondaryKeywords: [
+      "down jacket lead time calendar brands",
+      "FW outerwear OEM timeline",
+      "when to start sampling down jackets",
+    ],
+    relatedProductSlugs: [
+      "nordic-expedition-parka",
+      "pastel-cloud-coat",
+      "alpine-city-puffer",
+    ],
+    sections: [
+      {
+        heading: "Work backward from the real drop date",
+        body: [
+          "Write the date goods must be on the shelf, in the warehouse, or live on DTC—then subtract freight, customs, QC/pack, bulk sewing, material lead time, and at least one sample revision.",
+          "Fashion calendars slip when brands treat “bulk from ~4 weeks” as the whole story. Freight and carton booking are part of the critical path, especially for air vs sea decisions.",
+        ],
+      },
+      {
+        heading: "A practical stage map (Leap Clothes baseline)",
+        body: [
+          "Quote & brief alignment: aim for a clear reply within 24 hours once silhouette, market, fill preference, and target quantity are in the brief.",
+          "Materials & trims: stock-adjacent shells move faster; custom dyes, special hardware, and RDS claim pathways need earlier booking.",
+          "Sample / style development: typically about 2 weeks after materials and tech notes are clear.",
+          "Comments + revision: budget calendar days for your internal review—not only factory sewing time.",
+          "Bulk after approval: delivery windows commonly start from about 4 weeks, depending on materials and order complexity.",
+          "QC, packing, and ship: piece checks, carton marks, and loft-recovery packing instructions belong on the calendar before freight cut-off.",
+        ],
+      },
+      {
+        heading: "Peak-season traps for F/W drops",
+        body: [
+          "Shell dye houses and branded zipper mills tighten in late summer; waiting until August to confirm colorways is how launches miss October.",
+          "Multiple colorways with broken size curves multiply markers and packing complexity—cut assortment early if the drop date is fixed.",
+          "Certification paperwork (for example RDS Transaction Certificates when you need hangtag claims) can add administrative days after sewing is done.",
+        ],
+      },
+      {
+        heading: "What to send us to protect the calendar",
+        body: [
+          "References or a tech pack, target markets, fill preference, MOQ range, certification needs, and the hard delivery date.",
+          "Use the OEM brief template at /resources/oem-brief so quote, sampling, and PP criteria start aligned—fewer revision loops mean a safer F/W ship week.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When should I start sampling for a fall launch?",
+        answer:
+          "For Northern Hemisphere fall retail, many brands should be in sampling by late spring / early summer so bulk and freight still have buffers. Exact months depend on sea vs air and how custom the shell program is.",
+      },
+      {
+        question: "Can a 50-piece pilot still fit a tight calendar?",
+        answer:
+          "Yes—Leap Clothes custom starts from 50 pcs, which helps pilots. Calendar risk usually comes from custom materials and revision rounds, not sewing capacity alone.",
+      },
+      {
+        question: "How does this differ from a generic sampling timeline article?",
+        answer:
+          "A sampling timeline covers proto loops; this calendar adds freight, peak-season material risk, and the backward plan from a drop date so F/W launches do not under-buffer.",
+      },
+    ],
+  },
+  {
+    slug: "down-jacket-tech-pack-checklist-for-oem",
+    title: "Down Jacket Tech Pack Checklist for OEM Briefs",
+    excerpt:
+      "The minimum tech-pack fields brands should lock before a China down OEM can quote and sample without expensive guesswork.",
+    answerLead:
+      "A usable down jacket tech pack (or structured brief) should lock silhouette references, measurement chart, shell/lining direction, fill power and fill weight map, baffle/construction notes, trims/branding, certifications, size curve, and target timing. Missing fields force factories to guess—and guesses show up as sample revisions and quote churn.",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 7,
+    tags: ["sourcing"],
+    coverImage: "/images/article-brief-whatsapp-oem.jpg",
+    coverAlt:
+      "Tech pack pages, measurement chart, and fabric swatches for a down OEM brief",
+    primaryKeyword: "down jacket tech pack checklist OEM",
+    secondaryKeywords: [
+      "tech pack for down jacket manufacturer",
+      "OEM brief checklist puffer jacket",
+      "what to include in down jacket tech pack",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "atelier-quilted-liner",
+      "featherlight-packable-jacket",
+    ],
+    sections: [
+      {
+        heading: "Must-have fields before the first quote",
+        body: [
+          "Silhouette: flat sketches or clear reference photos (front/back/side) plus intended gender/fit.",
+          "Measurements: key points with tolerances; note if the block is women’s, men’s, or unisex.",
+          "Shell & lining direction: fabric family, hand-feel, down-proof expectation, and whether custom dye is required.",
+          "Fill: duck vs goose, target fill power / test method, down content if known, and approximate fill weight by zone.",
+        ],
+      },
+      {
+        heading: "Construction and branding details that change price",
+        body: [
+          "Baffle method (sewn-through vs box), stitch package notes, and anti-leak expectations.",
+          "Zippers, snaps, elastic, logos, woven labels, hangtags, and packaging—list brands or “open to OEM match.”",
+          "Care claim intent (machine wash vs spot clean) so lab and label text do not fight later.",
+        ],
+      },
+      {
+        heading: "Commercial fields factories need on day one",
+        body: [
+          "Target quantity / colorways, markets, certification pathway (RDS-ready vs hangtag claim), and hard delivery date.",
+          "Leap Clothes custom programs start from 50 pcs; sample fees credit when a single style reaches 150 bulk pcs cumulative—state your pilot path so quotes match reality.",
+        ],
+      },
+      {
+        heading: "No full tech pack yet?",
+        body: [
+          "Start with references + retail price architecture + climate market. We reverse-engineer a manufacturable BOM and help lock process standards during sampling.",
+          "Download the structured brief at /resources/oem-brief, or inquire with whatever you have—clear partial briefs beat scattered WhatsApp photos.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need a perfect tech pack to get a down OEM quote?",
+        answer:
+          "No. References plus market, fill preference, quantity, and timing are enough to start. A complete pack reduces revision rounds once you move past the first proto.",
+      },
+      {
+        question: "What field do brands forget most often?",
+        answer:
+          "Fill weight by zone and baffle method. Hangtag FP alone does not tell the factory how much loft each chamber should hold.",
+      },
+      {
+        question: "Where should I send the pack?",
+        answer:
+          "Use the inquire form or email the sourcing desk with one structured message; keep WhatsApp for fast clarifications after the brief is filed.",
       },
     ],
   },
