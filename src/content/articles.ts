@@ -1817,6 +1817,231 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "womens-vs-unisex-down-block-grading-oem",
+    title: "Women’s vs Unisex Down Block Grading for Private Label",
+    excerpt:
+      "How to choose a women’s or unisex block, what to grade beyond chest/length, and how fill weight must scale with size.",
+    answerLead:
+      "Pick the block from who you sell to—not from a vague “one size story.” A true women’s down block grades bust, shoulder, sleeve pitch, and hip ease differently than a unisex/men’s-derived block. Whatever you choose, publish a measurement chart with tolerances and a fill-weight ladder by size so larger sizes keep loft density instead of looking underfilled.",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 8,
+    tags: ["sourcing", "process"],
+    coverImage: "/images/product-neon-crop-bubble.jpg",
+    coverAlt:
+      "Cropped and longline down jackets on forms showing women’s and unisex proportions",
+    primaryKeyword: "unisex down jacket grading OEM",
+    secondaryKeywords: [
+      "women’s vs unisex puffer size chart",
+      "private label down jacket grading",
+      "size set sample down OEM",
+    ],
+    relatedProductSlugs: [
+      "neon-crop-bubble",
+      "pastel-cloud-coat",
+      "alpine-city-puffer",
+    ],
+    sections: [
+      {
+        heading: "When unisex works—and when it fails",
+        body: [
+          "Unisex blocks can work for oversized street silhouettes, liners, and packable shells where drop-shoulder ease hides fit differences.",
+          "They fail on cropped fashion lengths, shaped waists, and longline coats that need hip clearance and sleeve pitch for a women’s customer. Forcing one chart into both channels creates returns that look like “quality issues” but are grading choices.",
+        ],
+      },
+      {
+        heading: "What to grade beyond chest and length",
+        body: [
+          "Shoulder width, across-back, sleeve length from CB neck, bicep ease, hem circumference, and hood opening—these move with size as much as chest.",
+          "State how measurements are taken (flat, after fluff, on a form). Down loft changes apparent size; without a method row, sample comments argue about definitions instead of fit.",
+        ],
+      },
+      {
+        heading: "Fill weight must climb with the size ladder",
+        body: [
+          "Copying one fill weight across XS–XL thins larger sizes. Pair the grade chart with grams-by-size (and zones for hero silhouettes).",
+          "Leap Clothes custom starts from 50 pcs—useful for testing one block before you split women’s and unisex colorways. Sample development typically lands in about 2 weeks once the chart and fill notes are clear.",
+        ],
+      },
+      {
+        heading: "Practical brand decision path",
+        body: [
+          "Sell primarily to women with fashion proportions → start women’s block; offer unisex only as a separate oversized story.",
+          "Sell street/unisex first → oversized unisex block, then add a women’s crop or longline as a second style—not a forced regrade of the same pattern.",
+          "Send references + target markets via /inquire or /resources/oem-brief; we help lock the block before you pay for a size set you do not need.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I grade a men’s block into women’s sizes?",
+        answer:
+          "You can try, but shoulder and bust balance usually need a true women’s pattern. Expect an extra sample round if you only scale numbers.",
+      },
+      {
+        question: "Do I always need a full size set before bulk?",
+        answer:
+          "Not always. Add a size set when the silhouette is new, fill weights jump sharply by size, or you are launching women’s and unisex from one family.",
+      },
+      {
+        question: "How does this affect MOQ?",
+        answer:
+          "Two blocks mean two pattern programs. Company custom floor is still 50 pcs, but colorway and shell drivers may quote higher pilots per style—plan assortment early.",
+      },
+    ],
+  },
+  {
+    slug: "oem-down-jacket-payment-terms-deposit-balance",
+    title: "Deposit & Balance Payment Terms for China Down OEM",
+    excerpt:
+      "How 30/70-style deposits work for custom down jackets, what the deposit covers, and how sample fees relate to bulk balances.",
+    answerLead:
+      "Most China down OEM programs use a deposit to start materials and production, then a balance before shipment—often discussed as roughly 30% / 70%, with exact splits written on the PI. The deposit is not a tip; it funds shell, fill, and line booking. Sample development fees are separate and, at Leap Clothes, credit when bulk for that single style reaches 150 pcs cumulative.",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 7,
+    tags: ["sourcing"],
+    coverImage: "/images/article-down-jacket-cost-drivers.jpg",
+    coverAlt:
+      "Proforma invoice and fabric swatches for a custom down jacket OEM order",
+    primaryKeyword: "OEM down jacket payment terms 30/70",
+    secondaryKeywords: [
+      "deposit before sampling China factory",
+      "down jacket OEM proforma invoice",
+      "sample fee credit vs bulk deposit",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "atelier-quilted-liner",
+      "featherlight-packable-jacket",
+    ],
+    sections: [
+      {
+        heading: "What the deposit actually buys",
+        body: [
+          "After PP approval, the deposit typically reserves shell dye lots, down purchase, trims, and production scheduling. Without it, factories cannot honestly hold peak-season capacity.",
+          "Ask the PI to list: style numbers, quantities, unit prices, deposit %, balance trigger (before ship / after inspection), and Incoterms.",
+        ],
+      },
+      {
+        heading: "Sample fees vs production deposit",
+        body: [
+          "Sample / development fees cover proto work and small-lot materials. They are not the same as the bulk deposit.",
+          "At Leap Clothes, sample fees are credited when bulk for that single style reaches 150 pieces (orders can accumulate). A 50-piece pilot meets the custom MOQ floor but does not by itself unlock the sample-fee credit until cumulative bulk hits 150 for that style.",
+        ],
+      },
+      {
+        heading: "Balance payment and risk control",
+        body: [
+          "Balance is commonly due before shipment once inspection criteria are met. Align photos, measurement reports, or third-party inspection language before the deposit so “ready to ship” is not a surprise argument.",
+          "Our sourcing desk aims to reply with pricing direction within 24 hours of a clear brief—use that window to clarify payment milestones in writing, not only on WhatsApp.",
+        ],
+      },
+      {
+        heading: "Buyer checklist before you wire",
+        body: [
+          "Confirm style, colorways, size breakdown, and PP approval status on the PI.",
+          "Confirm sample-fee credit rules and whether they appear as a line on the balance invoice.",
+          "Confirm lead time from deposit: bulk windows commonly start from about 4 weeks after approval, then add packing and freight.",
+          "Start with /inquire or /resources/oem-brief if you need a clean commercial outline before the first transfer.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is 30/70 mandatory?",
+        answer:
+          "It is a common pattern, not a law. The split should match material risk and order size—always take the numbers from your signed PI.",
+      },
+      {
+        question: "Do I pay a deposit before the first sample?",
+        answer:
+          "Sample fees are usually quoted separately for development. Bulk deposits normally follow PP approval when you commit to production.",
+      },
+      {
+        question: "Can sample fees offset the deposit?",
+        answer:
+          "At Leap Clothes they credit against bulk once the style hits 150 cumulative bulk pcs—not automatically against every deposit. Put the credit line on the invoice language.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-write-down-jacket-baffle-map-for-oem",
+    title: "How to Write a Down Jacket Baffle Map for Your Factory",
+    excerpt:
+      "A practical baffle / quilt map checklist so OEM partners can fill chambers correctly—channel width, zones, stitch notes, and fill grams.",
+    answerLead:
+      "A baffle map is the drawing that tells the factory where down goes and how chambers are built. At minimum it should show front/back (and sleeve/hood if needed) channel layout, construction type (sewn-through vs box), stitch or SPI notes, and target fill weight by zone. Without a map, “more loft” comments become guesswork and cold spots return in bulk.",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 8,
+    tags: ["process", "sourcing"],
+    coverImage: "/images/article-baffle-construction.jpg",
+    coverAlt:
+      "Quilt channel diagram and down jacket panel showing baffle layout",
+    primaryKeyword: "baffle map tech pack down jacket",
+    secondaryKeywords: [
+      "quilt map OEM specification",
+      "down jacket channel width tech pack",
+      "how to specify baffle layout factory",
+    ],
+    relatedProductSlugs: [
+      "reversible-mirror-shell",
+      "oversized-tech-utility",
+      "nordic-expedition-parka",
+    ],
+    sections: [
+      {
+        heading: "Minimum fields on the map",
+        body: [
+          "Views: front, back, and any complex panels (hood, sleeve, storm flap).",
+          "Channel geometry: width / direction, where channels stop (armhole, zipper, pocket).",
+          "Construction callout: sewn-through quilting vs box baffle (or hybrid zones).",
+          "Fill callout: grams or % of total fill per zone, tied to your size ladder.",
+        ],
+      },
+      {
+        heading: "Notes that prevent bulk surprises",
+        body: [
+          "Stitch density / needle guidance for anti-leak expectations on fashion shells.",
+          "Where logos or welded films interrupt chambers—factories need a fill detour, not a surprise hole.",
+          "Reversible styles need balance notes so one face does not starve the other of loft.",
+        ],
+      },
+      {
+        heading: "How the map connects to sampling",
+        body: [
+          "Proto validates the map; PP locks it with bulk materials. Changing channel width after salesman samples can reset both loft and cost.",
+          "Once the map and materials are clear, Leap Clothes sample development typically completes in about 2 weeks. Bulk windows commonly start from about 4 weeks after approval.",
+        ],
+      },
+      {
+        heading: "No CAD yet?",
+        body: [
+          "Mark channels on flat sketches or annotated photos and list zone priorities (for example “chest loft first”). We help turn that into a manufacturable baffle map with process standards before bulk.",
+          "Pair the map with fill-weight-by-size notes and send via /inquire or /resources/oem-brief.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a photo of a competitor jacket enough?",
+        answer:
+          "It is a start for silhouette, not a baffle map. Factories still need channel logic and fill targets to reproduce loft consistently.",
+      },
+      {
+        question: "Sewn-through or box baffle—where do I note it?",
+        answer:
+          "On the map per zone. Many fashion jackets mix sewn-through bodies with deeper channels or partial box areas; write the hybrid explicitly.",
+      },
+      {
+        question: "Does the map affect MOQ?",
+        answer:
+          "Complex maps raise sewing minutes and QC time, which can influence unit price more than the 50-pcs custom floor. Keep the first capsule map sewable.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {
