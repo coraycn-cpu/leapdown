@@ -204,7 +204,9 @@ export const products: Product[] = [
     ],
     relatedArticleSlugs: [
       "how-to-choose-fill-power-for-brand-jackets",
+      "down-jacket-fill-weight-by-size-for-brands",
       "down-jacket-sampling-timeline-for-startups",
+      "salesman-sample-vs-pp-sample-down-jacket",
       "down-jacket-sample-fee-refund-policy-for-brands",
       "rds-scope-certificate-vs-transaction-certificate",
       "fall-winter-down-jacket-production-calendar",
@@ -237,6 +239,7 @@ export const products: Product[] = [
       "rds-vs-downpass-for-apparel-brands",
       "rds-scope-certificate-vs-transaction-certificate",
       "how-to-choose-fill-power-for-brand-jackets",
+      "down-jacket-fill-weight-by-size-for-brands",
       "fall-winter-down-jacket-production-calendar",
     ],
     primaryKeyword: "goose down jacket manufacturer",
@@ -265,6 +268,7 @@ export const products: Product[] = [
     relatedArticleSlugs: [
       "anti-leak-stitching-for-downwear",
       "down-jacket-sampling-timeline-for-startups",
+      "salesman-sample-vs-pp-sample-down-jacket",
       "down-jacket-sample-fee-refund-policy-for-brands",
     ],
     primaryKeyword: "packable down jacket manufacturer",
@@ -293,6 +297,7 @@ export const products: Product[] = [
     relatedArticleSlugs: [
       "private-label-down-outerwear-moq-guide",
       "anti-leak-stitching-for-downwear",
+      "salesman-sample-vs-pp-sample-down-jacket",
       "down-jacket-sample-fee-refund-policy-for-brands",
     ],
     primaryKeyword: "private label down liner factory",
