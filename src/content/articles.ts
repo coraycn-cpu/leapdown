@@ -1668,6 +1668,155 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "down-jacket-fill-weight-by-size-for-brands",
+    title: "Fill Weight by Size: What Brands Must Spec Before Sampling",
+    excerpt:
+      "Why hangtag fill power is not enough—and how to set fill weight by size and zone so OEM samples match warmth, loft, and cost.",
+    answerLead:
+      "Fill power describes loft per ounce of down; fill weight is how many grams go into each size and zone. Brands should put target fill weight (with tolerance) by size—and ideally by chest/back/sleeve/hood—into the tech pack before the first sample. A high-FP jacket that is underfilled still feels cold and looks flat; overfilled baffles waste cost and raise leakage risk.",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 8,
+    tags: ["materials", "sourcing"],
+    coverImage: "/images/article-choose-fill-power.jpg",
+    coverAlt:
+      "Down fill being weighed beside a size chart for jacket sampling",
+    primaryKeyword: "down jacket fill weight by size",
+    secondaryKeywords: [
+      "fill weight vs fill power OEM",
+      "down fill grams per size tech pack",
+      "baffle fill weight private label",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "nordic-expedition-parka",
+      "pastel-cloud-coat",
+    ],
+    sections: [
+      {
+        heading: "Fill power ≠ warmth budget",
+        body: [
+          "Fill power (FP) tells you how much volume one ounce of down occupies under a lab method. It helps compare loft efficiency—not the finished jacket’s heat load.",
+          "Warmth and silhouette come from FP + fill weight + baffle map + shell. Specifying only “700 FP duck” leaves the factory free to guess grams, which is how first samples miss retail expectations.",
+        ],
+      },
+      {
+        heading: "What to write in the tech pack",
+        body: [
+          "List target fill weight in grams for each size (for example S/M/L/XL), plus an allowed tolerance such as ±5%.",
+          "When the silhouette is hero-driven—crop bubble, longline coat, expedition parka—break weight by zone: body front/back, sleeves, hood. Hero panels need enough loft; thin zones create cold spots that look like defects.",
+          "State whether measurements and loft checks are done flat, on a form, or after a fluff protocol so QC and sample comments share one definition.",
+        ],
+      },
+      {
+        heading: "How fill weight moves cost and MOQ conversations",
+        body: [
+          "Grams of fill are a direct material cost. Changing FP without changing weight can still shift price if the down grade changes; changing weight at the same FP almost always moves unit cost.",
+          "Leap Clothes custom programs start from 50 pcs. Colorway pilots may quote higher when shells or trims drive lots—but fill maps should still be locked early so quote, sample, and bulk speak the same language.",
+        ],
+      },
+      {
+        heading: "Sample loop without a fill map",
+        body: [
+          "If the first proto has no zone weights, comments become subjective (“needs more loft”). That burns a revision round that could have been a measurable +15 g on the chest chambers.",
+          "Once materials and tech notes—including fill weights—are clear, sample development at Leap Clothes typically lands in about 2 weeks. Bulk windows commonly start from about 4 weeks after approval.",
+          "Use /resources/oem-brief or inquire with your size curve and climate market; we help translate references into a manufacturable fill map before you cut bulk.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I only specify fill power and let the factory choose grams?",
+        answer:
+          "You can start a quote that way, but you should lock fill weight before approving a PP sample. Otherwise bulk can legally match FP while missing the loft and warmth you showed buyers.",
+      },
+      {
+        question: "Should every size use the same fill weight?",
+        answer:
+          "Usually no. Larger sizes need more grams to keep chamber density similar. Publish a size ladder, not a single number copied across the range.",
+      },
+      {
+        question: "How does this relate to cold spots?",
+        answer:
+          "Cold spots often come from underfilled chambers or stitch bridges—not only “bad down.” Zone weights plus a baffle map are the fix language factories can execute.",
+      },
+    ],
+  },
+  {
+    slug: "salesman-sample-vs-pp-sample-down-jacket",
+    title: "Salesman Sample vs PP Sample for Down Jackets",
+    excerpt:
+      "What each sample is for, which materials must match bulk, and which round brands should approve before production.",
+    answerLead:
+      "A salesman sample is built to sell—fit, loft look, and branding for buyers or photos. A PP (pre-production) sample is built to manufacture—final bulk shell, fill lot pathway, trims, labels, and construction as the sealed bulk reference. Approve the PP before cutting bulk; do not treat a salesman sample with substitute fabrics as your production standard.",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 7,
+    tags: ["sourcing", "process"],
+    coverImage: "/images/article-sampling-timeline.jpg",
+    coverAlt:
+      "Down jacket samples tagged for salesman and pre-production review",
+    primaryKeyword: "salesman sample vs PP sample down jacket",
+    secondaryKeywords: [
+      "pre-production sample OEM puffer",
+      "TOP sample down jacket brands",
+      "when to approve PP sample before bulk",
+    ],
+    relatedProductSlugs: [
+      "featherlight-packable-jacket",
+      "atelier-quilted-liner",
+      "alpine-city-puffer",
+    ],
+    sections: [
+      {
+        heading: "Salesman sample: sell the story",
+        body: [
+          "Use it for wholesale meetings, lookbooks, crowdfunding, or DTC creative. Priority is silhouette, loft appearance, and brand trims that photograph well.",
+          "Factories sometimes use nearest-available shell or fill for speed. That is acceptable for selling—dangerous if you freeze it as the bulk gold sample without checking material identity.",
+        ],
+      },
+      {
+        heading: "PP sample: lock the factory standard",
+        body: [
+          "PP (also called pre-production / TOP in some mills) should use the agreed bulk shell, lining, down pathway, zippers, labels, and packing notes.",
+          "Measurements, fill distribution, leakage risk points, and branding placement get signed off here. Later AQL / inbound checks compare bulk to this sealed reference—not to a moodboard photo.",
+        ],
+      },
+      {
+        heading: "A practical order of rounds",
+        body: [
+          "Proto / fit sample → revise structure and fill map → salesman sample if you need market feedback → PP sample with true bulk materials → size set if grading risk is high → bulk.",
+          "Skipping PP to save a week is how shade, loft, and trim surprises show up in cartons. Leap Clothes sample development typically completes in about 2 weeks once materials and tech notes are clear; plan the PP inside that calendar, not after freight is booked.",
+        ],
+      },
+      {
+        heading: "Fees, MOQ, and what “approval” means",
+        body: [
+          "Custom programs start from 50 pcs. Sample development fees are credited when bulk for that single style reaches 150 pcs (orders can accumulate).",
+          "Write on the approval email: style number, which sample type you are signing (salesman vs PP), material lot notes, and open issues that must not carry into bulk.",
+          "If you only have references today, start an inquiry or use /resources/oem-brief—we will map which round you actually need before you pay for the wrong sample.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is a salesman sample enough to start bulk?",
+        answer:
+          "Only if it was built with the final bulk materials and you explicitly treat it as the PP. If fabrics or fill were substituted, require a true PP before cutting.",
+      },
+      {
+        question: "What is a TOP sample?",
+        answer:
+          "Many factories use TOP interchangeably with PP—the sealed standard for bulk. Ask what materials it contains; the label matters less than the material identity.",
+      },
+      {
+        question: "Do I need a size set every time?",
+        answer:
+          "Not always. Add a size set when grading is aggressive, fill weights jump a lot by size, or the silhouette is new to your brand.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {
