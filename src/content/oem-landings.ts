@@ -174,6 +174,8 @@ export const oemLandings: OemLanding[] = [
       "down-cleanliness-oxygen-number-turbidity",
       "packing-and-shipping-down-jackets-for-export",
       "qc-checklist-before-accepting-bulk-downwear",
+      "rds-hangtag-requirements-private-label-down",
+      "aql-inspection-private-label-down-jackets",
     ],
     faqs: [
       {
