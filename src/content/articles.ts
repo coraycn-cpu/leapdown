@@ -2042,6 +2042,450 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "aql-inspection-private-label-down-jackets",
+    title: "AQL Inspection for Private-Label Down Jackets",
+    excerpt:
+      "What AQL 2.5 actually means before you release a down jacket lot—sampling, defect classes, and down-specific checks that a generic apparel AQL misses.",
+    answerLead:
+      "AQL is a sampling acceptance rule, not a promise that only 2.5% of jackets are defective and not the share of the order you inspect. For private-label downwear, brands commonly specify ANSI/ASQ Z1.4 (or ISO 2859-1) Level II with critical defects not allowed, major around 2.5, and minor around 4.0—then add down-specific majors such as fill-weight misses, leakage, and non-working closures. The reference is the approved PP or sealed sample plus the tech pack, not a salesman photo. This is a sourcing checklist, not a legal inspection contract.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingMinutes: 8,
+    tags: ["process", "sourcing"],
+    coverImage: "/images/capabilities-sample-room.jpg",
+    coverAlt:
+      "Sample-room inspection table for private-label down jacket quality checks",
+    primaryKeyword: "AQL inspection down jackets",
+    secondaryKeywords: [
+      "AQL 2.5 private label outerwear",
+      "final inspection AQL down OEM",
+      "critical major minor defects puffer",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "nordic-expedition-parka",
+      "atelier-quilted-liner",
+    ],
+    sections: [
+      {
+        heading: "What AQL measures—and what it does not",
+        body: [
+          "Inspectors draw a sample size from the finished lot and count defects against an accept/reject number. Passing AQL means the sample stayed inside the agreed limit. It does not certify every carton, and 100% inspection is not automatically more reliable once fatigue sets in.",
+          "Write the standard, inspection level, and AQL numbers on the PO before bulk starts. “We will do AQL” without those three lines is how shipment arguments start.",
+        ],
+      },
+      {
+        heading: "Down-jacket defect classes worth listing",
+        body: [
+          "Critical (typically zero): safety issues, needle fragments, claims that are factually wrong on a consumer-facing label.",
+          "Major (often 2.5): broken or failing zippers, open seams, obvious leakage at stress points, fill weight outside the agreed tolerance, collapsed hero chambers, wrong size label, shade that fails the approved standard.",
+          "Minor (often 4.0): loose thread ends, small untrimmed ends, cosmetic marks that do not affect sale or function—define the line so minors are not used to hide majors.",
+        ],
+      },
+      {
+        heading: "Reference, timing, and who pays",
+        body: [
+          "Compare the draw to the sealed PP / golden sample and the measurement chart, baffle map, and hangtag set. A salesman sample with substitute shell is the wrong benchmark.",
+          "Book the window when the lot is packed but not yet shipped. Agree in writing who pays for a third-party inspector, a failed re-inspection, and rework. Leap Clothes inspects every piece before shipment; brand or third-party AQL is still useful when your retailer requires an independent report.",
+        ],
+      },
+      {
+        heading: "If the lot fails",
+        body: [
+          "Stop loading. Sort the defect type, rework or replace, then re-inspect the affected scope. Do not “average” a failed major into the next order’s goodwill.",
+          "Custom programs start from 50 pcs, so a failed pilot hurts more than a failed 2,000-pc run. Put the AQL clause next to your 24-hour quote questions via /inquire or /resources/oem-brief—sample development is typically about 2 weeks, and bulk windows commonly start from about 4 weeks after approval, which is also when the inspection date should be penciled in.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does AQL 2.5 mean 2.5% defects are allowed?",
+        answer:
+          "No. 2.5 is the acceptance quality limit used to pick sample size and the maximum defect count in that sample. It is not a guaranteed defect rate for the whole shipment.",
+      },
+      {
+        question: "If the factory checks every jacket, do I still need AQL?",
+        answer:
+          "Piece checks catch construction issues on the line. AQL is the statistical gate many retailers recognize for lot release. Use both when your buyer asks for an AQL report.",
+      },
+      {
+        question: "Who schedules the inspector?",
+        answer:
+          "Name it on the PO: brand QC, factory QC, or a third party, plus who pays for a re-inspection after a fail. Leap Clothes can align the packed-lot window with your inspector.",
+      },
+    ],
+  },
+  {
+    slug: "top-sample-vs-sealed-sample-down-jacket-oem",
+    title: "TOP Sample vs Sealed Sample for Down Jacket OEM",
+    excerpt:
+      "How sealed (golden) samples differ from TOP pulls, what a down jacket seal must lock, and why TOP approval is not a substitute for AQL.",
+    answerLead:
+      "A sealed or golden sample is a controlled physical reference—usually the approved PP—kept so bulk can be compared to one identified garment. A TOP (top-of-production) sample is pulled from early bulk and checked against that reference and the tech pack. TOP proves the submitted unit matches the standard; it does not prove every carton will. Agree the words in writing, because mills sometimes use TOP to mean the PP itself.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingMinutes: 7,
+    tags: ["process", "sourcing"],
+    coverImage: "/images/inquire-brief.jpg",
+    coverAlt:
+      "Approved down jacket sample with tech notes ready for a production seal",
+    primaryKeyword: "TOP sample down jacket",
+    secondaryKeywords: [
+      "sealed sample vs PP sample apparel",
+      "golden sample OEM outerwear",
+      "red seal sample factory",
+    ],
+    relatedProductSlugs: [
+      "featherlight-packable-jacket",
+      "neon-crop-bubble",
+      "reversible-mirror-shell",
+    ],
+    sections: [
+      {
+        heading: "Three names, three jobs",
+        body: [
+          "Salesman sample: sell the look. It may use substitute shell or fill.",
+          "PP / pre-production: lock bulk materials, trims, labels, and construction. When you approve it and control custody, it becomes the sealed or golden reference.",
+          "TOP: after cutting starts, pull early production and compare measurements, workmanship, branding, and packing to the sealed piece. Passing TOP is not permission to skip final inspection.",
+        ],
+      },
+      {
+        heading: "What a down-jacket seal must record",
+        body: [
+          "Style and sample ID, size, date, approver, tech-pack revision, shell and lining codes, down pathway, fill weight, baffle map revision, and open deviations.",
+          "A hangtag that only says “golden” is not change control. If channel width, fill grams, or a trim changes, retire the old seal and issue a new ID.",
+        ],
+      },
+      {
+        heading: "TOP checklist for puffers",
+        body: [
+          "Measurements versus the chart, loft versus the sealed sample, leakage points, zipper function, label and hangtag text, and the polybag or carton note if packing is in scope.",
+          "Colorways: seal or at least approve each bulk color when shade risk is high. One black PP does not seal a pastel story.",
+        ],
+      },
+      {
+        heading: "Where this sits on the Leap Clothes calendar",
+        body: [
+          "Sample development typically completes in about 2 weeks once materials and tech notes are clear. Use that window for PP, then seal it before the bulk deposit.",
+          "Bulk windows commonly start from about 4 weeks after approval—book the TOP pull in the first days of the line, not the day before the vessel. Custom programs start from 50 pcs; sample fees credit when that style reaches 150 cumulative bulk pieces. Send the sample plan with /inquire or /resources/oem-brief.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "If TOP passes, can we ship?",
+        answer:
+          "TOP clears the early-line unit against the seal. Lot release still needs the inspection you agreed—often an AQL draw on packed goods.",
+      },
+      {
+        question: "Who keeps the sealed sample?",
+        answer:
+          "Write custody in the approval: one at the factory line, one with the brand or agent. Both should carry the same sample ID.",
+      },
+      {
+        question: "Do I seal every color?",
+        answer:
+          "Seal the construction on the PP, and approve each colorway that can shift shade or hand. Fashion pastels and metallics usually need their own sign-off.",
+      },
+    ],
+  },
+  {
+    slug: "rds-hangtag-requirements-private-label-down",
+    title: "RDS Hangtag Requirements for Private-Label Down",
+    excerpt:
+      "What brands must hold before an RDS logo goes on a private-label down jacket—and why a factory scope certificate is not a hangtag license.",
+    answerLead:
+      "A factory RDS scope certificate and a transaction certificate show chain-of-custody for certified down. They do not, by themselves, authorize a consumer-facing RDS hangtag. Under Textile Exchange product-claim rules, the organization presented as the brand—including a retailer selling private label under its own name—generally must hold the right certification before making that claim, and only eligible parties may attach logo labels. Confirm the current claims and labeling guide with your certification body before artworks are printed. This is not legal advice.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingMinutes: 8,
+    tags: ["certification", "sourcing"],
+    coverImage: "/images/product-nordic-expedition-parka.jpg",
+    coverAlt:
+      "Premium down parka program where hangtag claims must match certified lots",
+    primaryKeyword: "RDS hangtag requirements",
+    secondaryKeywords: [
+      "RDS logo hangtag private label",
+      "Textile Exchange product claim hangtag",
+      "brand certification RDS retailer",
+    ],
+    relatedProductSlugs: [
+      "nordic-expedition-parka",
+      "pastel-cloud-coat",
+      "alpine-city-puffer",
+    ],
+    sections: [
+      {
+        heading: "SC, TC, and the hangtag do different jobs",
+        body: [
+          "A scope certificate (SC) lists what an organization is certified to process or sell. A transaction certificate (TC) traces a specific shipment of certified down.",
+          "The hangtag is a consumer claim. It has to match the certified content, the brand’s eligibility, and the logo rules—not only the mill’s certificate on file.",
+        ],
+      },
+      {
+        heading: "Private label counts as the brand",
+        body: [
+          "If you sell under your own name, your retailer or DTC label is the brand for claim purposes—even when a China OEM cuts and sews the jacket.",
+          "Reselling another certified brand’s finished product is a different case from sewing your logo onto a factory program. Do not copy a supplier’s RDS logo onto your hangtag because their SC looks current.",
+        ],
+      },
+      {
+        heading: "Artwork checklist before you print",
+        body: [
+          "Confirm logo version, required license or certification identifiers, on-product wording, and whether the claim is “contains RDS down” versus a broader product claim.",
+          "Match the percentage and species language to the TC and spec. “100% RDS goose” fails if the fill is a duck blend or only part of the down is certified.",
+          "Agree who is allowed to attach the tag. Shipping tags from an uncertified printer and asking the factory to “just add them” is a common break in the chain.",
+        ],
+      },
+      {
+        heading: "What an OEM can and cannot do",
+        body: [
+          "Leap Clothes can align RDS-ready lot pathways, keep sample and bulk material stories consistent, and coordinate care labels with your approved artwork. We cannot grant your brand an RDS claim.",
+          "Start the claim path during quoting—not after bulk is packed. Sample development is typically about 2 weeks; bulk commonly starts from about 4 weeks after approval. Ask for a feasibility note within 24 hours via /inquire, and read the SC vs TC guide before you brief hangtag art.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Our factory is RDS certified. Can we hang the logo?",
+        answer:
+          "Only if your brand is eligible under the current claims rules and the lot’s documents match the artwork. The factory SC is an input, not the hangtag license.",
+      },
+      {
+        question: "Where does the TC percentage go?",
+        answer:
+          "Use it to check that hangtag wording matches certified content. Do not invent a round number that the TC does not support.",
+      },
+      {
+        question: "Can we ship with no RDS claim?",
+        answer:
+          "Yes. Many programs ship honest down content and fill-power labels without an RDS logo. Dropping the claim is cleaner than printing a logo you cannot support.",
+      },
+    ],
+  },
+  {
+    slug: "recycled-nylon-grs-down-jacket-oem",
+    title: "Recycled Nylon (GRS) Shells for Down Jacket OEM",
+    excerpt:
+      "How to spec GRS recycled nylon for a down jacket without confusing certification with down-proof performance or a hangtag you cannot support.",
+    answerLead:
+      "GRS (Global Recycled Standard) tracks recycled content and chain of custody. It does not prove a shell is down-proof, water-repellent, or free of other restricted substances. For a private-label puffer, specify the fabric code, recycled content claim, down-proof construction, and whether a GRS hangtag is actually allowed for your brand. Recycled nylon can support a lower-impact shell story—only when the documents and the cloth match. This is sourcing guidance, not a certification ruling.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingMinutes: 8,
+    tags: ["materials", "certification"],
+    coverImage: "/images/product-featherlight-packable.jpg",
+    coverAlt:
+      "Packable down jacket shell suited to recycled nylon programs",
+    primaryKeyword: "recycled nylon down jacket OEM",
+    secondaryKeywords: [
+      "GRS recycled nylon puffer manufacturer",
+      "GRS hangtag down jacket",
+      "recycled shell down-proof fabric",
+    ],
+    relatedProductSlugs: [
+      "featherlight-packable-jacket",
+      "reversible-mirror-shell",
+      "oversized-tech-utility",
+    ],
+    sections: [
+      {
+        heading: "Separate the claim from the cloth",
+        body: [
+          "Ask for the mill’s GRS scope, the fabric composition, and the finished-fabric code you will actually cut—not a generic “eco nylon” line on a website.",
+          "Down-proofing still depends on yarn density, calendering or coating, and stitch plan. A recycled shell that looks right can leak if it was never specified as down-proof.",
+        ],
+      },
+      {
+        heading: "What to put in the tech pack",
+        body: [
+          "Fiber content (for example recycled nylon percentage), fabric weight or denier, finish (including DWR chemistry if you also have a PFAS policy), and color standards.",
+          "If linings, pockets, or trims stay virgin nylon, say so. A jacket-level “100% recycled” line is false when only the face is recycled.",
+          "Note dye-lot risk. Recycled nylons can shift more between lots; pastel and metallic programs need a shade approval per colorway.",
+        ],
+      },
+      {
+        heading: "Hangtags and MOQ reality",
+        body: [
+          "A GRS product claim follows the same logic as other content claims: the organization making the consumer claim needs to be eligible, and labels should be applied inside the certified chain. Do not print a GRS logo because the mill sent a PDF.",
+          "Stock recycled shells can fit a 50-pc custom floor when a running quality is available. Custom colors and coatings can raise the practical pilot above that floor. Sample development is typically about 2 weeks once the fabric is identified; bulk commonly starts from about 4 weeks after approval.",
+        ],
+      },
+      {
+        heading: "How to brief Leap Clothes",
+        body: [
+          "Send target claim language, preferred denier, and whether GRS documentation is mandatory or only preferred. We match shell options and flag when a recycled quality will fight leakage or lead time.",
+          "Pricing direction is aimed within 24 hours of a clear brief. Start at /inquire or /resources/oem-brief, and pair this note with your anti-leak and DWR requirements.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does GRS mean the down is recycled too?",
+        answer:
+          "No. GRS on the shell is about the textile content in scope. Down certification is a separate pathway, such as RDS, if you claim it.",
+      },
+      {
+        question: "Will recycled nylon raise MOQ?",
+        answer:
+          "The company custom floor is still 50 pcs. A made-to-order recycled color or coating can quote a higher pilot when the mill’s minimum drives it.",
+      },
+      {
+        question: "Can the lining stay conventional?",
+        answer:
+          "Yes, if the claim text matches. Say “recycled nylon shell” instead of implying the whole garment is recycled.",
+      },
+    ],
+  },
+  {
+    slug: "pfas-free-c0-dwr-down-jacket-oem",
+    title: "PFAS-Free and C0 DWR Specs for Export Down Jackets",
+    excerpt:
+      "How to write a fluorine-free DWR requirement for down jackets so “C0” is not mistaken for a whole-garment PFAS-free claim.",
+    answerLead:
+      "C0 or fluorine-free DWR describes a finish route on a fabric. It is not a laboratory result for the finished jacket, and it is not the same as a waterproof rating. If your retailer or market restricts PFAS, write the scope (face finish only versus full bill of materials), the evidence you will accept, and the spray or durability tests separately. A good first spec prevents a hangtag that over-claims. This is not regulatory advice—confirm limits with your compliance team.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingMinutes: 8,
+    tags: ["materials", "sourcing"],
+    coverImage: "/images/capabilities-workshop.jpg",
+    coverAlt:
+      "Workshop table where shell finishes and down jacket components are specified",
+    primaryKeyword: "PFAS free DWR down jacket",
+    secondaryKeywords: [
+      "C0 DWR OEM outerwear",
+      "fluorine-free DWR puffer",
+      "PFAS ban export apparel sourcing",
+    ],
+    relatedProductSlugs: [
+      "nordic-expedition-parka",
+      "alpine-city-puffer",
+      "oversized-tech-utility",
+    ],
+    sections: [
+      {
+        heading: "Write the claim scope in one sentence",
+        body: [
+          "Safer buyer language: “Face fabric finish declared with no intentionally added PFAS, fabric code X, color Y.” Weaker language: “This jacket is PFAS-free.”",
+          "Membranes, seam tape, zipper coatings, prints, and adhesives can sit outside a DWR sentence. List them if the market claim covers the whole garment.",
+        ],
+      },
+      {
+        heading: "Keep performance tests separate",
+        body: [
+          "Ask for the DWR test you actually sell—initial spray rating and after an agreed number of washes—using the care method on the label.",
+          "A strong spray score does not prove PFAS absence. A PFAS statement does not prove the shell still beads after washing. Down loses loft when the face wets out, so both lines belong in the tech pack.",
+        ],
+      },
+      {
+        heading: "Sample versus bulk",
+        body: [
+          "Lock the finish name and fabric code on the PP. A later mill substitution, new color, or new coating should trigger a fresh declaration before bulk.",
+          "Leap Clothes will not treat a supplier slogan as your product claim. Send the market list and the sentence you want on the hangtag; we reply with feasibility and pricing direction within 24 hours when the brief is clear.",
+        ],
+      },
+      {
+        heading: "Calendar and cost",
+        body: [
+          "Compliant finishes can add lab time. Sample development is typically about 2 weeks once materials are identified; testing can sit beside that, not instead of a ship date you already promised.",
+          "Bulk windows commonly start from about 4 weeks after approval. Custom programs start from 50 pcs, but a tested finish bought only for one color can price like a larger dye lot. Use /inquire or /resources/oem-brief before artwork says “PFAS-free.”",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is “eco DWR” enough to specify?",
+        answer:
+          "No. Ask which finish chemistry, on which fabric code, and what document the mill will sign for that lot.",
+      },
+      {
+        question: "Does a new color need a new statement?",
+        answer:
+          "Yes when dye, finish, or coating changes. Approve the statement against the bulk quality, not only the first lab dip.",
+      },
+      {
+        question: "Can we claim the shell only?",
+        answer:
+          "Yes if the hangtag and product page use that narrower sentence and you do not imply zippers, membranes, and prints were included.",
+      },
+    ],
+  },
+  {
+    slug: "down-jacket-export-hs-code-declaration-elements",
+    title: "Export HS Codes and Declaration Elements for Down Jackets",
+    excerpt:
+      "What private-label brands should prepare for China export classification of down jackets—woven codes, fill declaration, and brand details—before cartons reach the port.",
+    answerLead:
+      "China export classification for down jackets follows weave, gender presentation, and shell material—not the marketing name “puffer.” Non-knit chemical-fiber down jackets are commonly declared under national lines such as 6201.4010.00 (men’s) or 6202.4010.00 (women’s); cotton shells and knit shells use different lines. The declaration still needs weave, garment type, gender category, shell composition, fill composition, brand, and style number. Confirm the live code with your customs broker before you file. This article is a preparation checklist, not a binding classification.",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readingMinutes: 8,
+    tags: ["sourcing"],
+    coverImage: "/images/product-alpine-city-puffer.jpg",
+    coverAlt:
+      "City down puffer ready for export packing and customs documentation",
+    primaryKeyword: "down jacket HS code export China",
+    secondaryKeywords: [
+      "customs declaration down jacket private label",
+      "6201 6202 down jacket HS",
+      "export packing list down outerwear",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "nordic-expedition-parka",
+      "pastel-cloud-coat",
+    ],
+    sections: [
+      {
+        heading: "Classify from construction, not from the lookbook",
+        body: [
+          "Start with knit versus woven. Most nylon puffers are woven and sit in Chapter 62. Knit down shells follow Chapter 61 and do not use the same national down-jacket lines.",
+          "Then gender presentation and shell fiber. Chemical-fiber women’s and men’s down jackets are not interchangeable codes. Unisex styles that cannot be distinguished are often treated as women’s for classification—ask your broker rather than guessing from a size chart labeled unisex.",
+          "A down-filled vest or gilet is still commonly classified with down outerwear when it is outer insulation, not as a fashion waistcoat. A retail “ski jacket” is not automatically a ski-suit code unless it is the set the tariff describes.",
+        ],
+      },
+      {
+        heading: "Declaration elements to have ready",
+        body: [
+          "Weave method, garment type, gender category, shell fiber content, and fill content (down species and down/feather ratio, not only “down”).",
+          "Brand name as it appears on the goods, and the style or article number. Private label still has a brand—your label is the brand on the form.",
+          "Quantities in pieces and kilograms, because those legal units show up on these lines. Match them to the packing list.",
+        ],
+      },
+      {
+        heading: "Documents that must agree",
+        body: [
+          "Invoice, packing list, and contract descriptions should use the same fiber and fill story as the tech pack and care label. A hangtag that says 90/10 goose while the invoice says duck fill is an avoidable hold.",
+          "Carton marks, net weight, and size ratios belong in the same pack you already use for export shipping. Classification does not replace packing discipline.",
+        ],
+      },
+      {
+        heading: "Who files, and when to ask the factory",
+        body: [
+          "The China shipper or its broker files the export declaration. Brands still owe accurate brand, composition, and style data. Send that with the PO, not the day the truck leaves.",
+          "Leap Clothes supports export carton labeling and packing lists on production programs. Custom orders start from 50 pcs; bulk windows commonly start from about 4 weeks after approval, then freight. Sample pieces shipped alone still need a truthful description. Ask for a documentation checklist within 24 hours via /inquire or /resources/oem-brief.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is 6201.4010.00 always the men’s puffer code?",
+        answer:
+          "It is the common national line for men’s chemical-fiber woven down jackets. Cotton, knit, or women’s styles differ. Your broker confirms the code for the actual garment.",
+      },
+      {
+        question: "How do blends get declared?",
+        answer:
+          "State the shell composition by the rule your broker applies, and always state the fill separately. “Nylon jacket” with no fill line is incomplete for a down garment.",
+      },
+      {
+        question: "Do samples use the same elements?",
+        answer:
+          "Yes for description accuracy. The trade mode and value can differ for samples or no-commercial shipments—do not copy a bulk commercial code blindly onto a courier sample.",
+      },
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {
