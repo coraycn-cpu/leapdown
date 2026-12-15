@@ -1,3 +1,5 @@
+import { lookbookProducts } from "@/content/catalog-lookbook";
+
 export type FillType = "duck" | "goose" | "hybrid";
 
 export type Product = {
@@ -313,6 +315,7 @@ export const products: Product[] = [
     primaryKeyword: "private label down liner factory",
     image: "/images/product-atelier-quilted-liner.jpg",
   },
+  ...lookbookProducts,
 ];
 
 export function getProduct(slug: string) {
