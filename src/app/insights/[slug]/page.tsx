@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquireCta } from "@/components/cta/inquire-cta";
@@ -10,6 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SiteImage } from "@/components/ui/site-image";
 import {
   articleSeriesMeta,
   articles,
@@ -124,11 +124,12 @@ export default async function InsightDetailPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
           {article.coverImage ? (
             <div className="media-frame aspect-[16/9] mb-10 overflow-hidden">
-              <Image
+              <SiteImage
                 src={article.coverImage}
                 alt={article.coverAlt || article.title}
                 width={1200}
                 height={675}
+                sizes="(min-width: 768px) 720px, calc(100vw - 2rem)"
                 className="h-full w-full object-cover"
                 priority
               />

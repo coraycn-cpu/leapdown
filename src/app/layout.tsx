@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { JsonLd } from "@/components/seo/json-ld";
+import { SiteImage } from "@/components/ui/site-image";
 import { siteConfig } from "@/content/site";
 import {
   absoluteUrl,
@@ -85,7 +86,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col overflow-x-hidden font-[family-name:var(--font-body)]">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <AttributionCapture />
-        <SiteHeader />
+        <SiteHeader
+          logo={
+            <SiteImage
+              src={siteConfig.logos.horizontal}
+              alt={`${siteConfig.name} / ${siteConfig.chineseName}`}
+              width={160}
+              height={40}
+              sizes="143px"
+              loading="eager"
+              className="h-8 w-auto sm:h-9"
+            />
+          }
+        />
         <main className="flex-1 pb-16 sm:pb-14">{children}</main>
         <SiteFooter />
         <WhatsappFloat />

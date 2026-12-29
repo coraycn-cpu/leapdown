@@ -44,6 +44,10 @@ next-env.d.ts
 # local inquiry storage
 /data/inquiries.json
 /dist/
+
+# build-time image variants (scripts/image-variants.mjs)
+/public/_img/
+/src/generated/
 .vinext/
 .cloudflare/
 

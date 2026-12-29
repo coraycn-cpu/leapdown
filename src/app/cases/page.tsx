@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { InquireCta } from "@/components/cta/inquire-cta";
 import { PageHero } from "@/components/ui/page-hero";
+import { SiteImage } from "@/components/ui/site-image";
 import { caseStudies } from "@/content/cases";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -30,18 +30,20 @@ export default function CasesIndexPage() {
       />
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="grid gap-6 md:grid-cols-3">
-          {caseStudies.map((item) => (
+          {caseStudies.map((item, index) => (
             <Link
               key={item.slug}
               href={`/cases/${item.slug}`}
               className="group overflow-hidden rounded-2xl border border-[color:var(--ad-line)] bg-white/80 transition hover:border-[color:var(--ad-teal)]/50"
             >
               <div className="media-frame rounded-none border-0 aspect-[4/5]">
-                <Image
+                <SiteImage
                   src={item.image}
                   alt={item.imageAlt}
                   width={720}
                   height={900}
+                  sizes="(min-width: 1152px) 352px, (min-width: 768px) 31vw, calc(100vw - 2rem)"
+                  priority={index === 0}
                   className="object-cover transition duration-300 group-hover:scale-[1.02]"
                 />
               </div>

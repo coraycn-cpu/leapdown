@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
 import { caseStudies } from "@/content/cases";
@@ -14,6 +13,7 @@ import {
 import { siteConfig } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BackgroundImage, SiteImage } from "@/components/ui/site-image";
 import { faqJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -28,13 +28,11 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(siteFaqs.slice(0, 4).map((f) => ({ ...f })))} />
 
       <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[82vh]">
-        <Image
+        <BackgroundImage
           src={siteConfig.images.hero}
           alt="Young models in Leap Clothes custom down jackets on a bright city street"
-          fill
           priority
-          className="object-cover"
-          sizes="100vw"
+          sizes="max(100vw, 146vh)"
         />
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(20,40,74,0.9)_0%,rgba(20,40,74,0.58)_46%,rgba(20,40,74,0.28)_100%)]" />
         <div className="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-start px-4 pb-10 pt-28 sm:min-h-[82vh] sm:px-6 sm:pb-12 sm:pt-32 lg:pt-36">
@@ -128,11 +126,12 @@ export default function HomePage() {
             </div>
           </div>
           <div className="media-frame aspect-[5/4] shadow-[0_24px_60px_-36px_rgba(20,40,74,0.5)] sm:aspect-[4/3]">
-            <Image
+            <SiteImage
               src={siteConfig.images.workshop}
               alt="Creative workshop developing trendy down jackets"
               width={900}
               height={720}
+              sizes="(min-width: 1024px) 506px, calc(100vw - 2rem)"
               className="h-full w-full object-cover"
             />
           </div>
@@ -165,11 +164,12 @@ export default function HomePage() {
                 className="group block"
               >
                 <div className="media-frame aspect-[4/5]">
-                  <Image
+                  <SiteImage
                     src={product.image}
                     alt={product.shortName}
                     width={720}
                     height={900}
+                    sizes="(min-width: 1152px) 355px, (min-width: 768px) 31vw, calc(100vw - 2rem)"
                   />
                 </div>
                 <p className="mt-3 text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
@@ -251,11 +251,12 @@ export default function HomePage() {
                 className="group block"
               >
                 <div className="media-frame aspect-[4/5]">
-                  <Image
+                  <SiteImage
                     src={item.image}
                     alt={item.imageAlt}
                     width={720}
                     height={900}
+                    sizes="(min-width: 1152px) 355px, (min-width: 768px) 31vw, calc(100vw - 2rem)"
                   />
                 </div>
                 <p className="mt-3 text-xs tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
@@ -276,11 +277,12 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
         <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="media-frame aspect-[16/11]">
-            <Image
+            <SiteImage
               src={siteConfig.images.insights}
               alt="Close-up of down fill and colorful jacket construction"
               width={1200}
               height={825}
+              sizes="(min-width: 1024px) 506px, calc(100vw - 2rem)"
             />
           </div>
           <div>
@@ -322,11 +324,9 @@ export default function HomePage() {
       </section>
 
       <section className="relative overflow-hidden border-t border-[color:var(--ad-line)]">
-        <Image
+        <BackgroundImage
           src={siteConfig.images.inquire}
           alt="Creative brief materials for custom down jacket sourcing"
-          fill
-          className="object-cover"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-[color:var(--ad-navy)]/85" />

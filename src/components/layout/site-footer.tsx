@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
+import { SiteImage } from "@/components/ui/site-image";
 
 function whatsappHref() {
   const text = encodeURIComponent(siteConfig.whatsappMessage);
@@ -12,11 +12,12 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-white/10 bg-[color:var(--ad-navy)] text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <Image
+          <SiteImage
             src={siteConfig.logos.horizontal}
             alt={siteConfig.name}
             width={180}
-            height={56}
+            height={45}
+            sizes="160px"
             className="h-10 w-auto brightness-0 invert"
           />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">

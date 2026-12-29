@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
+import { SiteImage } from "@/components/ui/site-image";
 import { products } from "@/content/products";
 import { siteConfig } from "@/content/site";
 import { paginate, parsePage } from "@/lib/pagination";
@@ -47,18 +47,20 @@ export default async function ProductsPage({ searchParams }: Props) {
           </p>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
-          {result.items.map((product) => (
+          {result.items.map((product, index) => (
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
               className="group overflow-hidden rounded-2xl border border-[color:var(--ad-line)] bg-white/80 transition hover:border-[color:var(--ad-teal)]/50"
             >
               <div className="media-frame rounded-none border-0 aspect-[16/10]">
-                <Image
+                <SiteImage
                   src={product.image}
                   alt={product.shortName}
                   width={960}
                   height={600}
+                  sizes="(min-width: 1152px) 542px, (min-width: 768px) 47vw, calc(100vw - 2rem)"
+                  priority={index === 0}
                 />
               </div>
               <div className="p-5">

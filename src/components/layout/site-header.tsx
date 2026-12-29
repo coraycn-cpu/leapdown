@@ -1,28 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export function SiteHeader({ logo }: { logo: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[color:var(--ad-line)]/70 bg-white/80 text-[color:var(--ad-ink)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2" aria-label={siteConfig.name}>
-          <Image
-            src={siteConfig.logos.horizontal}
-            alt={`${siteConfig.name} / ${siteConfig.chineseName}`}
-            width={160}
-            height={50}
-            className="h-8 w-auto sm:h-9"
-            priority
-          />
+          {logo}
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
+import { SiteImage } from "@/components/ui/site-image";
 import { caseStudies, getCaseStudy } from "@/content/cases";
 import { getProduct } from "@/content/products";
 import {
@@ -73,11 +73,12 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="media-frame aspect-[21/9] mb-8">
-          <Image
+          <SiteImage
             src={item.image}
             alt={item.imageAlt}
             width={1600}
             height={686}
+            sizes="(min-width: 1152px) 1104px, calc(100vw - 2rem)"
             priority
             className="object-cover"
           />

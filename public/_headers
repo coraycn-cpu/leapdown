@@ -1,0 +1,7 @@
+# This file replaces the one vinext generates, so its /_next/static rule is
+# repeated here. Both paths only hold files with a content hash in the name.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_img/*
+  Cache-Control: public, max-age=31536000, immutable
