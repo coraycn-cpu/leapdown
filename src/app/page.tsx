@@ -13,9 +13,9 @@ import {
 import { siteConfig } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BackgroundImage, SiteImage } from "@/components/ui/site-image";
 import { faqJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { BackgroundImage, SiteImage } from "@/components/ui/site-image";
 
 export default function HomePage() {
   const featuredProducts = products.slice(0, 3);

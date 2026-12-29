@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
-import { SiteImage } from "@/components/ui/site-image";
 import { serviceTimeline } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
+import { SiteImage } from "@/components/ui/site-image";
 
 type Props = {
   searchParams: Promise<{ product?: string }>;
