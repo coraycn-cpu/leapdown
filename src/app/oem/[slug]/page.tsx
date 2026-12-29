@@ -84,7 +84,7 @@ export default async function OemLandingPage({ params }: Props) {
       >
         <p className="max-w-3xl rounded-xl border border-[color:var(--ad-line)] bg-white/80 p-4 text-sm leading-relaxed text-[color:var(--ad-ink)]">
           <span className="block text-xs font-semibold tracking-[0.16em] text-[color:var(--ad-teal)] uppercase">
-            Direct answer
+            Short answer
           </span>
           <span className="mt-2 block text-[color:var(--ad-muted)]">
             {landing.answerLead}
@@ -218,14 +218,14 @@ export default async function OemLandingPage({ params }: Props) {
 
         <InquireCta
           className="mt-10"
-          title="Convert this search into a quote"
+          title="Get a quote for your down jacket program"
           description="Tell us silhouette, market, fill preference, and MOQ. We aim to reply within 24 hours with feasibility and next steps."
         />
 
         <p className="mt-6 text-sm text-[color:var(--ad-muted)]">
-          Explore all intent hubs on{" "}
+          Compare all{" "}
           <Link href="/oem" className="text-[color:var(--ad-teal)] hover:underline">
-            /oem
+            OEM programs
           </Link>{" "}
           or review manufacturing detail on{" "}
           <Link

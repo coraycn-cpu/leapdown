@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { SiteImage } from "@/components/ui/site-image";
 import { articles } from "@/content/articles";
 import { commercialFacts } from "@/content/commercial";
-import { getProduct, products } from "@/content/products";
+import { getProduct, inquiryLabel, products } from "@/content/products";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
@@ -75,7 +75,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <div className="media-frame aspect-[3/4] max-h-[640px]">
               <SiteImage
                 src={product.image}
-                alt={product.name}
+                alt={product.imageAlt}
                 width={900}
                 height={1200}
                 sizes="(min-width: 1152px) 532px, (min-width: 1024px) 46vw, calc(100vw - 2rem)"
@@ -94,7 +94,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href={`/inquire?product=${encodeURIComponent(product.shortName)}`}
+                  href={`/inquire?product=${encodeURIComponent(inquiryLabel(product))}`}
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "bg-[color:var(--ad-coral)] text-white hover:bg-[color:var(--ad-ink)]",
@@ -173,6 +173,14 @@ export default async function ProductDetailPage({ params }: Props) {
               Spec sheet
             </h2>
             <dl className="mt-5 space-y-4 text-sm">
+              {product.styleCode ? (
+                <div>
+                  <dt className="text-[color:var(--ad-muted)]">Style no.</dt>
+                  <dd className="mt-1 font-medium text-[color:var(--ad-ink)]">
+                    {product.styleCode}
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="text-[color:var(--ad-muted)]">Fill power</dt>
                 <dd className="mt-1 font-medium text-[color:var(--ad-ink)]">
@@ -212,7 +220,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
             <InquireCta
               tone="light"
-              product={product.shortName}
+              product={inquiryLabel(product)}
               title={`Inquire about ${product.shortName}`}
               description="Tell us your market and MOQ — we reply with fill options and sampling timing within 24 hours."
               primaryLabel="Request a quote"

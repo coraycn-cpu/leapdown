@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     default: pageTitle(),
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: siteConfig.metaDescription,
   applicationName: siteConfig.name,
   keywords: [
     "Leap Clothes",
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
     url: absoluteUrl("/"),
     siteName: siteConfig.name,
     title: pageTitle(),
-    description: siteConfig.description,
+    description: siteConfig.metaDescription,
     images: [{ url: absoluteUrl(siteConfig.images.hero) }],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle(),
-    description: siteConfig.description,
+    description: siteConfig.metaDescription,
     images: [absoluteUrl(siteConfig.images.hero)],
   },
   icons: {

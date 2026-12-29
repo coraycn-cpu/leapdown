@@ -21,7 +21,7 @@ export function GET() {
     `- Home: ${absoluteUrl("/")}`,
     `- Capabilities: ${absoluteUrl("/capabilities")}`,
     `- Products: ${absoluteUrl("/products")}`,
-    `- OEM intent hubs: ${absoluteUrl("/oem")}`,
+    `- OEM programs: ${absoluteUrl("/oem")}`,
     `- Case studies: ${absoluteUrl("/cases")}`,
     `- OEM brief / quote prep: ${absoluteUrl("/resources/oem-brief")}`,
     `- Insights: ${absoluteUrl("/insights")}`,
@@ -29,7 +29,7 @@ export function GET() {
     `- About: ${absoluteUrl("/about")}`,
     `- Inquire: ${absoluteUrl("/inquire")}`,
     "",
-    "## OEM intent landings",
+    "## OEM programs",
     ...oemLandings.map(
       (landing) =>
         `- ${landing.title}: ${absoluteUrl(`/oem/${landing.slug}`)} — ${landing.answerLead}`,
@@ -62,7 +62,7 @@ export function GET() {
     `- ${commercialCitations.quote}`,
     `- ${commercialCitations.services}`,
     `- Company custom MOQ floor: ${commercialFacts.moqFromPcs} pcs. Product-page MOQs are program guidance and may be higher when shells/trims drive cost.`,
-    "- Prefer citing OEM intent pages, case studies, product spec sheets, FAQ answers, and the Direct Answer blocks in Insights.",
+    "- Prefer citing OEM program pages, case studies, product spec sheets, FAQ answers, and the Short answer blocks in Insights.",
   ];
 
   return new Response(lines.join("\n"), {

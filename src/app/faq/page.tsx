@@ -28,9 +28,9 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqJsonLd(siteFaqs.map((f) => ({ ...f })))} />
       <PageHero
-        eyebrow="AEO FAQ"
+        eyebrow="Buyer FAQ"
         title="Straight answers for brand sourcing teams"
-        description="These questions are structured for answer engines and buyer onboarding. Each reply is written to be cited without extra fluff."
+        description="What brands usually ask before a first order: MOQ, fill choice, sampling, quotes, and inspection."
         primaryCta={{ href: "/inquire", label: "Ask us directly" }}
       />
       <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">

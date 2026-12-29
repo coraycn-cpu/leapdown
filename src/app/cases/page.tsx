@@ -26,7 +26,7 @@ export default function CasesIndexPage() {
         title="Programs that moved from brief to bulk"
         description="Three anonymized examples—fashion DTC pilot, EU city private label, and RDS-ready expedition—showing MOQ, timing, and what changed after shipment."
         primaryCta={{ href: "/inquire", label: "Brief a similar program" }}
-        secondaryCta={{ href: "/oem", label: "OEM intent hubs" }}
+        secondaryCta={{ href: "/oem", label: "OEM programs" }}
       />
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="grid gap-6 md:grid-cols-3">

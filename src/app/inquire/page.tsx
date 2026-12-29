@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
+import { resolveInquiryLabel } from "@/content/products";
 import { serviceTimeline } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -13,7 +14,7 @@ type Props = {
 export const metadata: Metadata = buildPageMetadata({
   title: "Request a Down Jacket OEM Quote",
   description:
-    "Inquire with Leap Clothes for custom duck or goose down jackets. MOQ from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks, sample fees refunded at 150 bulk pcs/style, 24-hour quote replies.",
+    "Send your down jacket brief and get pricing direction within 24 hours. Custom from 50 pcs; sample fees credited once a style reaches 150 bulk pcs.",
   path: "/inquire",
   image: siteConfig.images.inquire,
   robots: { index: true, follow: true },
@@ -26,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default async function InquirePage({ searchParams }: Props) {
   const params = await searchParams;
-  const defaultProduct = params.product || "Custom / Other";
+  const defaultProduct = resolveInquiryLabel(params.product) ?? "Custom / Other";
 
   return (
     <>

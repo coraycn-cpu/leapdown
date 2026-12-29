@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { products } from "@/content/products";
+import { inquiryLabel, products } from "@/content/products";
 import { siteConfig } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -182,8 +182,8 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
           >
             <option value="Custom / Other">Custom / Other</option>
             {products.map((product) => (
-              <option key={product.slug} value={product.shortName}>
-                {product.shortName}
+              <option key={product.slug} value={inquiryLabel(product)}>
+                {inquiryLabel(product)}
               </option>
             ))}
           </select>

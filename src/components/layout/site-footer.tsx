@@ -93,7 +93,6 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {siteConfig.legalNameEn}
           </p>
-          <p>Cloudflare Workers · SEO / GEO / AEO ready</p>
         </div>
       </div>
     </footer>

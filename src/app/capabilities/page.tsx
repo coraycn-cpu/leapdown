@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = buildPageMetadata({
   title: "Down Jacket Manufacturing Capabilities",
   description:
-    "Leap Clothes capabilities: 10+ years down production, free fabric/trim matching, process standards, piece-by-piece QC, MOQ from 50 pcs, samples in 2 weeks, bulk from 4 weeks, sample fees refunded at 150 bulk pcs/style.",
+    "Down jacket manufacturing in Dongguan: free fabric and trim matching, piece-by-piece QC, custom from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks.",
   path: "/capabilities",
   image: siteConfig.images.workshop,
   keywords: [
@@ -73,7 +73,7 @@ export default function CapabilitiesPage() {
         title="A factory stack designed for brand-ready downwear"
         description="10+ years focused on down production. 50+ brand partners. Free fabric/trim matching, process standards, and piece-by-piece QC—so your product quality stays protected from sample to shipment."
         primaryCta={{ href: servicePitch.ctaHref, label: servicePitch.ctaLabel }}
-        secondaryCta={{ href: "/oem", label: "OEM intent hubs" }}
+        secondaryCta={{ href: "/oem", label: "OEM programs" }}
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {serviceStats.map((stat) => (

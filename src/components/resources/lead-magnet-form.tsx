@@ -94,8 +94,8 @@ export function LeadMagnetForm() {
         Email unlock — {LEAD_MAGNET.title}
       </p>
       <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
-        Get the Markdown brief template. We will not replace the inquire form;
-        this is an optional top-of-funnel asset.
+        Get the brief template as a Markdown file. It is optional—you can also
+        send an inquiry without it.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="block text-xs sm:col-span-2">
