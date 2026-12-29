@@ -11,7 +11,6 @@ import { trackEvent } from "@/lib/analytics";
 import {
   captureAttributionFromLocation,
   readStoredAttribution,
-  type StoredAttribution,
 } from "@/lib/attribution";
 
 type InquiryFormProps = {
@@ -34,15 +33,13 @@ function whatsappFollowUpHref(inquiryId: string) {
 export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormProps) {
   const [state, setState] = useState<FormState>({ status: "idle" });
   const [fileNames, setFileNames] = useState<string[]>([]);
-  const [attribution, setAttribution] = useState<StoredAttribution | null>(null);
 
   useEffect(() => {
-    const captured = captureAttributionFromLocation(
+    captureAttributionFromLocation(
       window.location.search,
       window.location.pathname,
       document.referrer || "",
     );
-    setAttribution(captured);
   }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -50,7 +47,7 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    const latest = readStoredAttribution() || attribution;
+    const latest = readStoredAttribution();
     if (latest) {
       data.set("utm_source", latest.utmSource || "");
       data.set("utm_medium", latest.utmMedium || "");
@@ -254,13 +251,13 @@ export function InquiryForm({ defaultProduct = "Custom / Other" }: InquiryFormPr
       </div>
 
       {/* Attribution + honeypot */}
-      <input type="hidden" name="utm_source" value={attribution?.utmSource || ""} />
-      <input type="hidden" name="utm_medium" value={attribution?.utmMedium || ""} />
-      <input type="hidden" name="utm_campaign" value={attribution?.utmCampaign || ""} />
-      <input type="hidden" name="utm_content" value={attribution?.utmContent || ""} />
-      <input type="hidden" name="utm_term" value={attribution?.utmTerm || ""} />
-      <input type="hidden" name="landing_path" value={attribution?.landingPath || ""} />
-      <input type="hidden" name="referrer" value={attribution?.referrer || ""} />
+      <input type="hidden" name="utm_source" defaultValue="" />
+      <input type="hidden" name="utm_medium" defaultValue="" />
+      <input type="hidden" name="utm_campaign" defaultValue="" />
+      <input type="hidden" name="utm_content" defaultValue="" />
+      <input type="hidden" name="utm_term" defaultValue="" />
+      <input type="hidden" name="landing_path" defaultValue="" />
+      <input type="hidden" name="referrer" defaultValue="" />
       <div className="absolute -left-[9999px] opacity-0" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />

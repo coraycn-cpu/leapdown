@@ -1,6 +1,5 @@
 import type { InquiryAttribution } from "@/lib/attribution";
 import { formatAttribution } from "@/lib/attribution";
-import { siteConfig } from "@/content/site";
 import {
   INQUIRY_STATUSES,
   getAttentionReason,
@@ -295,6 +294,15 @@ async function loadEmailAttachments(record: InquiryRecord) {
   return emailAttachments;
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function buildInquiryEmail(record: InquiryRecord) {
   const subject = `[Leap Clothes] New inquiry ${record.id} — ${record.contactName}`;
   const text = [
@@ -318,23 +326,21 @@ function buildInquiryEmail(record: InquiryRecord) {
     `Admin inbox: https://leapclothes.com/admin/inquiries`,
   ].join("\n");
 
+  const safeEmail = escapeHtml(record.email);
   const html = `
     <div style="font-family:Arial,sans-serif;line-height:1.5;color:#14284a">
       <h2 style="margin:0 0 12px">New Leap Clothes inquiry</h2>
-      <p><strong>ID:</strong> ${record.id}<br/>
-      <strong>Created:</strong> ${record.createdAt}</p>
-      <p><strong>Contact:</strong> ${record.contactName}<br/>
-      <strong>Email:</strong> <a href="mailto:${record.email}">${record.email}</a><br/>
-      <strong>Company:</strong> ${record.company || "—"}<br/>
-      <strong>Country:</strong> ${record.country || "—"}<br/>
-      <strong>Product:</strong> ${record.productInterest || "—"}<br/>
-      <strong>MOQ / Fill / Timeline:</strong> ${record.moq || "—"} · ${record.fillPreference || "—"} · ${record.timeline || "—"}</p>
-      <p><strong>Attribution:</strong> ${formatAttribution(record.attribution)}</p>
+      <p><strong>ID:</strong> ${escapeHtml(record.id)}<br/>
+      <strong>Created:</strong> ${escapeHtml(record.createdAt)}</p>
+      <p><strong>Contact:</strong> ${escapeHtml(record.contactName)}<br/>
+      <strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a><br/>
+      <strong>Company:</strong> ${escapeHtml(record.company || "—")}<br/>
+      <strong>Country:</strong> ${escapeHtml(record.country || "—")}<br/>
+      <strong>Product:</strong> ${escapeHtml(record.productInterest || "—")}<br/>
+      <strong>MOQ / Fill / Timeline:</strong> ${escapeHtml(record.moq || "—")} · ${escapeHtml(record.fillPreference || "—")} · ${escapeHtml(record.timeline || "—")}</p>
+      <p><strong>Attribution:</strong> ${escapeHtml(formatAttribution(record.attribution))}</p>
       <p><strong>Message</strong></p>
-      <pre style="white-space:pre-wrap;background:#f4f7fb;padding:12px;border-radius:8px">${record.message
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")}</pre>
+      <pre style="white-space:pre-wrap;background:#f4f7fb;padding:12px;border-radius:8px">${escapeHtml(record.message)}</pre>
       <p style="font-size:12px;color:#5a6a7d">Attachments: ${record.attachments.length}</p>
     </div>
   `;

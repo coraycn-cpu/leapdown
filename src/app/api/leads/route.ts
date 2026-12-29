@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   let email = "";
   let name = "";
   let company = "";
-  let magnet = LEAD_MAGNET.slug;
+  let magnet: string = LEAD_MAGNET.slug;
   let website = "";
   let attribution = {
     userAgent,

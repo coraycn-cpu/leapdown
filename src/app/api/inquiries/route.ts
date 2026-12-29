@@ -6,6 +6,7 @@ import {
   listInquiries,
   makeInquiryId,
   storeInquiryFiles,
+  validateInquiry,
   type InquiryInput,
 } from "@/lib/inquiries";
 
@@ -91,6 +92,22 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json(
       { ok: false, errors: ["Invalid request body."] },
+      { status: 400 },
+    );
+  }
+
+  if (input.website?.trim()) {
+    return NextResponse.json({
+      ok: true,
+      id: `LC-HP-${Date.now().toString(36).toUpperCase()}`,
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  const validationErrors = validateInquiry(input);
+  if (validationErrors.length) {
+    return NextResponse.json(
+      { ok: false, errors: validationErrors },
       { status: 400 },
     );
   }

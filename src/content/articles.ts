@@ -9,10 +9,18 @@ export type ArticleSeries =
   | "down-grades"
   | "process-problems";
 
+export type ArticleTable = {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+};
+
 export type ArticleSection = {
   heading: string;
   /** Supports `[label](/path)` internal links. */
   body: string[];
+  /** Optional structured comparison/checklist table for scannability and AEO. */
+  table?: ArticleTable;
 };
 
 export type Article = {
@@ -268,7 +276,7 @@ export const articles: Article[] = [
     answerLead:
       "Private-label down MOQs are driven by shell dye lots, trim minimums, and fill purchasing—not only sewing capacity. SME brands can often start with fewer colorways and shared blocks to keep risk low.",
     publishedAt: "2026-05-09",
-    updatedAt: "2026-10-05",
+    updatedAt: "2026-12-29",
     readingMinutes: 7,
     coverImage: "/images/article-private-label-moq.jpg",
     coverAlt: "Small-batch private label down jackets stacked in a garment workshop",
@@ -290,13 +298,37 @@ export const articles: Article[] = [
           "Branded zippers, snaps, and woven labels add trim MOQs.",
           "Down is purchased in lots; tiny runs may force higher unit fill cost.",
         ],
+        table: {
+          caption: "Typical private-label down order tiers (per style)",
+          headers: ["Order tier", "Typical qty", "Shell & trims", "Sample fee rule"],
+          rows: [
+            [
+              "Small-batch pilot",
+              "50–99 pcs",
+              "Stock shell colors, standard or light-custom trims",
+              "Standard development fee; counts toward cumulative refund",
+            ],
+            [
+              "Refund-threshold bulk",
+              "150+ pcs (cumulative)",
+              "Stock or semi-custom shells, branded labels & pullers",
+              "Sample fee credited back once a style reaches 150 bulk pcs",
+            ],
+            [
+              "Custom-dye / multi-color",
+              "300–500+ pcs",
+              "Custom Pantone dye lots, custom hardware molds",
+              "Sample fee credited; lower unit cost on shell and fill",
+            ],
+          ],
+        },
       },
       {
         heading: "Ways emerging brands stay flexible",
         body: [
           "Start with stock shell colors for the first drop.",
           "Share a base pattern across men’s/women’s where possible.",
-          "Use a pilot quantity, then reorder winning colorways.",
+          "Use a pilot quantity, then reorder winning colorways. Because the [sample fee refund policy](/insights/down-jacket-sample-fee-refund-policy-for-brands) tracks cumulative bulk orders per style, a 50-piece pilot followed by a 100-piece reorder still reaches the 150-piece credit threshold.",
         ],
       },
     ],
@@ -703,7 +735,7 @@ export const articles: Article[] = [
     answerLead:
       "Goose down usually offers larger clusters and higher fill-power potential; duck down is more cost-stable for first collections. Grade quality by cluster integrity, down content, cleanliness, and fill power together—not by the word “goose” alone.",
     publishedAt: "2026-12-01",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-29",
     readingMinutes: 8,
     tags: ["materials", "sourcing"],
     series: "down-grades",
@@ -723,6 +755,36 @@ export const articles: Article[] = [
           "In OEM conversations, “grade” is a bundle of measurable traits: species (duck/goose), down content percentage, fill power, and cleanliness indicators. Marketing adjectives without these numbers are not a grade. For the percentage part, see [80/20 vs 90/10 down content](/insights/down-content-ratio-80-20-vs-90-10).",
           "Ask suppliers for a lot sheet that lists species, down %, FP, oxygen number / turbidity where available, and any RDS or Downpass pathway tied to that lot.",
         ],
+        table: {
+          caption: "Duck vs goose down grades: typical OEM specs & best use cases",
+          headers: ["Down type", "Typical fill power", "Colorway note", "Best brand use case"],
+          rows: [
+            [
+              "White duck down",
+              "550–650+ FP",
+              "Safe under light or pastel shells",
+              "Urban winter jackets, DTC fashion puffers, first pilots",
+            ],
+            [
+              "Grey duck down",
+              "600–700 FP",
+              "Best under medium or dark shells",
+              "Mid-range city outerwear, cropped puffers, workwear",
+            ],
+            [
+              "White goose down",
+              "700–850+ FP",
+              "Clean look under thin or light shells",
+              "Premium private label, ultralight packables, hero coats",
+            ],
+            [
+              "Grey goose down",
+              "750–900 FP",
+              "Best under dark or opaque shells",
+              "Cold-climate expedition parkas, technical alpine gear",
+            ],
+          ],
+        },
       },
       {
         heading: "Duck down: strengths for emerging brands",
@@ -2529,6 +2591,217 @@ export const articles: Article[] = [
         question: "Do samples use the same elements?",
         answer:
           "Yes for description accuracy. The trade mode and value can differ for samples or no-commercial shipments—do not copy a bulk commercial code blindly onto a courier sample.",
+      },
+    ],
+  },
+  {
+    slug: "fob-vs-ddp-down-jacket-landed-cost-guide",
+    title: "FOB vs DDP for Down Jackets: Landed Cost Guide",
+    excerpt:
+      "Compare FOB, DDP, and DAP quotes for custom down jackets from China—who pays freight, customs, and tariffs, and how to compare landed cost per piece.",
+    answerLead:
+      "Under FOB, your brand pays ocean or air freight, customs clearance, and import duties after goods leave China. Under DDP, the supplier or its logistics partner covers freight, clearance, and duties to your door for one landed price. Always compare both quotes line by line—including current HTS duties and any applicable Section 301 tariffs—before placing a bulk PO.",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readingMinutes: 8,
+    tags: ["sourcing"],
+    coverImage: "/images/article-down-jacket-cost-drivers.jpg",
+    coverAlt: "Down jacket costing sheets, fabric swatches, and trim samples prepared for FOB vs DDP comparison",
+    primaryKeyword: "FOB vs DDP down jacket",
+    secondaryKeywords: [
+      "down jacket landed cost China",
+      "FOB vs DDP outerwear manufacturing",
+      "US Section 301 down jacket tariff",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "nordic-expedition-parka",
+      "featherlight-packable-jacket",
+    ],
+    sections: [
+      {
+        heading: "FOB vs DDP vs DAP: who owns each step",
+        body: [
+          "Incoterms decide who pays each cost and who acts as importer of record. For emerging apparel brands ordering 50–300 pcs from China, DDP is often simpler for first pilots because there are fewer handoffs. As volume scales, FOB gives tighter visibility into actual freight and duty rates.",
+          "Because the US $800 de minimis exemption remains suspended and Section 301 duties apply on China-origin apparel on top of regular HTS rates (confirm exact live rates with a licensed customs broker before entry), never compare a 2026/2027 landed budget against outdated 2025 duty estimates.",
+        ],
+        table: {
+          caption: "Incoterms comparison for custom down jacket imports",
+          headers: ["Term", "Freight & insurance", "Import clearance & duty", "Best fit for brands"],
+          rows: [
+            [
+              "FOB (China port)",
+              "Buyer pays after port loading",
+              "Buyer clears & pays duty as importer of record",
+              "Established brands with their own freight forwarder & broker",
+            ],
+            [
+              "DAP (formerly DDU)",
+              "Supplier ships to destination",
+              "Buyer pays duty & local brokerage at arrival",
+              "Brands wanting factory shipping control but direct duty billing",
+            ],
+            [
+              "DDP (Delivered Duty Paid)",
+              "Supplier covers to your door",
+              "Supplier/agent clears & includes estimated duty",
+              "First pilot runs (50–150 pcs) seeking predictable landed cost",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "How to compare an FOB quote against a DDP quote",
+        body: [
+          "Do not pick the lower headline number without normalizing both quotes to your warehouse door. A sharp FOB price excludes bulky down-jacket carton volume (cubic meters drive air and ocean freight), brokerage, and import tariffs.",
+          "Pair your landed-cost math with our [China export HS code checklist](/insights/down-jacket-export-hs-code-declaration-elements) and [export packing guide](/insights/packing-and-shipping-down-jackets-for-export) so carton dimensions and fiber declarations match before shipment.",
+        ],
+        table: {
+          caption: "6-line landed cost normalization worksheet (per piece)",
+          headers: ["Cost layer", "Under FOB", "Under DDP"],
+          rows: [
+            ["1. Ex-factory / garment price", "Included in quote", "Included in quote"],
+            ["2. Main freight (sea / air) & insurance", "Add forwarder quote", "Included in quote"],
+            ["3. Regular HTS import duty", "Add broker rate on customs value", "Included in quote"],
+            ["4. Section 301 / additional origin tariffs", "Add current applicable rate", "Included in quote"],
+            ["5. Customs brokerage & port/handling fees", "Add fee ÷ order pcs", "Included in quote"],
+            ["6. Inland trucking to warehouse", "Add local carrier quote", "Included in quote"],
+          ],
+        },
+      },
+      {
+        heading: "What to confirm before choosing DDP on a down program",
+        body: [
+          "Ask who is listed as importer of record, what HS/HTS code is used for your shell fiber and fill, and whether entry records can be shared for your compliance archive.",
+          "At Leap Clothes, custom down jacket programs start from 50 pcs with samples in ~2 weeks and bulk commonly from ~4 weeks after approval. We support both FOB and DDP quoting pathways—share your destination country, target quantity, and delivery window on [Inquire](/inquire) for a quote reply within 24 hours.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Leap Clothes support both FOB and DDP quotes?",
+        answer:
+          "Yes. We can quote FOB for brands with their own forwarder, or provide DDP landed-cost direction for pilot and bulk shipments to major markets. Share your destination postcode and target quantity when requesting a quote.",
+      },
+      {
+        question: "Why is shipping bulky down jackets sometimes priced by volume?",
+        answer:
+          "Lofted down takes space, so carriers charge volumetric weight when cartons are light relative to size. Proper export compression and carton ratios lower freight per piece without damaging loft recovery.",
+      },
+      {
+        question: "Are quoted duty rates legally binding?",
+        answer:
+          "No. Tariff rates change and depend on the exact garment construction and 10-digit HTS line. Always confirm final import duties with a licensed customs broker in your destination market.",
+      },
+    ],
+  },
+  {
+    slug: "down-jacket-factory-vs-trading-company-china",
+    title: "Down Jacket Factory vs Trading Company: How to Verify",
+    excerpt:
+      "An 8-point checklist to tell whether a China down jacket supplier is a direct factory or a trading company—and when each setup works best for your brand.",
+    answerLead:
+      "A direct factory controls pattern making, down filling, inline QC, and line scheduling directly; a trading company coordinates multiple factories and adds margin for sourcing management. Verify any supplier with an 8-point check covering sample room ownership, quote breakdowns, lot-level down documentation, and inline inspection access before paying a deposit.",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readingMinutes: 7,
+    tags: ["sourcing"],
+    coverImage: "/images/article-manufacturer-selection.jpg",
+    coverAlt: "Production floor review and jacket quality inspection used to verify down outerwear manufacturers",
+    primaryKeyword: "down jacket factory vs trading company",
+    secondaryKeywords: [
+      "verify China down jacket manufacturer",
+      "direct factory vs sourcing agent outerwear",
+      "Dongguan Humen down jacket OEM",
+    ],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "neon-crop-bubble",
+      "oversized-tech-utility",
+    ],
+    sections: [
+      {
+        heading: "Why the distinction matters for down jackets",
+        body: [
+          "Down outerwear is less forgiving than cut-and-sew tees or hoodies. Anti-leak stitching, needle size, baffle weight tolerances, and down-bag cleanliness all break down when instructions pass through too many middle layers.",
+          "That said, not every middle layer is bad: a supply-chain desk anchored inside a production hub like Humen, Dongguan can offer faster fabric/trim sourcing and low-MOQ flexibility across fashion silhouettes than a rigid mega-factory demanding 1,000 pcs per colorway.",
+        ],
+      },
+      {
+        heading: "8-point verification checklist before paying a sample fee",
+        body: [
+          "Use the table below during your first video call or email review. Clear, specific answers in writing matter more than polished brochures.",
+        ],
+        table: {
+          caption: "8 checks to verify a down jacket OEM supplier",
+          headers: ["Check", "Direct / strong supply-chain partner", "Red flag"],
+          rows: [
+            [
+              "1. Sample room & technicians",
+              "Shows in-house pattern makers, baffle specs, and sample revision logs",
+              "Cannot explain seam allowance or needle size for anti-leak stitching",
+            ],
+            [
+              "2. Down lot documentation",
+              "Shares species, down %, FP, cleanliness metrics, and RDS pathway",
+              "Only says “good duck down” or “AAA goose down” with no numbers",
+            ],
+            [
+              "3. Quote transparency",
+              "Breaks out shell, lining, down fill weight, trims, sewing, and packing",
+              "Gives one flat number without specifying fill weight per size",
+            ],
+            [
+              "4. MOQ & colorway logic",
+              "Explains why MOQ is 50 pcs (stock shell) vs higher (custom dye lot)",
+              "Promises zero minimums on custom Pantone dye without explanation",
+            ],
+            [
+              "5. Sample fee policy",
+              "Clear written threshold (e.g., credited at 150 bulk pcs/style)",
+              "Vague promises to “discuss refund later”",
+            ],
+            [
+              "6. Production video / audit",
+              "Live video walk of filling, sewing, and packing on request",
+              "Stock photos only; refuses live line or QC footage",
+            ],
+            [
+              "7. Inline & pre-ship QC",
+              "Piece-by-piece check criteria, AQL standard, and measurement sheet",
+              "Checks only random finished cartons the day before shipping",
+            ],
+            [
+              "8. Legal entity & address",
+              "Matches business license, invoice entity, and bank beneficiary",
+              "Unrelated personal accounts or mismatched company names",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "How to brief a supplier for a fast, comparable quote",
+        body: [
+          "Whether you are evaluating two factories or three, send the exact same brief—target market, silhouette reference, fill preference, MOQ, and timing—so quotes are comparable. Pair this checklist with our [OEM selection criteria](/insights/custom-down-jacket-manufacturer-selection-criteria) and [WhatsApp/email brief guide](/insights/how-to-brief-a-china-down-oem-with-whatsapp).",
+          "Leap Clothes (立品服饰) is the export brand of Dongguan Jianmai Supply Chain Co., Ltd. in Humen, Dongguan—combining 10+ years in down production, 50+ brand partners, a 10+ designer team, free fabric/trim matching, piece-by-piece QC, MOQ from 50 pcs, and 24-hour quote replies. Start with our [low-MOQ OEM program](/oem/low-moq-down-jacket) or [request a quote](/inquire).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is working with a direct factory always cheaper than a supply-chain partner?",
+        answer:
+          "Not on small runs. Large direct factories often require 500–1,000+ pcs per style and charge separately for fabric/trim development. A specialized down supply-chain partner can match lower MOQs (from 50 pcs), faster sampling (~2 weeks), and bundled fabric/trim sourcing.",
+      },
+      {
+        question: "What legal details should match before I wire a deposit?",
+        answer:
+          "The supplier’s legal company name on the proforma invoice, contract, business license, and bank account should match. Confirm payment milestones and sample approval rules in writing first.",
+      },
+      {
+        question: "Can I request a live sample-room or QC review before bulk shipping?",
+        answer:
+          "Yes. Reputable down suppliers share photo/video checkpoints during PP sampling, bulk sewing, loft/measurement inspection, and export packing.",
       },
     ],
   },

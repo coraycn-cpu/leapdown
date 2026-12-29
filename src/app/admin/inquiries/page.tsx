@@ -27,6 +27,26 @@ type Props = {
   searchParams: Promise<{ key?: string; page?: string; status?: string }>;
 };
 
+function computeInboxStats(allInquiries: Awaited<ReturnType<typeof listInquiries>>) {
+  const overdueCount = allInquiries.filter((item) =>
+    Boolean(getAttentionReason(item)),
+  ).length;
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const todayNew = allInquiries.filter(
+    (item) => now - Date.parse(item.createdAt) < dayMs,
+  ).length;
+  const weekQuoted = allInquiries.filter((item) => {
+    const status = normalizeInquiryStatus(item.status);
+    if (status !== "quoted" && status !== "sampling" && status !== "won") {
+      return false;
+    }
+    const stamp = Date.parse(item.updatedAt || item.createdAt);
+    return Number.isFinite(stamp) && now - stamp < 7 * dayMs;
+  }).length;
+  return { overdueCount, todayNew, weekQuoted };
+}
+
 export default async function AdminInquiriesPage({ searchParams }: Props) {
   const params = await searchParams;
   const key = params.key || "";
@@ -67,22 +87,7 @@ export default async function AdminInquiriesPage({ searchParams }: Props) {
       )
     : allInquiries;
 
-  const overdueCount = allInquiries.filter((item) =>
-    Boolean(getAttentionReason(item)),
-  ).length;
-  const now = Date.now();
-  const dayMs = 24 * 60 * 60 * 1000;
-  const todayNew = allInquiries.filter(
-    (item) => now - Date.parse(item.createdAt) < dayMs,
-  ).length;
-  const weekQuoted = allInquiries.filter((item) => {
-    const status = normalizeInquiryStatus(item.status);
-    if (status !== "quoted" && status !== "sampling" && status !== "won") {
-      return false;
-    }
-    const stamp = Date.parse(item.updatedAt || item.createdAt);
-    return Number.isFinite(stamp) && now - stamp < 7 * dayMs;
-  }).length;
+  const { overdueCount, todayNew, weekQuoted } = computeInboxStats(allInquiries);
   const result = paginate(inquiries, parsePage(params.page), PAGE_SIZE);
 
   return (

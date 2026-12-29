@@ -48,7 +48,7 @@ interface CloudflareEnv {
 }
 
 // vinext / workers-types may expose `Env`; keep both aligned.
-interface Env extends CloudflareEnv {}
+type Env = CloudflareEnv;
 
 declare module "cloudflare:workers" {
   export const env: CloudflareEnv;
