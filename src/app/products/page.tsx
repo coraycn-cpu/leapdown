@@ -1,35 +1,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
 import { SiteImage } from "@/components/ui/site-image";
 import { products } from "@/content/products";
 import { siteConfig } from "@/content/site";
-import { paginate, parsePage } from "@/lib/pagination";
+import { pageHref, paginate, resolveListPage } from "@/lib/pagination";
 import { buildPageMetadata } from "@/lib/seo";
 
 const PAGE_SIZE = 6;
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Down Jacket Product Programs",
-  description:
-    "Browse Leap Clothes OEM/ODM programs for duck down, goose down, hybrid packable, and quilted liner jackets with MOQ and lead-time guidance. Company custom floor from 50 pcs.",
-  path: "/products",
-  image: siteConfig.images.hero,
-  keywords: [
-    "down jacket OEM programs",
-    "goose down ODM",
-    "private label duck down",
-  ],
-});
+const TITLE = "Down Jacket Product Programs";
+const DESCRIPTION =
+  "Browse Leap Clothes OEM/ODM programs for duck down, goose down, hybrid packable, and quilted liner jackets with MOQ and lead-time guidance. Company custom floor from 50 pcs.";
 
 type Props = {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const params = await searchParams;
+  const page = resolveListPage(params.page, products.length, PAGE_SIZE);
+  if (!page) return {};
+  const totalPages = Math.ceil(products.length / PAGE_SIZE);
+  return buildPageMetadata({
+    title: page > 1 ? `${TITLE} – Page ${page}` : TITLE,
+    description:
+      page > 1 ? `Page ${page} of ${totalPages}. ${DESCRIPTION}` : DESCRIPTION,
+    path: pageHref("/products", page),
+    image: siteConfig.images.hero,
+    keywords: [
+      "down jacket OEM programs",
+      "goose down ODM",
+      "private label duck down",
+    ],
+  });
+}
 
 export default async function ProductsPage({ searchParams }: Props) {
   const params = await searchParams;
-  const page = parsePage(params.page);
+  const page = resolveListPage(params.page, products.length, PAGE_SIZE);
+  if (!page) notFound();
   const result = paginate(products, page, PAGE_SIZE);
 
   return (

@@ -61,13 +61,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [absoluteUrl(siteConfig.images.hero)],
   },
-  alternates: {
-    canonical: absoluteUrl("/"),
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

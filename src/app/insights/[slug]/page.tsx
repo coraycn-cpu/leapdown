@@ -37,7 +37,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
-  if (!article) return {};
+  if (!article) return { title: "Page Not Found" };
   const base = buildPageMetadata({
     title: article.title,
     description: article.excerpt,

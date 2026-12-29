@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const landing = getOemLanding(slug);
-  if (!landing) return {};
+  if (!landing) return { title: "Page Not Found" };
   return buildPageMetadata({
     title: landing.title,
     description: landing.excerpt,
