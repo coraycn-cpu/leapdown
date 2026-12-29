@@ -167,7 +167,7 @@ export default function HomePage() {
                 <div className="media-frame aspect-[4/5]">
                   <Image
                     src={product.image}
-                    alt={product.shortName}
+                    alt={product.imageAlt}
                     width={720}
                     height={900}
                   />

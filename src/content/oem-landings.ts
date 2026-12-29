@@ -56,6 +56,10 @@ export const oemLandings: OemLanding[] = [
       "neon-crop-bubble",
       "alpine-city-puffer",
       "featherlight-packable-jacket",
+      "g540421122605902",
+      "g540421138706902",
+      "g540421140207902",
+      "ivory-hood-shirt-jacket",
     ],
     relatedArticleSlugs: [
       "private-label-down-outerwear-moq-guide",
@@ -228,6 +232,10 @@ export const oemLandings: OemLanding[] = [
       "reversible-mirror-shell",
       "racing-stripe-bomber",
       "oversized-tech-utility",
+      "orange-snap-hood-puffer",
+      "burgundy-rib-crop-puffer",
+      "g540421150205825",
+      "camel-wrap-down-jacket",
     ],
     relatedArticleSlugs: [
       "cropped-bubble-down-jacket-trend-for-dtc-brands",

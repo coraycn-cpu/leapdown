@@ -7,9 +7,9 @@ import { oemLandings } from "@/content/oem-landings";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Down Jacket OEM Programs by Intent",
+  title: "Down Jacket OEM Programs for Brands",
   description:
-    "Intent landings for low MOQ, goose private label, RDS-ready, and fashion puffer manufacturing—built to convert search traffic into Leap Clothes inquiries.",
+    "Compare Leap Clothes OEM programs: low-MOQ down jackets from 50 pcs, private-label goose down, RDS-ready sourcing, and fashion puffer manufacturing.",
   path: "/oem",
   keywords: [
     "down jacket OEM China",

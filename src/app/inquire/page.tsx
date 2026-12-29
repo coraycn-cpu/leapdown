@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
+import { resolveInquiryLabel } from "@/content/products";
 import { serviceTimeline } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -26,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default async function InquirePage({ searchParams }: Props) {
   const params = await searchParams;
-  const defaultProduct = params.product || "Custom / Other";
+  const defaultProduct = resolveInquiryLabel(params.product) ?? "Custom / Other";
 
   return (
     <>

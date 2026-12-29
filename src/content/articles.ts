@@ -11,6 +11,7 @@ export type ArticleSeries =
 
 export type ArticleSection = {
   heading: string;
+  /** Supports `[label](/path)` internal links. */
   body: string[];
 };
 
@@ -115,7 +116,7 @@ export const articles: Article[] = [
     answerLead:
       "RDS and Downpass are both animal-welfare and traceability frameworks for down. Brands typically choose based on retailer requirements and supplier readiness—not because one number is universally “better.” Align the standard with your target markets before sampling.",
     publishedAt: "2026-08-03",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-12-29",
     readingMinutes: 6,
     coverImage: "/images/article-rds-vs-downpass.jpg",
     coverAlt: "Certification hangtags beside a folded down jacket on a desk",
@@ -124,7 +125,6 @@ export const articles: Article[] = [
     secondaryKeywords: [
       "responsible down standard brands",
       "downpass certification jackets",
-      "RDS transaction certificate",
     ],
     relatedProductSlugs: ["nordic-expedition-parka", "alpine-city-puffer"],
     sections: [
@@ -141,7 +141,7 @@ export const articles: Article[] = [
           "RDS is widely recognized across global outdoor and fashion supply chains.",
           "Downpass is frequently requested in parts of the European market and emphasizes testing plus traceability.",
           "Your OEM should tell you which pathway is already active for available lots—switching mid-season is expensive.",
-          "Once you pick a pathway, learn the paperwork layer: a site Scope Certificate is not the same as a shipment Transaction Certificate—see our dedicated SC vs TC guide for hangtag claims.",
+          "Once you pick a pathway, learn the paperwork layer: a site Scope Certificate is not the same as a shipment Transaction Certificate—see [RDS Scope Certificate vs Transaction Certificate](/insights/rds-scope-certificate-vs-transaction-certificate).",
         ],
       },
     ],
@@ -154,7 +154,7 @@ export const articles: Article[] = [
       {
         question: "Is a Scope Certificate enough to print an RDS hangtag?",
         answer:
-          "Usually not. Hangtag claims need lot-level Transaction Certificate evidence for the fill used in your order, not only a factory Scope Certificate.",
+          "No. You need lot-level Transaction Certificate evidence for the fill in your order, and the brand making the claim generally has to be eligible under the current labeling rules too.",
       },
     ],
   },
@@ -164,9 +164,9 @@ export const articles: Article[] = [
     excerpt:
       "A realistic calendar from tech pack to salesman samples for first-time downwear founders.",
     answerLead:
-      "A clean down jacket sample loop usually takes 2–4 weeks after a complete tech pack, then another round for fit and loft fixes. Plan 8–12 weeks from first contact to approved sample if you are new to down construction.",
+      "A down jacket sample typically takes about 2 weeks once materials and tech notes are clear, and most first styles need another round for fit and loft fixes. Plan 8–12 weeks from first contact to approved sample if you are new to down construction.",
     publishedAt: "2026-07-18",
-    updatedAt: "2026-11-10",
+    updatedAt: "2026-12-29",
     readingMinutes: 8,
     coverImage: "/images/article-sampling-timeline.jpg",
     coverAlt: "Down jacket samples hanging in a bright sample room with measuring tools",
@@ -174,8 +174,7 @@ export const articles: Article[] = [
     primaryKeyword: "down jacket sampling timeline",
     secondaryKeywords: [
       "OEM sampling schedule China",
-      "low MOQ down jacket factory",
-      "fall winter down jacket production calendar",
+      "how long does down jacket sampling take",
     ],
     relatedProductSlugs: [
       "featherlight-packable-jacket",
@@ -183,22 +182,22 @@ export const articles: Article[] = [
     ],
     sections: [
       {
-        heading: "Week 0–1: Inputs that prevent delays",
+        heading: "Before week 1: Inputs that prevent delays",
         body: [
           "Send graded size charts, reference garments, shell preferences, and target retail price.",
           "Missing fill weight or baffle intent is the most common reason samples miss loft expectations.",
-          "At Leap Clothes, once materials and tech notes are clear, sample development typically lands in about 2 weeks—use the F/W production calendar article when you also need freight and peak-season buffers.",
+          "At Leap Clothes, once materials and tech notes are clear, sample development typically lands in about 2 weeks—use the [fall/winter down jacket production calendar](/insights/fall-winter-down-jacket-production-calendar) when you also need freight and peak-season buffers.",
         ],
       },
       {
-        heading: "Week 2–3: Proto sample",
+        heading: "Weeks 1–2: Proto sample",
         body: [
           "Expect pattern, stitching, and fill distribution feedback in the first proto.",
           "Photograph flat and on-body, then log cold-spot and leak checks after a gentle wash if required.",
         ],
       },
       {
-        heading: "Week 4+: Fit and salesman samples",
+        heading: "Week 3 onward: Fit and salesman samples",
         body: [
           "Lock measurements before ordering salesman samples for photography or wholesale meetings.",
           "Do not change shell supplier and fill lot in the same round unless you accept a reset.",
@@ -215,7 +214,7 @@ export const articles: Article[] = [
   },
   {
     slug: "anti-leak-stitching-for-downwear",
-    title: "Anti-Leak Stitching for Downwear: What Brands Should Specify",
+    title: "Anti-Leak Stitching for Down Jackets: What to Specify",
     excerpt:
       "Reduce customer returns by specifying stitch density, tape, and baffle choices up front.",
     answerLead:
@@ -234,6 +233,7 @@ export const articles: Article[] = [
     relatedProductSlugs: [
       "featherlight-packable-jacket",
       "atelier-quilted-liner",
+      "burgundy-rib-crop-puffer",
     ],
     sections: [
       {
@@ -248,7 +248,7 @@ export const articles: Article[] = [
         heading: "How to QA before bulk",
         body: [
           "Run a controlled tumble / wear simulation on samples.",
-          "Inspect channel ends, zipper garages, and logo embroidery zones—common leak hotspots.",
+          "Inspect channel ends, zipper garages, and logo embroidery zones—common leak hotspots. If samples already shed, work through [down leakage causes and factory fixes](/insights/down-leakage-causes-and-factory-fixes).",
         ],
       },
     ],
@@ -274,11 +274,14 @@ export const articles: Article[] = [
     coverAlt: "Small-batch private label down jackets stacked in a garment workshop",
     tags: ["sourcing"],
     primaryKeyword: "private label down outerwear MOQ",
-    secondaryKeywords: [
-      "low MOQ down jacket factory China",
-      "custom down jacket manufacturer",
+    secondaryKeywords: ["down jacket MOQ explained", "why down jacket MOQs vary"],
+    relatedProductSlugs: [
+      "atelier-quilted-liner",
+      "alpine-city-puffer",
+      "g540421140207902",
+      "olive-rib-crop-puffer",
+      "camel-wrap-down-jacket",
     ],
-    relatedProductSlugs: ["atelier-quilted-liner", "alpine-city-puffer"],
     sections: [
       {
         heading: "Cost drivers behind MOQ",
@@ -307,7 +310,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cropped-bubble-down-jacket-trend-for-dtc-brands",
-    title: "Cropped Bubble Down Jackets: What DTC Brands Should Spec",
+    title: "Cropped Bubble Down Jackets: Specs for DTC Brands",
     excerpt:
       "How emerging DTC labels turn Y2K bubble silhouettes into manufacturable private-label down programs.",
     answerLead:
@@ -318,12 +321,18 @@ export const articles: Article[] = [
     coverImage: "/images/product-neon-crop-bubble.jpg",
     coverAlt: "Cropped bubble down jacket silhouette for DTC brands",
     tags: ["process", "sourcing"],
-    primaryKeyword: "cropped bubble down jacket OEM",
+    primaryKeyword: "cropped bubble down jacket specs",
     secondaryKeywords: [
       "Y2K down jacket manufacturer",
       "colorblock puffer private label",
     ],
-    relatedProductSlugs: ["neon-crop-bubble", "racing-stripe-bomber"],
+    relatedProductSlugs: [
+      "neon-crop-bubble",
+      "racing-stripe-bomber",
+      "g540421122605902",
+      "orange-snap-hood-puffer",
+      "burgundy-rib-crop-puffer",
+    ],
     sections: [
       {
         heading: "Silhouette specs that matter",
@@ -363,7 +372,7 @@ export const articles: Article[] = [
     coverImage: "/images/product-reversible-mirror-shell.jpg",
     coverAlt: "Reversible dual-face down jacket shell sample",
     tags: ["process", "materials"],
-    primaryKeyword: "reversible down jacket manufacturer",
+    primaryKeyword: "reversible down jacket checklist",
     secondaryKeywords: [
       "dual face down jacket OEM",
       "metallic nylon down jacket",
@@ -408,12 +417,16 @@ export const articles: Article[] = [
     coverImage: "/images/product-oversized-tech-utility.jpg",
     coverAlt: "Oversized techwear utility down puffer for street brands",
     tags: ["process", "sourcing"],
-    primaryKeyword: "techwear down jacket OEM China",
+    primaryKeyword: "techwear down puffer design",
     secondaryKeywords: [
       "oversized utility puffer manufacturer",
       "streetwear down OEM",
     ],
-    relatedProductSlugs: ["oversized-tech-utility", "alpine-city-puffer"],
+    relatedProductSlugs: [
+      "oversized-tech-utility",
+      "alpine-city-puffer",
+      "g540421138705825",
+    ],
     sections: [
       {
         heading: "Keep utility fashion, not expedition gear",
@@ -453,7 +466,7 @@ export const articles: Article[] = [
     coverImage: "/images/product-denim-hybrid-trucker.jpg",
     coverAlt: "Denim and down hybrid trucker jacket production reference",
     tags: ["materials", "process"],
-    primaryKeyword: "denim down jacket manufacturer",
+    primaryKeyword: "denim down jacket production",
     secondaryKeywords: [
       "denim puffer OEM",
       "quilted down trucker jacket factory",
@@ -498,12 +511,18 @@ export const articles: Article[] = [
     coverImage: "/images/product-pastel-cloud-coat.jpg",
     coverAlt: "Pastel longline cloud down coat for campaign hero SKUs",
     tags: ["materials", "sourcing"],
-    primaryKeyword: "pastel long down coat OEM",
+    primaryKeyword: "pastel down coat quality control",
     secondaryKeywords: [
       "marshmallow down coat manufacturer",
       "longline duck down coat private label",
     ],
-    relatedProductSlugs: ["pastel-cloud-coat", "nordic-expedition-parka"],
+    relatedProductSlugs: [
+      "pastel-cloud-coat",
+      "nordic-expedition-parka",
+      "g540421130105902",
+      "g540421150205825",
+      "ivory-hood-shirt-jacket",
+    ],
     sections: [
       {
         heading: "Photography vs production reality",
@@ -532,7 +551,7 @@ export const articles: Article[] = [
   },
   {
     slug: "down-bomber-jacket-oem-sport-lifestyle",
-    title: "Down Bomber OEM for Sport-Lifestyle Brands",
+    title: "Down Bomber Jackets: Stripe, Rib and Fit Specs",
     excerpt:
       "Racing stripes, rib finishes, and size-consistent graphics for fashion bombers with real down warmth.",
     answerLead:
@@ -543,12 +562,16 @@ export const articles: Article[] = [
     coverImage: "/images/product-racing-stripe-bomber.jpg",
     coverAlt: "Sport-lifestyle racing stripe down bomber jacket",
     tags: ["process", "sourcing"],
-    primaryKeyword: "down bomber jacket OEM",
+    primaryKeyword: "down bomber jacket specs",
     secondaryKeywords: [
       "racing stripe puffer manufacturer",
       "sport lifestyle down jacket factory",
     ],
-    relatedProductSlugs: ["racing-stripe-bomber", "featherlight-packable-jacket"],
+    relatedProductSlugs: [
+      "racing-stripe-bomber",
+      "featherlight-packable-jacket",
+      "olive-rib-crop-puffer",
+    ],
     sections: [
       {
         heading: "Graphic engineering",
@@ -608,7 +631,7 @@ export const articles: Article[] = [
       {
         heading: "Communication hygiene",
         body: [
-          "One folder of references beats ten compressed chat images.",
+          "One folder of references beats ten compressed chat images. Still comparing suppliers? Start with [how to choose a custom down jacket manufacturer](/insights/custom-down-jacket-manufacturer-selection-criteria).",
           "Confirm decisions in email even if discussed on WhatsApp.",
           "Ask for inquiry IDs when using web forms so both sides can track.",
         ],
@@ -635,7 +658,7 @@ export const articles: Article[] = [
     coverImage: "/images/article-manufacturer-selection.jpg",
     coverAlt: "Buyer reviewing finished down jackets on a factory floor",
     tags: ["sourcing", "certification"],
-    primaryKeyword: "custom down jacket manufacturer",
+    primaryKeyword: "how to choose a down jacket manufacturer",
     secondaryKeywords: [
       "duck down OEM China",
       "goose down jacket OEM",
@@ -697,7 +720,7 @@ export const articles: Article[] = [
       {
         heading: "What “grade” really means in commercial down",
         body: [
-          "In OEM conversations, “grade” is a bundle of measurable traits: species (duck/goose), down content percentage, fill power, and cleanliness indicators. Marketing adjectives without these numbers are not a grade.",
+          "In OEM conversations, “grade” is a bundle of measurable traits: species (duck/goose), down content percentage, fill power, and cleanliness indicators. Marketing adjectives without these numbers are not a grade. For the percentage part, see [80/20 vs 90/10 down content](/insights/down-content-ratio-80-20-vs-90-10).",
           "Ask suppliers for a lot sheet that lists species, down %, FP, oxygen number / turbidity where available, and any RDS or Downpass pathway tied to that lot.",
         ],
       },
@@ -759,7 +782,7 @@ export const articles: Article[] = [
       "fill power for brand OEM",
     ],
     relatedProductSlugs: [
-      "featherlight-packable",
+      "featherlight-packable-jacket",
       "alpine-city-puffer",
       "nordic-expedition-parka",
     ],
@@ -882,7 +905,7 @@ export const articles: Article[] = [
       "down odor OEM quality",
       "apparel down lab tests",
     ],
-    relatedProductSlugs: ["alpine-city-puffer", "featherlight-packable"],
+    relatedProductSlugs: ["alpine-city-puffer", "featherlight-packable-jacket"],
     sections: [
       {
         heading: "Why cleanliness belongs in the BOM",
@@ -946,13 +969,15 @@ export const articles: Article[] = [
       "nordic-expedition-parka",
       "oversized-tech-utility",
       "neon-crop-bubble",
+      "g540421140102902",
+      "g540421140207902",
     ],
     sections: [
       {
         heading: "Sewn-through / channel quilting",
         body: [
           "Face and lining are stitched together, forming channels. It is efficient for fashion crops, bombers, and mid-weight city styles.",
-          "Expect visible quilt lines and some heat loss at stitch rows. Manage with channel width, fill weight, and denser shell fabrics.",
+          "Expect visible quilt lines and some heat loss at stitch rows. Manage with channel width, fill weight, and denser shell fabrics, and check samples for [cold spots and uneven loft](/insights/cold-spots-and-uneven-loft-in-down-jackets).",
         ],
       },
       {
@@ -1023,7 +1048,7 @@ export const articles: Article[] = [
       {
         heading: "Process fixes that actually stick",
         body: [
-          "Approve fabric with a down-proof test relevant to your construction—not only a supplier claim.",
+          "Approve fabric with a down-proof test relevant to your construction—not only a supplier claim. Our guide to [anti-leak stitching specs](/insights/anti-leak-stitching-for-downwear) covers what to write in the tech pack.",
           "Standardize needle type, SPI, and presser-foot pressure; re-train when operators change.",
           "Use seam tape, binding, or hot-melt edge finishing on critical stress seams when the style needs it.",
           "Fill in controlled doses; avoid “stuff then beat” methods that drive fibers into holes.",
@@ -1071,7 +1096,11 @@ export const articles: Article[] = [
       "baffle underfilled jacket",
       "down migration fix",
     ],
-    relatedProductSlugs: ["pastel-cloud-coat", "nordic-expedition-parka"],
+    relatedProductSlugs: [
+      "pastel-cloud-coat",
+      "nordic-expedition-parka",
+      "g540421140102902",
+    ],
     sections: [
       {
         heading: "How uneven loft happens",
@@ -1133,7 +1162,7 @@ export const articles: Article[] = [
       "down loft recovery after wash",
       "OEM down care label",
     ],
-    relatedProductSlugs: ["featherlight-packable", "atelier-quilted-liner"],
+    relatedProductSlugs: ["featherlight-packable-jacket", "atelier-quilted-liner"],
     sections: [
       {
         heading: "Problems customers hit after laundry day",
@@ -1176,7 +1205,7 @@ export const articles: Article[] = [
   },
   {
     slug: "down-jacket-sample-fee-refund-policy-for-brands",
-    title: "Down Jacket Sample Fees: What Brands Should Ask Before Paying",
+    title: "Down Jacket Sample Fee Refunds: What to Ask First",
     excerpt:
       "How OEM sample / development fees work, when they become a credit, and the questions that prevent “refundable” surprises.",
     answerLead:
@@ -1249,13 +1278,13 @@ export const articles: Article[] = [
   },
   {
     slug: "rds-scope-certificate-vs-transaction-certificate",
-    title: "RDS Scope Certificate vs Transaction Certificate for Brands",
+    title: "RDS Scope vs Transaction Certificate for Brands",
     excerpt:
       "Why a factory Scope Certificate is not enough for hangtag claims—and how Transaction Certificates protect your order.",
     answerLead:
-      "An RDS Scope Certificate shows a site is audited and allowed to handle certified down. A Transaction Certificate (TC) documents certified volume for a specific shipment. Brands that need an on-product or hangtag claim must collect the TC chain for their lots—not only a factory SC PDF from last year’s audit.",
+      "An RDS Scope Certificate shows a site is audited and allowed to handle certified down. A Transaction Certificate (TC) documents certified volume for a specific shipment. Brands that need an on-product or hangtag claim must collect the TC chain for their lots, and must also be eligible to make the claim themselves.",
     publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-29",
     readingMinutes: 8,
     tags: ["certification", "sourcing"],
     coverImage: "/images/insights-macro.jpg",
@@ -1278,6 +1307,7 @@ export const articles: Article[] = [
         body: [
           "Scope Certificate (SC): site-level, usually annual. It proves the organization was audited against the standard and may handle certified material under defined scopes.",
           "Transaction Certificate (TC): shipment/lot-level. It reconciles certified input and output volumes between certified sites for a specific transfer. Your finished-goods claim depends on this chain holding together for your PO.",
+          "Neither document is a logo license. Who may attach the logo, and under whose certification, is covered in [RDS hangtag requirements for private label](/insights/rds-hangtag-requirements-private-label-down).",
         ],
       },
       {
@@ -1307,7 +1337,7 @@ export const articles: Article[] = [
       {
         question: "Is a factory RDS Scope Certificate enough for my hangtag?",
         answer:
-          "No. An SC shows capability. Hangtag or on-product claims need Transaction Certificate evidence for the material lots used in your order.",
+          "No. An SC shows capability. Hangtag or on-product claims need Transaction Certificate evidence for the material lots used in your order, plus a brand that is eligible to make the claim.",
       },
       {
         question: "Do I need RDS TCs for every first collection?",
@@ -1340,7 +1370,11 @@ export const articles: Article[] = [
       "what affects puffer cost",
       "low MOQ down jacket cost",
     ],
-    relatedProductSlugs: ["neon-crop-bubble", "alpine-city-puffer"],
+    relatedProductSlugs: [
+      "neon-crop-bubble",
+      "alpine-city-puffer",
+      "orange-snap-hood-puffer",
+    ],
     sections: [
       {
         heading: "The five levers that move most quotes",
@@ -1411,7 +1445,7 @@ export const articles: Article[] = [
         body: [
           "Agree vacuum vs gentle compression per style—fashion shells and coated fabrics often hate hard vacuum.",
           "Keep size ratios honest in cartons so retail replenishment is not chaotic.",
-          "Include a short loft-revive note (steam / dryer balls / hang time) for warehouse staff.",
+          "Include a short loft-revive note (steam / dryer balls / hang time) for warehouse staff. For consumer care copy, see [washing, clumping and loft recovery](/insights/washing-clumping-and-loft-recovery-for-downwear).",
         ],
       },
       {
@@ -1538,6 +1572,7 @@ export const articles: Article[] = [
       "nordic-expedition-parka",
       "pastel-cloud-coat",
       "alpine-city-puffer",
+      "g540421152406902",
     ],
     sections: [
       {
@@ -1605,7 +1640,7 @@ export const articles: Article[] = [
     tags: ["sourcing"],
     coverImage: "/images/article-brief-whatsapp-oem.jpg",
     coverAlt:
-      "Tech pack pages, measurement chart, and fabric swatches for a down OEM brief",
+      "Hooded puffer sketch beside fabric swatches, zippers, and a phone chat",
     primaryKeyword: "down jacket tech pack checklist OEM",
     secondaryKeywords: [
       "tech pack for down jacket manufacturer",
@@ -1616,6 +1651,9 @@ export const articles: Article[] = [
       "alpine-city-puffer",
       "atelier-quilted-liner",
       "featherlight-packable-jacket",
+      "g540421138706902",
+      "g540421152406902",
+      "camel-wrap-down-jacket",
     ],
     sections: [
       {
@@ -1670,7 +1708,7 @@ export const articles: Article[] = [
   },
   {
     slug: "down-jacket-fill-weight-by-size-for-brands",
-    title: "Fill Weight by Size: What Brands Must Spec Before Sampling",
+    title: "Down Jacket Fill Weight by Size: What to Spec",
     excerpt:
       "Why hangtag fill power is not enough—and how to set fill weight by size and zone so OEM samples match warmth, loft, and cost.",
     answerLead:
@@ -1681,7 +1719,7 @@ export const articles: Article[] = [
     tags: ["materials", "sourcing"],
     coverImage: "/images/article-choose-fill-power.jpg",
     coverAlt:
-      "Down fill being weighed beside a size chart for jacket sampling",
+      "Loose white down beside a loft-test cylinder and folded shell fabric",
     primaryKeyword: "down jacket fill weight by size",
     secondaryKeywords: [
       "fill weight vs fill power OEM",
@@ -1692,6 +1730,8 @@ export const articles: Article[] = [
       "alpine-city-puffer",
       "nordic-expedition-parka",
       "pastel-cloud-coat",
+      "g540421130105902",
+      "ivory-hood-shirt-jacket",
     ],
     sections: [
       {
@@ -1751,16 +1791,15 @@ export const articles: Article[] = [
     answerLead:
       "A salesman sample is built to sell—fit, loft look, and branding for buyers or photos. A PP (pre-production) sample is built to manufacture—final bulk shell, fill lot pathway, trims, labels, and construction as the sealed bulk reference. Approve the PP before cutting bulk; do not treat a salesman sample with substitute fabrics as your production standard.",
     publishedAt: "2026-12-06",
-    updatedAt: "2026-12-06",
+    updatedAt: "2026-12-29",
     readingMinutes: 7,
     tags: ["sourcing", "process"],
     coverImage: "/images/article-sampling-timeline.jpg",
     coverAlt:
-      "Down jacket samples tagged for salesman and pre-production review",
+      "Rail of cream, grey, navy, and black down jacket samples in a sample room",
     primaryKeyword: "salesman sample vs PP sample down jacket",
     secondaryKeywords: [
       "pre-production sample OEM puffer",
-      "TOP sample down jacket brands",
       "when to approve PP sample before bulk",
     ],
     relatedProductSlugs: [
@@ -1779,14 +1818,15 @@ export const articles: Article[] = [
       {
         heading: "PP sample: lock the factory standard",
         body: [
-          "PP (also called pre-production / TOP in some mills) should use the agreed bulk shell, lining, down pathway, zippers, labels, and packing notes.",
+          "A PP (pre-production) sample should use the agreed bulk shell, lining, down pathway, zippers, labels, and packing notes.",
           "Measurements, fill distribution, leakage risk points, and branding placement get signed off here. Later AQL / inbound checks compare bulk to this sealed reference—not to a moodboard photo.",
+          "A TOP (top-of-production) sample is a different, later piece: it is pulled from early bulk and checked against the approved PP. See [how TOP samples differ from sealed samples](/insights/top-sample-vs-sealed-sample-down-jacket-oem).",
         ],
       },
       {
         heading: "A practical order of rounds",
         body: [
-          "Proto / fit sample → revise structure and fill map → salesman sample if you need market feedback → PP sample with true bulk materials → size set if grading risk is high → bulk.",
+          "Proto / fit sample → revise structure and fill map → salesman sample if you need market feedback → PP sample with true bulk materials → size set if grading risk is high → bulk → TOP pull from the first pieces off the line.",
           "Skipping PP to save a week is how shade, loft, and trim surprises show up in cartons. Leap Clothes sample development typically completes in about 2 weeks once materials and tech notes are clear; plan the PP inside that calendar, not after freight is booked.",
         ],
       },
@@ -1808,7 +1848,7 @@ export const articles: Article[] = [
       {
         question: "What is a TOP sample?",
         answer:
-          "Many factories use TOP interchangeably with PP—the sealed standard for bulk. Ask what materials it contains; the label matters less than the material identity.",
+          "TOP means top of production: a piece pulled from early bulk and compared with the approved PP or sealed sample. It is not the PP itself. Some mills use the word loosely, so write in the PO which piece you mean and when it is taken.",
       },
       {
         question: "Do I need a size set every time?",
@@ -1830,7 +1870,7 @@ export const articles: Article[] = [
     tags: ["sourcing", "process"],
     coverImage: "/images/product-neon-crop-bubble.jpg",
     coverAlt:
-      "Cropped and longline down jackets on forms showing women’s and unisex proportions",
+      "Woman wearing a cropped coral and mint colorblock down jacket",
     primaryKeyword: "unisex down jacket grading OEM",
     secondaryKeywords: [
       "women’s vs unisex puffer size chart",
@@ -1841,6 +1881,9 @@ export const articles: Article[] = [
       "neon-crop-bubble",
       "pastel-cloud-coat",
       "alpine-city-puffer",
+      "g540421138705825",
+      "g540421138706902",
+      "g540421150206902",
     ],
     sections: [
       {
@@ -1904,7 +1947,7 @@ export const articles: Article[] = [
     tags: ["sourcing"],
     coverImage: "/images/article-down-jacket-cost-drivers.jpg",
     coverAlt:
-      "Proforma invoice and fabric swatches for a custom down jacket OEM order",
+      "Shell fabric swatches, zipper pulls, and down clusters on a studio table",
     primaryKeyword: "OEM down jacket payment terms 30/70",
     secondaryKeywords: [
       "deposit before sampling China factory",
@@ -1979,7 +2022,7 @@ export const articles: Article[] = [
     tags: ["process", "sourcing"],
     coverImage: "/images/article-baffle-construction.jpg",
     coverAlt:
-      "Quilt channel diagram and down jacket panel showing baffle layout",
+      "Navy quilted down panel with even channels beside tailor’s chalk",
     primaryKeyword: "baffle map tech pack down jacket",
     secondaryKeywords: [
       "quilt map OEM specification",
@@ -1990,6 +2033,9 @@ export const articles: Article[] = [
       "reversible-mirror-shell",
       "oversized-tech-utility",
       "nordic-expedition-parka",
+      "g540421150205825",
+      "g540421150206902",
+      "g540421138705825",
     ],
     sections: [
       {
@@ -2055,7 +2101,7 @@ export const articles: Article[] = [
     tags: ["process", "sourcing"],
     coverImage: "/images/capabilities-sample-room.jpg",
     coverAlt:
-      "Sample-room inspection table for private-label down jacket quality checks",
+      "Woman checking a metallic down jacket on a rail in a sample room",
     primaryKeyword: "AQL inspection down jackets",
     secondaryKeywords: [
       "AQL 2.5 private label outerwear",
@@ -2122,14 +2168,14 @@ export const articles: Article[] = [
     excerpt:
       "How sealed (golden) samples differ from TOP pulls, what a down jacket seal must lock, and why TOP approval is not a substitute for AQL.",
     answerLead:
-      "A sealed or golden sample is a controlled physical reference—usually the approved PP—kept so bulk can be compared to one identified garment. A TOP (top-of-production) sample is pulled from early bulk and checked against that reference and the tech pack. TOP proves the submitted unit matches the standard; it does not prove every carton will. Agree the words in writing, because mills sometimes use TOP to mean the PP itself.",
+      "A sealed or golden sample is a controlled physical reference—usually the approved PP—kept so bulk can be compared to one identified garment. A TOP (top-of-production) sample is pulled from early bulk and checked against that reference and the tech pack. TOP proves the submitted unit matches the standard; it does not prove every carton will. A TOP is not a PP; agree the words in writing, because some mills use them loosely.",
     publishedAt: "2026-12-15",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-29",
     readingMinutes: 7,
     tags: ["process", "sourcing"],
     coverImage: "/images/inquire-brief.jpg",
     coverAlt:
-      "Approved down jacket sample with tech notes ready for a production seal",
+      "Puffer sketches with colorful quilted swatches, zippers, and thread",
     primaryKeyword: "TOP sample down jacket",
     secondaryKeywords: [
       "sealed sample vs PP sample apparel",
@@ -2145,7 +2191,7 @@ export const articles: Article[] = [
       {
         heading: "Three names, three jobs",
         body: [
-          "Salesman sample: sell the look. It may use substitute shell or fill.",
+          "Salesman sample: sell the look. It may use substitute shell or fill. See [salesman sample vs PP sample](/insights/salesman-sample-vs-pp-sample-down-jacket) for which one to approve before bulk.",
           "PP / pre-production: lock bulk materials, trims, labels, and construction. When you approve it and control custody, it becomes the sealed or golden reference.",
           "TOP: after cutting starts, pull early production and compare measurements, workmanship, branding, and packing to the sealed piece. Passing TOP is not permission to skip final inspection.",
         ],
@@ -2242,7 +2288,7 @@ export const articles: Article[] = [
         heading: "What an OEM can and cannot do",
         body: [
           "Leap Clothes can align RDS-ready lot pathways, keep sample and bulk material stories consistent, and coordinate care labels with your approved artwork. We cannot grant your brand an RDS claim.",
-          "Start the claim path during quoting—not after bulk is packed. Sample development is typically about 2 weeks; bulk commonly starts from about 4 weeks after approval. Ask for a feasibility note within 24 hours via /inquire, and read the SC vs TC guide before you brief hangtag art.",
+          "Start the claim path during quoting—not after bulk is packed. Sample development is typically about 2 weeks; bulk commonly starts from about 4 weeks after approval. Ask for a feasibility note within 24 hours via /inquire, and read [RDS Scope vs Transaction Certificate](/insights/rds-scope-certificate-vs-transaction-certificate) before you brief hangtag art.",
         ],
       },
     ],
@@ -2413,9 +2459,9 @@ export const articles: Article[] = [
   },
   {
     slug: "down-jacket-export-hs-code-declaration-elements",
-    title: "Export HS Codes and Declaration Elements for Down Jackets",
+    title: "Down Jacket HS Codes for China Export Declarations",
     excerpt:
-      "What private-label brands should prepare for China export classification of down jackets—woven codes, fill declaration, and brand details—before cartons reach the port.",
+      "What private-label brands should prepare before exporting down jackets from China: HS code basics, shell and fill declaration, and brand details.",
     answerLead:
       "China export classification for down jackets follows weave, gender presentation, and shell material—not the marketing name “puffer.” Non-knit chemical-fiber down jackets are commonly declared under national lines such as 6201.4010.00 (men’s) or 6202.4010.00 (women’s); cotton shells and knit shells use different lines. The declaration still needs weave, garment type, gender category, shell composition, fill composition, brand, and style number. Confirm the live code with your customs broker before you file. This article is a preparation checklist, not a binding classification.",
     publishedAt: "2026-12-15",

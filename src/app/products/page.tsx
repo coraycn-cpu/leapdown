@@ -56,7 +56,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               <div className="media-frame rounded-none border-0 aspect-[16/10]">
                 <Image
                   src={product.image}
-                  alt={product.shortName}
+                  alt={product.imageAlt}
                   width={960}
                   height={600}
                 />

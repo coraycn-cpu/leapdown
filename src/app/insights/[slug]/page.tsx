@@ -15,6 +15,7 @@ import {
   articles,
   getArticle,
 } from "@/content/articles";
+import { InlineLinks } from "@/components/ui/inline-links";
 import { products } from "@/content/products";
 import { siteConfig } from "@/content/site";
 import {
@@ -144,7 +145,7 @@ export default async function InsightDetailPage({ params }: Props) {
                   key={paragraph}
                   className="mt-4 text-[color:var(--ad-muted)] leading-relaxed"
                 >
-                  {paragraph}
+                  <InlineLinks text={paragraph} />
                 </p>
               ))}
             </section>

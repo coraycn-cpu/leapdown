@@ -6,6 +6,7 @@ import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
 import { caseStudies, getCaseStudy } from "@/content/cases";
+import { getOemLanding } from "@/content/oem-landings";
 import { getProduct } from "@/content/products";
 import {
   absoluteUrl,
@@ -42,6 +43,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const relatedProducts = item.relatedProductSlugs
     .map((productSlug) => getProduct(productSlug))
     .filter(Boolean);
+  const relatedOem = item.relatedOemSlug
+    ? getOemLanding(item.relatedOemSlug)
+    : undefined;
 
   return (
     <>
@@ -151,14 +155,14 @@ export default async function CaseStudyPage({ params }: Props) {
                 ) : null,
               )}
             </ul>
-            {item.relatedOemSlug ? (
+            {relatedOem ? (
               <p className="mt-4 text-sm text-[color:var(--ad-muted)]">
-                Intent hub:{" "}
+                OEM program:{" "}
                 <Link
-                  href={`/oem/${item.relatedOemSlug}`}
+                  href={`/oem/${relatedOem.slug}`}
                   className="text-[color:var(--ad-teal)] hover:underline"
                 >
-                  /oem/{item.relatedOemSlug}
+                  {relatedOem.title}
                 </Link>
               </p>
             ) : null}
