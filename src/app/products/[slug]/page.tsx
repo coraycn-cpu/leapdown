@@ -11,8 +11,7 @@ import { getProduct, products } from "@/content/products";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
-  faqJsonLd,
-  productJsonLd,
+  productPageJsonLd,
 } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +26,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
-  if (!product) return {};
+  if (!product) return { title: "Page Not Found" };
   return buildPageMetadata({
     title: product.name,
     description: product.summary,
@@ -52,36 +51,21 @@ export default async function ProductDetailPage({ params }: Props) {
     product.relatedArticleSlugs.includes(article.slug),
   );
 
-  const productFaqs = [
-    {
-      question: `What is the MOQ for ${product.shortName}?`,
-      answer: product.moq,
-    },
-    {
-      question: `What fill does ${product.shortName} use?`,
-      answer: `${product.fillPower}. Certifications pathways include: ${product.certifications.join(", ")}.`,
-    },
-  ];
-
   return (
     <>
       <JsonLd
         data={[
-          productJsonLd({
+          productPageJsonLd({
             name: product.name,
             description: product.description,
             path: `/products/${product.slug}`,
-            category: `${product.fill} down jacket`,
             image: product.image,
-            moq: product.moq,
-            leadTime: product.leadTime,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Products", path: "/products" },
             { name: product.shortName, path: `/products/${product.slug}` },
           ]),
-          faqJsonLd(productFaqs),
         ]}
       />
 

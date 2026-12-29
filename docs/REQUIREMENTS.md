@@ -51,7 +51,7 @@
 |------|------|----------|
 | **SEO** | 传统搜索引擎优化 | 语义 URL、Metadata、Sitemap、内部链接、Core Web Vitals |
 | **GEO** | Generative Engine Optimization（生成式引擎可引用） | `llms.txt`、权威 About、可引用段落、来源清晰 |
-| **AEO** | Answer Engine Optimization（答案引擎） | FAQPage / HowTo / Product JSON-LD、问题式标题、首段直接答 |
+| **AEO** | Answer Engine Optimization（答案引擎） | FAQPage / HowTo / ItemPage JSON-LD（询价制无公开价格与评价，不输出 Product）、问题式标题、首段直接答 |
 
 ### 3.2 技术基座（必须）
 
@@ -112,7 +112,7 @@
 - 列表：分类筛选（Duck / Goose / Hybrid）、关键规格摘要  
 - 详情：填充物、fill power、面料、MOQ、交期、适用场景、相关文章、询盘 CTA  
 - 数据：首期静态内容模块（可后续接 CMS / 数据库）  
-- SEO：每品独立 metadata + Product JSON-LD  
+- SEO：每品独立 metadata + ItemPage 与面包屑 JSON-LD  
 
 ### 4.2 文章系统（Insights）
 
