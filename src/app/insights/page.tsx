@@ -86,9 +86,9 @@ export default async function InsightsPage({ searchParams }: Props) {
   return (
     <>
       <PageHero
-        eyebrow="Article system"
+        eyebrow="Sourcing guides"
         title="Guides that answer how brands choose a down OEM"
-        description="Two deep series on down grades and factory process problems, plus practical sourcing notes. Every insight opens with a direct answer for AEO."
+        description="Two deep series on down grades and factory process problems, plus practical sourcing notes. Every guide opens with a short answer."
       >
         <div className="flex flex-wrap gap-2">
           {Object.entries(articleSeriesMeta).map(([key, meta]) => (

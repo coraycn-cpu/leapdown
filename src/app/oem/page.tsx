@@ -23,9 +23,9 @@ export default function OemIndexPage() {
   return (
     <>
       <PageHero
-        eyebrow="OEM intent hubs"
-        title="Land on the problem you are solving"
-        description="Four high-intent paths for brands searching low MOQ, goose private label, RDS-ready supply, or fashion puffer manufacturing—each ends in a clear inquiry CTA."
+        eyebrow="OEM programs"
+        title="Choose the OEM program that fits your collection"
+        description="Four starting points: low-MOQ pilots, private-label goose down, RDS-ready supply, and fashion puffers. Each page covers what we offer, related styles, and buyer FAQs."
         primaryCta={{ href: "/inquire", label: "Start an inquiry now" }}
         secondaryCta={{ href: "/capabilities", label: "See full capabilities" }}
       />

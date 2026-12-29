@@ -7,6 +7,9 @@ export const siteConfig = {
   tagline: "Custom duck & goose down for brands that move fast",
   description:
     "Leap Clothes (立品服饰) is the export brand of Dongguan Jianmai Supply Chain Co., Ltd. (东莞市捡麦供应链有限公司). With 10+ years in down production, 50+ brand partners, and a 10+ designer team, we offer free fabric/trim matching, process-standard support, piece-by-piece QC, custom MOQs from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks, sample fees refundable once a style reaches 150 bulk pcs (cumulative), and 24-hour quote replies.",
+  /** Search snippet for the homepage; `description` is the full company summary. */
+  metaDescription:
+    "Custom duck and goose down jackets for clothing brands. OEM/ODM from 50 pcs, samples in ~2 weeks, bulk from ~4 weeks, quote replies within 24 hours.",
   url: "https://leapclothes.com",
   locale: "en_US",
   email: "corayusa@gmail.com",

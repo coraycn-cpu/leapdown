@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Leap Clothes Factory",
   description:
-    "About Leap Clothes (立品服饰): 10+ years in down production, 50+ brand partners, 10+ designers, MOQ from 50 pcs, sample fees refunded at 150 bulk pcs/style, and 24-hour quote replies from Dongguan Jianmai Supply Chain Co., Ltd.",
+    "Leap Clothes (立品服饰) is a Dongguan down jacket OEM/ODM manufacturer with 10+ years in down production, 50+ brand partners, and a 10+ designer team.",
   path: "/about",
   image: siteConfig.images.about,
   keywords: [

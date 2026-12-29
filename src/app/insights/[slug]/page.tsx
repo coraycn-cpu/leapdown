@@ -115,7 +115,7 @@ export default async function InsightDetailPage({ params }: Props) {
             </h1>
             <p className="mt-6 rounded-xl border border-[color:var(--ad-glacier)]/50 bg-white/70 p-5 text-base leading-relaxed text-[color:var(--ad-ink)]">
               <span className="block text-xs font-semibold tracking-[0.18em] text-[color:var(--ad-teal)] uppercase">
-                Direct answer
+                Short answer
               </span>
               <span className="mt-2 block">{article.answerLead}</span>
             </p>

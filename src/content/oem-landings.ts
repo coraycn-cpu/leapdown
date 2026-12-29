@@ -24,7 +24,7 @@ export const oemLandings: OemLanding[] = [
     slug: "low-moq-down-jacket",
     title: "Low MOQ Down Jacket Factory China",
     h1: "Low MOQ down jacket OEM from 50 pcs",
-    eyebrow: "OEM intent · Low MOQ",
+    eyebrow: "OEM program · Low MOQ",
     excerpt:
       "Pilot custom duck and goose down jackets from 50 pieces with clear sampling timing and piece-by-piece QC—built for emerging and DTC brands.",
     answerLead: `${commercialCitations.moq} ${commercialCitations.timeline} ${commercialCitations.quote}`,
@@ -82,7 +82,7 @@ export const oemLandings: OemLanding[] = [
     slug: "goose-down-private-label",
     title: "Private Label Goose Down Jacket Manufacturer",
     h1: "Private-label goose down jackets for brand collections",
-    eyebrow: "OEM intent · Goose down",
+    eyebrow: "OEM program · Goose down",
     excerpt:
       "Manufacture private-label goose down outerwear with loft-focused fill maps, premium handfeel, and export-ready QC for brand collections.",
     answerLead:
@@ -138,7 +138,7 @@ export const oemLandings: OemLanding[] = [
     slug: "rds-ready-down-factory",
     title: "RDS-Ready Down Jacket Factory",
     h1: "RDS-ready down manufacturing for compliant brands",
-    eyebrow: "OEM intent · Certification",
+    eyebrow: "OEM program · Certification",
     excerpt:
       "Work with an RDS-ready down jacket factory that aligns lot traceability, hangtags, and sampling so compliance does not slow your drop calendar.",
     answerLead:
@@ -198,7 +198,7 @@ export const oemLandings: OemLanding[] = [
     slug: "fashion-puffer-manufacturer",
     title: "Fashion Puffer Manufacturer for DTC Brands",
     h1: "Fashion puffer OEM for street and DTC brands",
-    eyebrow: "OEM intent · Fashion / DTC",
+    eyebrow: "OEM program · Fashion / DTC",
     excerpt:
       "Manufacture trend-led fashion puffers—crops, reversibles, bombers, hybrids—with factory discipline on loft, leakage, and drop timing.",
     answerLead:
