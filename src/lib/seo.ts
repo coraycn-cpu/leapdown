@@ -181,62 +181,39 @@ export function faqJsonLd(
   };
 }
 
-export function productJsonLd(input: {
+/**
+ * Product detail pages are quote-based: there is no public price and there are
+ * no buyer reviews. Google rejects a Product node without offers, review or
+ * aggregateRating, so these pages are described as an ItemPage instead.
+ */
+export function productPageJsonLd(input: {
   name: string;
   description: string;
   path: string;
-  category: string;
-  image?: string;
-  moq?: string;
-  leadTime?: string;
+  image: string;
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "ItemPage",
+    "@id": absoluteUrl(input.path),
+    url: absoluteUrl(input.path),
     name: input.name,
     description: input.description,
-    image: input.image
-      ? absoluteUrl(input.image)
-      : absoluteUrl(siteConfig.images.hero),
-    brand: {
-      "@type": "Brand",
-      name: siteConfig.name,
+    inLanguage: "en",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl(input.image),
     },
-    category: input.category,
-    url: absoluteUrl(input.path),
-    manufacturer: {
-      "@type": "Organization",
-      name: siteConfig.legalNameEn,
-      alternateName: siteConfig.legalName,
+    isPartOf: {
+      "@type": "WebSite",
+      name: siteConfig.name,
       url: absoluteUrl("/"),
     },
-    // Quote-based B2B OEM: omit priced Offer to avoid invalid Product rich-result claims.
-    isRelatedTo: absoluteUrl("/inquire"),
-    additionalProperty: [
-      ...(input.moq
-        ? [
-            {
-              "@type": "PropertyValue",
-              name: "MOQ",
-              value: input.moq,
-            },
-          ]
-        : []),
-      ...(input.leadTime
-        ? [
-            {
-              "@type": "PropertyValue",
-              name: "Lead time",
-              value: input.leadTime,
-            },
-          ]
-        : []),
-      {
-        "@type": "PropertyValue",
-        name: "Company custom MOQ floor",
-        value: `${commercialFacts.moqFromPcs} pcs`,
-      },
-    ],
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: absoluteUrl("/"),
+    },
   };
 }
 
