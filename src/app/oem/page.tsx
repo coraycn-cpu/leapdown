@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { InquireCta } from "@/components/cta/inquire-cta";
 import { PageHero } from "@/components/ui/page-hero";
+import { SiteImage } from "@/components/ui/site-image";
 import { oemLandings } from "@/content/oem-landings";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -31,18 +31,20 @@ export default function OemIndexPage() {
       />
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="grid gap-5 md:grid-cols-2">
-          {oemLandings.map((landing) => (
+          {oemLandings.map((landing, index) => (
             <Link
               key={landing.slug}
               href={`/oem/${landing.slug}`}
               className="group overflow-hidden rounded-2xl border border-[color:var(--ad-line)] bg-white/80 transition hover:border-[color:var(--ad-teal)]/50"
             >
               <div className="media-frame rounded-none border-0 aspect-[16/10]">
-                <Image
+                <SiteImage
                   src={landing.image}
                   alt={landing.imageAlt}
                   width={960}
                   height={600}
+                  sizes="(min-width: 1152px) 542px, (min-width: 768px) 47vw, calc(100vw - 2rem)"
+                  priority={index === 0}
                   className="object-cover transition duration-300 group-hover:scale-[1.02]"
                 />
               </div>

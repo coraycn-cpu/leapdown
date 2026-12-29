@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { buttonVariants } from "@/components/ui/button";
+import { SiteImage } from "@/components/ui/site-image";
 import {
   serviceOffers,
   servicePitch,
@@ -85,11 +85,12 @@ export default function AboutPage() {
           </Link>
         </div>
         <div className="media-frame aspect-[5/4] lg:aspect-[4/5]">
-          <Image
+          <SiteImage
             src={siteConfig.images.about}
             alt="Leap Clothes creative studio team with sample jackets"
             width={900}
-            height={1125}
+            height={720}
+            sizes="(min-width: 1024px) 760px, calc(100vw - 2rem)"
           />
         </div>
       </section>

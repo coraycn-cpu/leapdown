@@ -66,3 +66,5 @@ Company / sourcing desk: 东莞市捡麦供应链有限公司 · 东莞市虎门
 
 - Logos: `public/brand/`
 - Module photography: `public/images/`
+
+Render photos with `SiteImage` / `BackgroundImage` (`src/components/ui/site-image.tsx`) and always pass `sizes`. Every build generates resized WebP copies from `public/images/` into `public/_img/` (git-ignored), so adding or replacing an original needs no extra step; run `npm run images` to generate them on their own.

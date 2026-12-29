@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { buttonVariants } from "@/components/ui/button";
+import { SiteImage } from "@/components/ui/site-image";
 import {
   serviceOffers,
   servicePitch,
@@ -97,19 +97,21 @@ export default function CapabilitiesPage() {
 
       <section className="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:px-6 lg:grid-cols-2">
         <div className="media-frame aspect-[16/10]">
-          <Image
+          <SiteImage
             src={siteConfig.images.workshop}
             alt="Creative workshop developing trendy down jackets"
             width={1200}
             height={750}
+            sizes="(min-width: 1152px) 544px, (min-width: 1024px) 47vw, calc(100vw - 2rem)"
           />
         </div>
         <div className="media-frame aspect-[16/10]">
-          <Image
+          <SiteImage
             src={siteConfig.images.sampleRoom}
             alt="Sample room quality check for fashion puffer jackets"
             width={1200}
             height={750}
+            sizes="(min-width: 1152px) 544px, (min-width: 1024px) 47vw, calc(100vw - 2rem)"
           />
         </div>
       </section>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquireCta } from "@/components/cta/inquire-cta";
@@ -11,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PageHero } from "@/components/ui/page-hero";
+import { SiteImage } from "@/components/ui/site-image";
 import { getArticle } from "@/content/articles";
 import { getOemLanding, oemLandings } from "@/content/oem-landings";
 import { getProduct } from "@/content/products";
@@ -94,11 +94,12 @@ export default async function OemLandingPage({ params }: Props) {
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="media-frame aspect-[21/9] mb-8">
-          <Image
+          <SiteImage
             src={landing.image}
             alt={landing.imageAlt}
             width={1600}
             height={686}
+            sizes="(min-width: 1152px) 1104px, calc(100vw - 2rem)"
             priority
             className="object-cover"
           />

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
+import { SiteImage } from "@/components/ui/site-image";
 import {
   articles,
   articleSeriesMeta,
@@ -59,11 +59,12 @@ function ArticleCard({ article }: { article: Article }) {
         href={`/insights/${article.slug}`}
         className="media-frame block aspect-[16/10] overflow-hidden rounded-none border-0"
       >
-        <Image
+        <SiteImage
           src={cover.src}
           alt={cover.alt}
           width={640}
           height={400}
+          sizes="(min-width: 1152px) 542px, (min-width: 640px) 47vw, calc(100vw - 2rem)"
           className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
         />
       </Link>
@@ -121,11 +122,12 @@ export default async function InsightsPage({ searchParams }: Props) {
 
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
         <div className="media-frame aspect-[21/8] mb-6">
-          <Image
+          <SiteImage
             src={siteConfig.images.insights}
             alt="Youthful down materials photography for Leap Clothes insights"
             width={1600}
             height={610}
+            sizes="(min-width: 1152px) 1104px, calc(100vw - 2rem)"
             priority
           />
         </div>

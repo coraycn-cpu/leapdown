@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquireCta } from "@/components/cta/inquire-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buttonVariants } from "@/components/ui/button";
+import { SiteImage } from "@/components/ui/site-image";
 import { articles } from "@/content/articles";
 import { commercialFacts } from "@/content/commercial";
 import { getProduct, inquiryLabel, products } from "@/content/products";
@@ -73,11 +73,12 @@ export default async function ProductDetailPage({ params }: Props) {
         <header className="border-b border-[color:var(--ad-line)] bg-[linear-gradient(180deg,#eef3f8,#f4f7fb)]">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
             <div className="media-frame aspect-[3/4] max-h-[640px]">
-              <Image
+              <SiteImage
                 src={product.image}
                 alt={product.imageAlt}
                 width={900}
                 height={1200}
+                sizes="(min-width: 1152px) 532px, (min-width: 1024px) 46vw, calc(100vw - 2rem)"
                 priority
               />
             </div>

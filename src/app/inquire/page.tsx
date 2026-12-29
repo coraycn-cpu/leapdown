@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { InquiryForm } from "@/components/inquiry/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
 import { resolveInquiryLabel } from "@/content/products";
 import { serviceTimeline } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
+import { SiteImage } from "@/components/ui/site-image";
 
 type Props = {
   searchParams: Promise<{ product?: string }>;
@@ -43,11 +43,12 @@ export default async function InquirePage({ searchParams }: Props) {
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 pb-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <div className="order-2 space-y-6 lg:order-1">
           <div className="media-frame aspect-[16/10] max-h-[280px] sm:aspect-[4/5] sm:max-h-[420px] lg:max-h-[520px]">
-            <Image
+            <SiteImage
               src={siteConfig.images.inquire}
               alt="Creative sourcing brief materials for Leap Clothes"
               width={900}
-              height={1125}
+              height={562}
+              sizes="(min-width: 1024px) 832px, calc(100vw - 2rem)"
             />
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
