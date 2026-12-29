@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
@@ -14,8 +15,12 @@ import {
 import { siteConfig } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
-import { faqJsonLd } from "@/lib/seo";
+import { absoluteUrl, faqJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  alternates: { canonical: absoluteUrl("/") },
+};
 
 export default function HomePage() {
   const featuredProducts = products.slice(0, 3);

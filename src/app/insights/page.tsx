@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { PageHero } from "@/components/ui/page-hero";
 import {
@@ -9,27 +10,39 @@ import {
   type Article,
 } from "@/content/articles";
 import { siteConfig } from "@/content/site";
-import { paginate, parsePage } from "@/lib/pagination";
+import { pageHref, paginate, resolveListPage } from "@/lib/pagination";
 import { buildPageMetadata } from "@/lib/seo";
 
 const PAGE_SIZE = 6;
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Downwear Sourcing Insights",
-  description:
-    "Guides on duck vs goose down grades, fill power, baffle construction, leakage fixes, and loft recovery for apparel brands.",
-  path: "/insights",
-  image: siteConfig.images.insights,
-  keywords: [
-    "down jacket sourcing guide",
-    "fill power explained",
-    "down leakage factory fixes",
-  ],
-});
+const TITLE = "Downwear Sourcing Insights";
+const DESCRIPTION =
+  "Guides on duck vs goose down grades, fill power, baffle construction, leakage fixes, and loft recovery for apparel brands.";
 
 type Props = {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 };
+
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const params = await searchParams;
+  const page = resolveListPage(params.page, articles.length, PAGE_SIZE);
+  if (!page) return {};
+  const totalPages = Math.ceil(articles.length / PAGE_SIZE);
+  return buildPageMetadata({
+    title: page > 1 ? `${TITLE} – Page ${page}` : TITLE,
+    description:
+      page > 1 ? `Page ${page} of ${totalPages}. ${DESCRIPTION}` : DESCRIPTION,
+    path: pageHref("/insights", page),
+    image: siteConfig.images.insights,
+    keywords: [
+      "down jacket sourcing guide",
+      "fill power explained",
+      "down leakage factory fixes",
+    ],
+  });
+}
 
 function coverFor(article: Article) {
   return {
@@ -76,7 +89,8 @@ function ArticleCard({ article }: { article: Article }) {
 
 export default async function InsightsPage({ searchParams }: Props) {
   const params = await searchParams;
-  const page = parsePage(params.page);
+  const page = resolveListPage(params.page, articles.length, PAGE_SIZE);
+  if (!page) notFound();
 
   const sorted = [...articles].sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt),
