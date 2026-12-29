@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/articles";
 import { caseStudies } from "@/content/cases";
-import { siteFaqs } from "@/content/faqs";
 import { oemLandings } from "@/content/oem-landings";
 import { products } from "@/content/products";
 import {
@@ -14,8 +13,7 @@ import {
 } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import { buttonVariants } from "@/components/ui/button";
-import { JsonLd } from "@/components/seo/json-ld";
-import { absoluteUrl, faqJsonLd } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -30,8 +28,6 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={faqJsonLd(siteFaqs.slice(0, 4).map((f) => ({ ...f })))} />
-
       <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[82vh]">
         <Image
           src={siteConfig.images.hero}
