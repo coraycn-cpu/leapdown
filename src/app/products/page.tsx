@@ -13,7 +13,7 @@ const PAGE_SIZE = 6;
 
 const TITLE = "Down Jacket Product Programs";
 const DESCRIPTION =
-  "Browse Leap Clothes OEM/ODM programs for duck down, goose down, hybrid packable, and quilted liner jackets with MOQ and lead-time guidance. Company custom floor from 50 pcs.";
+  "Browse duck down, goose down, and hybrid jacket styles for private-label OEM/ODM, with MOQ and lead-time guidance. Custom from 50 pcs.";
 
 type Props = {
   searchParams: Promise<{ page?: string | string[] }>;
@@ -70,7 +70,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               <div className="media-frame rounded-none border-0 aspect-[16/10]">
                 <Image
                   src={product.image}
-                  alt={product.shortName}
+                  alt={product.imageAlt}
                   width={960}
                   height={600}
                 />

@@ -168,7 +168,7 @@ export default function HomePage() {
                 <div className="media-frame aspect-[4/5]">
                   <Image
                     src={product.image}
-                    alt={product.shortName}
+                    alt={product.imageAlt}
                     width={720}
                     height={900}
                   />
@@ -192,18 +192,18 @@ export default function HomePage() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-              OEM by intent
+              OEM programs
             </h2>
             <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
-              Land on low MOQ, goose private label, RDS-ready, or fashion puffer
-              manufacturing—then inquire.
+              Low-MOQ pilots, private-label goose down, RDS-ready supply, and
+              fashion puffer manufacturing.
             </p>
           </div>
           <Link
             href="/oem"
             className="text-sm font-semibold text-[color:var(--ad-teal)]"
           >
-            All OEM hubs →
+            All OEM programs →
           </Link>
         </div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -286,11 +286,11 @@ export default function HomePage() {
           </div>
           <div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--ad-ink)]">
-              Insights that feed natural traffic
+              Sourcing guides for down jacket buyers
             </h2>
             <p className="mt-2 text-sm text-[color:var(--ad-muted)]">
-              Fill grades, construction defects, sampling, and MOQ—written for
-              search and answer engines.
+              Fill grades, construction defects, sampling, and MOQ—what to check
+              before you place an order.
             </p>
             <div className="mt-5 space-y-3">
               {featuredArticles.map((article) => (

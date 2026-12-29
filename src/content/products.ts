@@ -1,9 +1,12 @@
 import { lookbookProducts } from "@/content/catalog-lookbook";
 
-export type FillType = "duck" | "goose" | "hybrid";
+/** "custom" marks styles whose down species is chosen at sampling. */
+export type FillType = "duck" | "goose" | "hybrid" | "custom";
 
 export type Product = {
   slug: string;
+  /** Factory style number, shown for inquiry reference. */
+  styleCode?: string;
   name: string;
   shortName: string;
   fill: FillType;
@@ -19,12 +22,14 @@ export type Product = {
   relatedArticleSlugs: string[];
   primaryKeyword: string;
   image: string;
+  /** Describes what the photo shows, not the product name. */
+  imageAlt: string;
 };
 
 export const products: Product[] = [
   {
     slug: "neon-crop-bubble",
-    name: "Neon Crop Bubble — Colorblock Duck Down",
+    name: "Neon Crop Bubble — Colorblock Down Jacket",
     shortName: "Neon Crop Bubble",
     fill: "duck",
     summary:
@@ -47,13 +52,16 @@ export const products: Product[] = [
       "private-label-down-outerwear-moq-guide",
       "womens-vs-unisex-down-block-grading-oem",
       "top-sample-vs-sealed-sample-down-jacket-oem",
+      "cropped-bubble-down-jacket-trend-for-dtc-brands",
     ],
     primaryKeyword: "cropped bubble down jacket OEM",
     image: "/images/product-neon-crop-bubble.jpg",
+    imageAlt:
+      "Woman wearing a glossy coral and mint colorblock cropped down jacket with a stand collar",
   },
   {
     slug: "reversible-mirror-shell",
-    name: "Reversible Mirror Shell — Dual-Face Goose Down",
+    name: "Reversible Mirror Shell — Goose Down Jacket",
     shortName: "Reversible Mirror Shell",
     fill: "goose",
     summary:
@@ -77,13 +85,16 @@ export const products: Product[] = [
       "how-to-write-down-jacket-baffle-map-for-oem",
       "top-sample-vs-sealed-sample-down-jacket-oem",
       "recycled-nylon-grs-down-jacket-oem",
+      "reversible-down-jacket-manufacturing-checklist",
     ],
     primaryKeyword: "reversible down jacket manufacturer",
     image: "/images/product-reversible-mirror-shell.jpg",
+    imageAlt:
+      "Reversible down jacket shown half in mirror silver and half in matte black",
   },
   {
     slug: "oversized-tech-utility",
-    name: "Oversized Tech Utility — Modular Duck Down",
+    name: "Oversized Tech Utility — Techwear Down Puffer",
     shortName: "Oversized Tech Utility",
     fill: "duck",
     summary:
@@ -107,13 +118,16 @@ export const products: Product[] = [
       "how-to-write-down-jacket-baffle-map-for-oem",
       "recycled-nylon-grs-down-jacket-oem",
       "pfas-free-c0-dwr-down-jacket-oem",
+      "techwear-down-puffer-oem-for-street-brands",
     ],
     primaryKeyword: "techwear down jacket OEM China",
     image: "/images/product-oversized-tech-utility.jpg",
+    imageAlt:
+      "Black oversized down puffer with webbing straps and neon green drawcords, laid flat",
   },
   {
     slug: "denim-hybrid-trucker",
-    name: "Denim Hybrid Trucker — Quilted Down Body",
+    name: "Denim Hybrid Trucker — Quilted Down Jacket",
     shortName: "Denim Hybrid Trucker",
     fill: "hybrid",
     summary:
@@ -134,9 +148,12 @@ export const products: Product[] = [
     relatedArticleSlugs: [
       "how-to-choose-fill-power-for-brand-jackets",
       "private-label-down-outerwear-moq-guide",
+      "denim-down-hybrid-jacket-production-guide",
     ],
     primaryKeyword: "denim down jacket manufacturer",
     image: "/images/product-denim-hybrid-trucker.jpg",
+    imageAlt:
+      "Denim trucker jacket with a brown quilted body and indigo yoke and sleeves, laid flat",
   },
   {
     slug: "pastel-cloud-coat",
@@ -165,9 +182,12 @@ export const products: Product[] = [
       "down-jacket-fill-weight-by-size-for-brands",
       "rds-hangtag-requirements-private-label-down",
       "down-jacket-export-hs-code-declaration-elements",
+      "pastel-longline-down-coat-for-campaign-heroes",
     ],
     primaryKeyword: "pastel long down coat OEM",
     image: "/images/product-pastel-cloud-coat.jpg",
+    imageAlt:
+      "Woman in an oversized lilac and cream longline down coat with a hood",
   },
   {
     slug: "racing-stripe-bomber",
@@ -192,9 +212,12 @@ export const products: Product[] = [
     relatedArticleSlugs: [
       "down-jacket-sampling-timeline-for-startups",
       "anti-leak-stitching-for-downwear",
+      "down-bomber-jacket-oem-sport-lifestyle",
     ],
     primaryKeyword: "down bomber jacket OEM",
     image: "/images/product-racing-stripe-bomber.jpg",
+    imageAlt:
+      "Black and neon yellow down bomber jacket with racing stripes on the chest and sleeves",
   },
   {
     slug: "alpine-city-puffer",
@@ -233,6 +256,8 @@ export const products: Product[] = [
     ],
     primaryKeyword: "duck down jacket OEM",
     image: "/images/product-alpine-city-puffer.jpg",
+    imageAlt:
+      "Woman wearing a glossy navy down puffer with a stand collar and zip front",
   },
   {
     slug: "nordic-expedition-parka",
@@ -266,8 +291,10 @@ export const products: Product[] = [
       "pfas-free-c0-dwr-down-jacket-oem",
       "down-jacket-export-hs-code-declaration-elements",
     ],
-    primaryKeyword: "goose down jacket manufacturer",
+    primaryKeyword: "goose down parka ODM",
     image: "/images/product-nordic-expedition-parka.jpg",
+    imageAlt:
+      "Woman walking through snow in a long black hooded down parka",
   },
   {
     slug: "featherlight-packable-jacket",
@@ -300,6 +327,8 @@ export const products: Product[] = [
     ],
     primaryKeyword: "packable down jacket manufacturer",
     image: "/images/product-featherlight-packable.jpg",
+    imageAlt:
+      "Traveler packing a light blue down jacket into its stuff sack at an airport window",
   },
   {
     slug: "atelier-quilted-liner",
@@ -331,12 +360,33 @@ export const products: Product[] = [
     ],
     primaryKeyword: "private label down liner factory",
     image: "/images/product-atelier-quilted-liner.jpg",
+    imageAlt:
+      "Man wearing a slim navy quilted down liner under a grey wool coat",
   },
   ...lookbookProducts,
 ];
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
+}
+
+/** Product label carried through the inquiry form, so the desk sees the style number. */
+export function inquiryLabel(product: Product) {
+  return product.styleCode
+    ? `${product.shortName} (${product.styleCode})`
+    : product.shortName;
+}
+
+/** Maps a `?product=` value to a form option, including links that predate a rename. */
+export function resolveInquiryLabel(value?: string) {
+  if (!value) return undefined;
+  const match = products.find(
+    (product) =>
+      inquiryLabel(product) === value ||
+      product.shortName === value ||
+      (product.styleCode && value.includes(product.styleCode)),
+  );
+  return match && inquiryLabel(match);
 }
 
 export function getProductsByFill(fill?: FillType) {

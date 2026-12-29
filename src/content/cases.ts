@@ -21,7 +21,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "dtc-crop-bubble-pilot",
-    title: "DTC crop bubble pilot from 80 pcs",
+    title: "DTC cropped bubble jacket pilot from 80 pcs",
     clientLabel: "US streetwear DTC (anonymized)",
     market: "United States · DTC drop",
     category: "Fashion puffer",
@@ -40,7 +40,12 @@ export const caseStudies: CaseStudy[] = [
       "Sample fee pathway applied once cumulative bulk hit the refund threshold",
       "Second colorway briefed from the same block for the next drop",
     ],
-    relatedProductSlugs: ["neon-crop-bubble", "racing-stripe-bomber"],
+    relatedProductSlugs: [
+      "neon-crop-bubble",
+      "racing-stripe-bomber",
+      "g540421122605902",
+      "burgundy-rib-crop-puffer",
+    ],
     relatedOemSlug: "fashion-puffer-manufacturer",
     image: "/images/product-neon-crop-bubble.jpg",
     imageAlt: "Crop bubble down jacket program for a DTC pilot",
@@ -66,7 +71,11 @@ export const caseStudies: CaseStudy[] = [
       "Clean carton labels and packing lists for customs and warehouse",
       "Follow-on quote opened for a packable SKU in the same line",
     ],
-    relatedProductSlugs: ["alpine-city-puffer", "featherlight-packable-jacket"],
+    relatedProductSlugs: [
+      "alpine-city-puffer",
+      "featherlight-packable-jacket",
+      "g540421140207902",
+    ],
     relatedOemSlug: "low-moq-down-jacket",
     image: "/images/product-alpine-city-puffer.jpg",
     imageAlt: "City puffer private-label program for European wholesale",
@@ -92,7 +101,11 @@ export const caseStudies: CaseStudy[] = [
       "Expedition silhouette kept loft under field-like wear tests",
       "Buyer retained Leap Clothes for the next season’s liner add-on",
     ],
-    relatedProductSlugs: ["nordic-expedition-parka", "atelier-quilted-liner"],
+    relatedProductSlugs: [
+      "nordic-expedition-parka",
+      "atelier-quilted-liner",
+      "g540421152406902",
+    ],
     relatedOemSlug: "rds-ready-down-factory",
     image: "/images/product-nordic-expedition-parka.jpg",
     imageAlt: "Expedition parka program with certification-aware sourcing",

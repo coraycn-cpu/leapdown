@@ -26,7 +26,7 @@ export default function OemBriefResourcePage() {
         title="Quote prep checklist for down OEM briefs"
         description={`Fill these fields before you inquire so Leap Clothes can reply within ~${commercialFacts.quoteReplyHours} hours with feasibility and pricing direction—not a guessing game.`}
         primaryCta={{ href: "/inquire", label: "Start an inquiry now" }}
-        secondaryCta={{ href: "/oem", label: "OEM intent hubs" }}
+        secondaryCta={{ href: "/oem", label: "OEM programs" }}
       />
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
