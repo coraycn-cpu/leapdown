@@ -55,7 +55,7 @@ export function SiteImage({
   className,
 }: SiteImageProps) {
   const variant = manifest[src];
-  return (
+  const image = (
     <img
       src={src}
       srcSet={variant ? coverSrcSet(variant, width / height) : undefined}
@@ -69,6 +69,10 @@ export function SiteImage({
       style={{ color: "transparent" }}
     />
   );
+  if (loading === "lazy") return image;
+  // React emits a preload for eager images in server components, and it fires
+  // for every prefetched link too. Inside <picture> it does not.
+  return <picture className="contents">{image}</picture>;
 }
 
 type BackgroundImageProps = {
