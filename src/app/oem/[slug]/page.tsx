@@ -9,9 +9,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { ContentTable } from "@/components/ui/content-table";
 import { PageHero } from "@/components/ui/page-hero";
 import { SiteImage } from "@/components/ui/site-image";
 import { getArticle } from "@/content/articles";
+import { caseStudies, getCaseStudy } from "@/content/cases";
 import { getOemLanding, oemLandings } from "@/content/oem-landings";
 import { getProduct } from "@/content/products";
 import {
@@ -50,6 +52,11 @@ export default async function OemLandingPage({ params }: Props) {
   const relatedProducts = landing.relatedProductSlugs
     .map((productSlug) => getProduct(productSlug))
     .filter(Boolean);
+  const relatedCases = landing.relatedCaseSlugs?.length
+    ? landing.relatedCaseSlugs
+        .map((caseSlug) => getCaseStudy(caseSlug))
+        .filter(Boolean)
+    : caseStudies.filter((item) => item.relatedOemSlug === landing.slug);
   const relatedArticles = landing.relatedArticleSlugs
     .map((articleSlug) => getArticle(articleSlug))
     .filter(Boolean);
@@ -151,6 +158,10 @@ export default async function OemLandingPage({ params }: Props) {
           </ul>
         </div>
 
+        {landing.specTable ? (
+          <ContentTable table={landing.specTable} className="mt-10" />
+        ) : null}
+
         {relatedProducts.length ? (
           <section className="mt-10">
             <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
@@ -168,6 +179,31 @@ export default async function OemLandingPage({ params }: Props) {
                     </Link>
                     <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
                       {product.summary}
+                    </p>
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          </section>
+        ) : null}
+
+        {relatedCases.length ? (
+          <section className="mt-10">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--ad-ink)]">
+              Related case studies
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {relatedCases.map((item) =>
+                item ? (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/cases/${item.slug}`}
+                      className="text-[color:var(--ad-teal)] hover:underline"
+                    >
+                      {item.title}
+                    </Link>
+                    <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
+                      {item.result}
                     </p>
                   </li>
                 ) : null,
@@ -218,7 +254,7 @@ export default async function OemLandingPage({ params }: Props) {
 
         <InquireCta
           className="mt-10"
-          title="Get a quote for your down jacket program"
+          title={landing.ctaTitle || "Get a quote for your down jacket program"}
           description="Tell us silhouette, market, fill preference, and MOQ. We aim to reply within 24 hours with feasibility and next steps."
         />
 

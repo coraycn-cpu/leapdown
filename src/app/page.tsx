@@ -195,8 +195,8 @@ export default function HomePage() {
               OEM programs
             </h2>
             <p className="mt-1 text-sm text-[color:var(--ad-muted)]">
-              Low-MOQ pilots, private-label goose down, RDS-ready supply, and
-              fashion puffer manufacturing.
+              Low-MOQ pilots, private-label goose down, RDS-ready supply,
+              fashion puffers, and custom down vests.
             </p>
           </div>
           <Link

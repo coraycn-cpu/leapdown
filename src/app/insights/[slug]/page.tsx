@@ -15,6 +15,7 @@ import {
   articles,
   getArticle,
 } from "@/content/articles";
+import { ContentTable } from "@/components/ui/content-table";
 import { InlineLinks } from "@/components/ui/inline-links";
 import { products } from "@/content/products";
 import { siteConfig } from "@/content/site";
@@ -150,52 +151,7 @@ export default async function InsightDetailPage({ params }: Props) {
                 </p>
               ))}
               {section.table ? (
-                <div className="mt-6 overflow-x-auto rounded-xl border border-[color:var(--ad-line)] bg-white/80">
-                  <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
-                    {section.table.caption ? (
-                      <caption className="border-b border-[color:var(--ad-line)] bg-[color:var(--ad-mist)]/70 px-4 py-2.5 text-left text-xs font-semibold tracking-[0.06em] text-[color:var(--ad-ink)] uppercase">
-                        {section.table.caption}
-                      </caption>
-                    ) : null}
-                    <thead>
-                      <tr className="border-b border-[color:var(--ad-line)] bg-[color:var(--ad-snow)]">
-                        {section.table.headers.map((header) => (
-                          <th
-                            key={header}
-                            scope="col"
-                            className="px-4 py-3 font-semibold text-[color:var(--ad-ink)]"
-                          >
-                            {header}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[color:var(--ad-line)]/80">
-                      {section.table.rows.map((row, rowIndex) => (
-                        <tr key={`${section.heading}-${rowIndex}`} className="align-top">
-                          {row.map((cell, cellIndex) =>
-                            cellIndex === 0 ? (
-                              <th
-                                key={`${rowIndex}-${cellIndex}`}
-                                scope="row"
-                                className="px-4 py-3 font-medium text-[color:var(--ad-ink)]"
-                              >
-                                <InlineLinks text={cell} />
-                              </th>
-                            ) : (
-                              <td
-                                key={`${rowIndex}-${cellIndex}`}
-                                className="px-4 py-3 text-[color:var(--ad-muted)]"
-                              >
-                                <InlineLinks text={cell} />
-                              </td>
-                            ),
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <ContentTable table={section.table} className="mt-6" />
               ) : null}
             </section>
           ))}

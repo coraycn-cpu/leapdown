@@ -1,3 +1,4 @@
+import type { ContentTableData } from "@/components/ui/content-table";
 import { commercialCitations, commercialFacts } from "@/content/commercial";
 
 export type OemLanding = {
@@ -14,9 +15,12 @@ export type OemLanding = {
   painPoints: string[];
   proofPoints: string[];
   offerBullets: string[];
+  specTable?: ContentTableData;
   relatedProductSlugs: string[];
+  relatedCaseSlugs?: string[];
   relatedArticleSlugs: string[];
   faqs: { question: string; answer: string }[];
+  ctaTitle?: string;
 };
 
 export const oemLandings: OemLanding[] = [
@@ -239,6 +243,7 @@ export const oemLandings: OemLanding[] = [
     ],
     relatedArticleSlugs: [
       "cropped-bubble-down-jacket-trend-for-dtc-brands",
+      "funnel-neck-puffer-jacket-trend-oem-guide",
       "techwear-down-puffer-oem-for-street-brands",
       "how-to-brief-a-china-down-oem-with-whatsapp",
       "down-jacket-cost-drivers-for-small-brands",
@@ -254,6 +259,109 @@ export const oemLandings: OemLanding[] = [
           "Send silhouette references, target market, fill preference, MOQ range, and timing. One structured inquire message beats scattered chat files.",
       },
     ],
+  },
+  {
+    slug: "custom-down-vest-manufacturer",
+    title: "Custom Down Vest & Puffer Vest Manufacturer",
+    h1: "Custom down vest & oversized puffer vest OEM from 50 pcs",
+    eyebrow: "OEM program · Down vests",
+    excerpt:
+      "Manufacture private-label duck and goose down vests from 50 pcs—oversized puffers, stand collars, snap-and-zip plackets, samples in ~2 weeks.",
+    answerLead: `Leap Clothes manufactures custom duck and goose down vests from ${commercialFacts.moqFromPcs} pcs per program, covering oversized boxy puffers, cropped fashion silhouettes, and lightweight quilted liners. Samples finish in ~${commercialFacts.sampleWeeks} weeks and bulk commonly starts from ~${commercialFacts.bulkFromWeeks} weeks, with RDS-ready fill options, sample fees credited at ${commercialFacts.sampleFeeRefundBulkPcs} cumulative bulk pcs per style, and quote replies within ${commercialFacts.quoteReplyHours} hours.`,
+    primaryKeyword: "custom down vest manufacturer",
+    secondaryKeywords: [
+      "oversized puffer vest OEM",
+      "private label quilted vest",
+      "low MOQ down vest factory China",
+      "duck down gilet manufacturer",
+    ],
+    image: "/images/product-atelier-quilted-liner.jpg",
+    imageAlt:
+      "Quilted lightweight down layering outerwear built on Leap Clothes low-MOQ private-label line",
+    painPoints: [
+      "Armholes gape or bind over chunky hoodies when factories reuse sleeveless jacket blocks.",
+      "Stand collars collapse flat in shipping or after washing when fill density is under-specified.",
+      "Uneven baffle fill and misaligned snap-plus-zip plackets trigger returns on DTC and marketplace listings.",
+    ],
+    proofPoints: [
+      commercialCitations.trackRecord,
+      commercialCitations.services,
+      commercialCitations.sampleFee,
+    ],
+    offerBullets: [
+      `Custom floor from ${commercialFacts.moqFromPcs} pcs per program using stock or matched shells`,
+      `Samples in ~${commercialFacts.sampleWeeks} weeks · bulk from ~${commercialFacts.bulkFromWeeks} weeks after approval`,
+      "Drop-shoulder boxy cuts, stand/funnel collars, snap-and-zip closures, and deep fleece-lined pockets",
+      `Duck, goose, and RDS-ready fill options with ${commercialFacts.quoteReplyHours}h quote replies`,
+    ],
+    specTable: {
+      caption: "Custom down vest OEM specification options",
+      headers: [
+        "Vest silhouette",
+        "Typical fill weight (Size M)",
+        "Collar & closure",
+        "Best channel fit",
+      ],
+      rows: [
+        [
+          "Oversized boxy puffer vest",
+          "110–160g duck down, 620–700 FP",
+          "Structured stand collar, snap placket + full zip",
+          "DTC streetwear, Amazon / TikTok layering capsules",
+        ],
+        [
+          "Lightweight packable down vest",
+          "45–75g duck or goose, 700–800 FP",
+          "Low stand or collarless V-neck, coil zip, self-stow pocket",
+          "Travel retail, under-coat layering, outdoor brands",
+        ],
+        [
+          "Cropped / funnel-neck fashion vest",
+          "90–130g duck down, 650–700 FP",
+          "High funnel collar, concealed snaps, hem drawcord",
+          "Contemporary womenswear, social-led winter drops",
+        ],
+        [
+          "Heavy winter / workwear down vest",
+          "150–200g duck or goose, 650–750 FP",
+          "Reinforced matte shell, tall collar, heavy-duty #8 zip",
+          "Cold-climate wholesale, utility & heritage labels",
+        ],
+      ],
+    },
+    relatedProductSlugs: [
+      "atelier-quilted-liner",
+      "featherlight-packable-jacket",
+      "oversized-tech-utility",
+      "alpine-city-puffer",
+    ],
+    relatedCaseSlugs: [
+      "dtc-crop-bubble-pilot",
+      "eu-city-puffer-private-label",
+    ],
+    relatedArticleSlugs: [
+      "oversized-puffer-vest-oem-specs-for-brands",
+      "funnel-neck-puffer-jacket-trend-oem-guide",
+      "down-jacket-fill-weight-by-size-for-brands",
+      "private-label-down-outerwear-moq-guide",
+    ],
+    faqs: [
+      {
+        question: "What is the MOQ and sample fee policy for custom down vests?",
+        answer: `${commercialCitations.moq} ${commercialCitations.sampleFee}`,
+      },
+      {
+        question: "How much down fill does a vest need compared to a full jacket?",
+        answer:
+          "Because a vest omits sleeves, torso fill weight is typically 30–40% lower than an equivalent jacket—ranging from 45–75g on packable liners to 110–160g on oversized boxy puffer vests (Size M reference). Exact grams depend on baffle volume, shell width, and target climate.",
+      },
+      {
+        question: "Can we customize drop-shoulder armholes, snap buttons, and woven labels?",
+        answer:
+          "Yes. We adjust armhole drop, shoulder width, elastic binding tension, branded snaps, zipper pullers, woven labels, and hangtags. Using stock matte or nylon shells keeps pilot runs closer to the 50-piece floor.",
+      },
+    ],
+    ctaTitle: "Get a quote for your custom down vest program",
   },
 ];
 

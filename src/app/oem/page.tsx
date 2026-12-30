@@ -9,13 +9,14 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Down Jacket OEM Programs for Brands",
   description:
-    "Compare Leap Clothes OEM programs: low-MOQ down jackets from 50 pcs, private-label goose down, RDS-ready sourcing, and fashion puffer manufacturing.",
+    "Compare Leap Clothes OEM programs: low-MOQ down jackets from 50 pcs, goose down private label, RDS-ready supply, fashion puffers, and custom down vests.",
   path: "/oem",
   keywords: [
     "down jacket OEM China",
     "low MOQ down factory",
     "goose down private label",
     "RDS ready down manufacturer",
+    "custom down vest manufacturer",
   ],
 });
 
@@ -25,7 +26,7 @@ export default function OemIndexPage() {
       <PageHero
         eyebrow="OEM programs"
         title="Choose the OEM program that fits your collection"
-        description="Four starting points: low-MOQ pilots, private-label goose down, RDS-ready supply, and fashion puffers. Each page covers what we offer, related styles, and buyer FAQs."
+        description="Dedicated OEM starting points: low-MOQ pilots, private-label goose down, RDS-ready supply, fashion puffers, and custom down vests. Each page covers specs, related styles, and buyer FAQs."
         primaryCta={{ href: "/inquire", label: "Start an inquiry now" }}
         secondaryCta={{ href: "/capabilities", label: "See full capabilities" }}
       />

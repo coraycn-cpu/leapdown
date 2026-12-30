@@ -1,3 +1,5 @@
+import type { ContentTableData } from "@/components/ui/content-table";
+
 export type ArticleTag =
   | "certification"
   | "materials"
@@ -9,11 +11,7 @@ export type ArticleSeries =
   | "down-grades"
   | "process-problems";
 
-export type ArticleTable = {
-  caption?: string;
-  headers: string[];
-  rows: string[][];
-};
+export type ArticleTable = ContentTableData;
 
 export type ArticleSection = {
   heading: string;
@@ -344,12 +342,12 @@ export const articles: Article[] = [
     slug: "cropped-bubble-down-jacket-trend-for-dtc-brands",
     title: "Cropped Bubble Down Jackets: Specs for DTC Brands",
     excerpt:
-      "How emerging DTC labels turn Y2K bubble silhouettes into manufacturable private-label down programs.",
+      "How emerging DTC labels turn Y2K bubble, boxy funnel-neck, and cropped vest silhouettes into manufacturable private-label down programs.",
     answerLead:
-      "Cropped bubble down jackets sell on silhouette first: short length, exaggerated loft, and high-chroma panels. Brands should lock crop proportion, baffle depth, and colorblock kits before sampling—otherwise the ‘viral shape’ collapses into a generic short puffer.",
+      "Cropped bubble down jackets sell on silhouette first: short length, exaggerated loft, and high-chroma or matte earth-tone panels. Brands should lock crop proportion, baffle depth, collar geometry, and colorblock kits before sampling—otherwise the ‘viral shape’ collapses into a generic short puffer.",
     publishedAt: "2026-11-18",
-    updatedAt: "2026-12-01",
-    readingMinutes: 6,
+    updatedAt: "2026-12-30",
+    readingMinutes: 7,
     coverImage: "/images/product-neon-crop-bubble.jpg",
     coverAlt: "Cropped bubble down jacket silhouette for DTC brands",
     tags: ["process", "sourcing"],
@@ -357,6 +355,8 @@ export const articles: Article[] = [
     secondaryKeywords: [
       "Y2K down jacket manufacturer",
       "colorblock puffer private label",
+      "boxy cropped puffer OEM",
+      "funnel neck cropped down jacket",
     ],
     relatedProductSlugs: [
       "neon-crop-bubble",
@@ -367,19 +367,46 @@ export const articles: Article[] = [
     ],
     sections: [
       {
-        heading: "Silhouette specs that matter",
+        heading: "Silhouette specs that matter for 2026–2027 drops",
         body: [
-          "Define crop length from high-point shoulder and from waist—mobile photos exaggerate both.",
-          "Bubble volume comes from baffle height and fill weight, not fill power alone.",
-          "Keep sleeve and hem binding plans early; short jackets show finishing flaws quickly.",
+          "Define crop length from high-point shoulder and from waist—mobile photos exaggerate both. Alongside glossy Y2K bubbles, 2026–2027 DTC collections increasingly pair slightly cropped boxy bodies with structured funnel necks and muted earth tones such as olive, espresso, camel, and charcoal.",
+          "Bubble volume comes from baffle height and fill weight, not fill power alone. Keep sleeve and hem binding plans early; short jackets show finishing flaws quickly. Explore our [fashion puffer OEM program](/oem/fashion-puffer-manufacturer) for pilot-ready cropped blocks.",
         ],
+        table: {
+          caption: "Cropped & boxy down silhouette specs for 2026–2027 DTC drops",
+          headers: [
+            "Silhouette variant",
+            "Length & collar",
+            "Shell & fill pairing",
+            "Best pilot MOQ path",
+          ],
+          rows: [
+            [
+              "High-chroma Y2K crop bubble",
+              "Waist-grazing crop, deep baffle stand collar or hood",
+              "Glossy or semi-dull nylon, white duck down 620–650 FP",
+              "50+ pcs using stock bright shell colors, max 2–3 panels",
+            ],
+            [
+              "Boxy funnel-neck earth-tone crop",
+              "Slightly cropped boxy hem, 10–13 cm structured collar ([funnel-neck guide](/insights/funnel-neck-puffer-jacket-trend-oem-guide))",
+              "Matte C0 DWR nylon, grey or white duck down 650–700 FP",
+              "50+ pcs from stock earth-tone shell cards before custom dye",
+            ],
+            [
+              "Cropped / boxy puffer vest",
+              "Hip-high sleeveless cut, drop shoulder ([custom down vest OEM](/oem/custom-down-vest-manufacturer))",
+              "Shared jacket shell roll, 90–130g duck down torso fill",
+              "Pair with a cropped jacket on the same shell lot to hit volume",
+            ],
+          ],
+        },
       },
       {
-        heading: "Colorblock without chaos",
+        heading: "Colorblock and capsule pairing without chaos",
         body: [
-          "Limit to 2–3 panel colors per SKU for the first drop.",
-          "Ask the factory for a panel kit so future seasons can remix without new blocks.",
-          "Confirm shade lots for neon and pastel shells—these show variation more than black.",
+          "Limit high-chroma styles to 2–3 panel colors per SKU for the first drop. Ask the factory for a panel kit so future seasons can remix without new blocks, and confirm shade lots for neon, pastel, and matte earth shells early.",
+          "If your drop includes a sleeveless layering option alongside a cropped jacket, align armhole depth, stand-collar height, and snap hardware using our [oversized puffer vest OEM specs](/insights/oversized-puffer-vest-oem-specs-for-brands) so the capsule reads as one cohesive line.",
         ],
       },
     ],
@@ -388,6 +415,16 @@ export const articles: Article[] = [
         question: "Is a cropped bubble harder to sample than a classic puffer?",
         answer:
           "Slightly. Proportion and loft balance need one extra fit round for most startups, but the sewing base is still standard down construction.",
+      },
+      {
+        question: "Can I share one stock shell roll across a cropped jacket and a puffer vest?",
+        answer:
+          "Yes. Cutting a cropped jacket and a matching cropped or boxy vest from the same stock shell color helps brands control fabric waste and keep each pilot closer to the 50-piece minimum.",
+      },
+      {
+        question: "Should I pick white or grey duck down for cropped bubble colorways?",
+        answer:
+          "Use white duck down under neon, pastel, ivory, or translucent shells so dark clusters never shadow through. Grey duck down works well and keeps cost steady under charcoal, black, espresso, or opaque olive shells.",
       },
     ],
   },
@@ -2802,6 +2839,207 @@ export const articles: Article[] = [
         question: "Can I request a live sample-room or QC review before bulk shipping?",
         answer:
           "Yes. Reputable down suppliers share photo/video checkpoints during PP sampling, bulk sewing, loft/measurement inspection, and export packing.",
+      },
+    ],
+  },
+  {
+    slug: "oversized-puffer-vest-oem-specs-for-brands",
+    title: "Oversized Puffer Vest OEM Specs for Brands",
+    excerpt:
+      "How to spec an oversized down puffer vest for OEM production: fill weight per size, drop-shoulder armholes, stand collar loft, and snap-plus-zip closures.",
+    answerLead:
+      "To build an oversized puffer vest that layers cleanly without gaping, specify drop-shoulder armhole ease, torso-only fill weight (typically 110–160g for Size M in 620–700 FP duck down), dedicated stand-collar fill, and dual snap-plus-zip closures. Leap Clothes supports custom down vest pilots from 50 pcs with samples in ~2 weeks.",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    readingMinutes: 7,
+    tags: ["process", "sourcing"],
+    coverImage: "/images/article-baffle-construction.jpg",
+    coverAlt:
+      "Down baffle chambers and stitching details used to build structured oversized puffer vests",
+    primaryKeyword: "oversized puffer vest OEM",
+    secondaryKeywords: [
+      "custom down vest specs",
+      "private label puffer vest manufacturer",
+      "down vest fill weight by size",
+    ],
+    relatedProductSlugs: [
+      "atelier-quilted-liner",
+      "oversized-tech-utility",
+      "featherlight-packable-jacket",
+      "alpine-city-puffer",
+    ],
+    sections: [
+      {
+        heading: "Why vests need a different block than a sleeveless jacket",
+        body: [
+          "Cutting the sleeves off a standard jacket block produces a vest that binds across the chest over chunky hoodies or flares away from the body at the underarm. A dedicated oversized vest block grades armhole depth, shoulder drop, and chest sweep together so layering stays effortless across sizes.",
+          "Hem shaping matters just as much. Adding an internal shock-cord drawcord with recessed cord locks keeps the boxy silhouette crisp without trapping cold wind underneath. Explore our [custom down vest OEM program](/oem/custom-down-vest-manufacturer) for pilot-ready oversized and lightweight vest blocks.",
+        ],
+      },
+      {
+        heading: "Fill weight, baffle spacing, and collar structure",
+        body: [
+          "Because a vest omits sleeves, torso fill weight is lower than an equivalent jacket—yet front and back body chambers still need even distribution so the garment looks pillowy without slumping below the chest seam. Pair your target grams with our [fill weight by size guide](/insights/down-jacket-fill-weight-by-size-for-brands) and [baffle map guide](/insights/how-to-write-down-jacket-baffle-map-for-oem) before approving a proto sample.",
+          "Keep the stand collar filled slightly firmer than the lower hem baffles. Underfilled collars crease forward during shipping and lose the crisp upright frame buyers expect in hero photos.",
+        ],
+        table: {
+          caption: "Oversized down vest OEM spec targets (reference Size M)",
+          headers: ["Spec area", "Recommended target", "Common factory mistake"],
+          rows: [
+            [
+              "Torso fill weight",
+              "110–160g duck down, 620–700 FP (80/20 or 90/10)",
+              "Copying jacket grams or underfilling upper-chest chambers",
+            ],
+            [
+              "Stand collar height & fill",
+              "8–10 cm finished height, dedicated collar fill zone",
+              "Sharing body baffle weight so the collar collapses flat",
+            ],
+            [
+              "Armhole drop & binding",
+              "Generous drop-shoulder curve with soft elastic fold-over binding",
+              "Stiff flat binding that puckers or cuts into hoodies",
+            ],
+            [
+              "Center-front closure",
+              "Full #5 or #8 zipper under storm flap with hidden snaps",
+              "Snaps misaligned with baffle seams, causing wavy plackets",
+            ],
+            [
+              "Pockets",
+              "Deep side hand-warmer pockets (phone/keys) with brushed lining",
+              "Shallow unanchored pocket bags that swing inside the shell",
+            ],
+            [
+              "Shell fabric",
+              "Downproof 20D–40D matte nylon/poly with C0 DWR finish",
+              "Using non-downproof fashion twill without a down bag",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "Closures, wash care, and low-MOQ piloting",
+        body: [
+          "Marketplace and DTC buyers judge oversized vests heavily on zipper smoothness, deep pocket security, and wash recovery. Document a cold gentle wash and low-heat tumble loft-recovery check at PP stage using our [washing and loft recovery guide](/insights/washing-clumping-and-loft-recovery-for-downwear) so repeat washing does not leave clumps in the wide horizontal chambers.",
+          "At Leap Clothes, custom down vest programs start from 50 pcs with samples in ~2 weeks and bulk commonly from ~4 weeks after approval. Sample fees are credited once cumulative bulk for that style reaches 150 pcs. Send your reference photos or tech pack on [Inquire](/inquire) for quote direction within 24 hours.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much less down fill does a puffer vest use than a full jacket?",
+        answer:
+          "Typically 30–40% less down than a matching jacket silhouette because sleeves are omitted. A Size M oversized boxy vest commonly runs 110–160g of 620–700 FP duck down, while packable liner vests sit around 45–75g.",
+      },
+      {
+        question: "How can I launch multiple vest colorways on a low MOQ?",
+        answer:
+          "Start with stock matte nylon or polyester shell colors so each colorway stays close to the 50-piece custom floor, then reorder winning shades. Cumulative orders for the same style count toward the 150-piece sample fee refund threshold.",
+      },
+      {
+        question: "How do factories stop oversized vest armholes from gaping?",
+        answer:
+          "By combining a lowered drop-shoulder curve with calibrated elastic binding tension and a slightly curved side-seam dart at the underarm—tested over a midweight hoodie during proto fitting.",
+      },
+    ],
+  },
+  {
+    slug: "funnel-neck-puffer-jacket-trend-oem-guide",
+    title: "Funnel-Neck Puffer Jackets: OEM Design & Spec Guide",
+    excerpt:
+      "Spec funnel-neck and high-collar down puffers for 2026–2027 collections: collar stand geometry, windproof plackets, earth-tone dye lots, and boxy cuts.",
+    answerLead:
+      "Funnel-neck puffers lead 2026–2027 urban drops because a structured high collar blocks wind and frames the face without hood bulk. During proto sampling, lock collar stand height (10–13 cm), dedicated collar fill density, chin-guard lining, boxy hem proportion, and matte earth-tone shell dye lots before approving bulk cutting.",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    readingMinutes: 7,
+    tags: ["process", "materials", "sourcing"],
+    coverImage: "/images/catalog/g540421122605902.jpg",
+    coverAlt:
+      "Stand-collar cropped down puffer showing structured funnel-neck volume and clean front placket",
+    primaryKeyword: "funnel neck puffer jacket manufacturer",
+    secondaryKeywords: [
+      "high collar down puffer OEM",
+      "earth tone down jacket fabric",
+      "boxy funnel neck puffer specs",
+    ],
+    relatedProductSlugs: [
+      "g540421122605902",
+      "g540421138705825",
+      "olive-rib-crop-puffer",
+      "camel-wrap-down-jacket",
+    ],
+    sections: [
+      {
+        heading: "Why funnel-neck and hoodless puffers are leading 2026–2027 drops",
+        body: [
+          "Across contemporary streetwear, womenswear, and urban commuter lines, hoodless funnel-neck puffers solve a styling conflict: buyers want real neck warmth against wind without the heavy rear drape of a detachable winter hood. A slightly cropped, boxy torso keeps proportions clean over wide trousers and layered knits.",
+          "Matte earth tones—espresso, olive, camel, warm taupe, and charcoal—dominate reorder curves compared to glossy neon-only drops. Pair this collar silhouette with our [fashion puffer OEM program](/oem/fashion-puffer-manufacturer) and [cropped bubble specs](/insights/cropped-bubble-down-jacket-trend-for-dtc-brands) when mapping a full winter capsule.",
+        ],
+      },
+      {
+        heading: "Engineering a funnel collar that stays upright",
+        body: [
+          "A funnel neck reads luxury only when it holds its vertical curve unzipped and zipped. Draft a shaped two-piece collar stand (typically 10–13 cm high) rather than a flat rectangle, increase fill density slightly in the collar chamber, and add a soft brushed tricot chin guard plus zipper garage at the top edge.",
+          "Do not overlook transit. Over-compressed export cartons can fold tall collars permanently along the seam line—set folding rules in your carton pack-out using our [export packing guide](/insights/packing-and-shipping-down-jackets-for-export) so garments loft back cleanly on arrival.",
+        ],
+        table: {
+          caption: "Funnel-neck puffer engineering & shell spec checklist",
+          headers: ["Component", "Recommended OEM spec", "Why it matters"],
+          rows: [
+            [
+              "Collar stand geometry",
+              "10–13 cm height, curved two-piece pattern",
+              "Frames the jawline and resists collapsing outward",
+            ],
+            [
+              "Collar fill density",
+              "Slightly firmer grams/cm² than body baffles",
+              "Keeps the neckline lofted both zipped and open",
+            ],
+            [
+              "Top placket & chin guard",
+              "Zipper garage + brushed tricot inner facing",
+              "Prevents zipper teeth from pinching skin or makeup transfer",
+            ],
+            [
+              "Hem & cuff seal",
+              "Internal shock-cord hem + concealed rib or elastic cuff",
+              "Blocks updrafts while keeping a clean minimalist exterior",
+            ],
+            [
+              "Shell & finish",
+              "Matte 20D–40D recycled or nylon shell with C0 DWR",
+              "Holds earth-tone depth without plastic sheen",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "Earth-tone shell lots, C0 DWR, and pilot MOQ strategy",
+        body: [
+          "Match down color to shell opacity: dark charcoal, espresso, and deep olive shells pair cost-effectively with grey duck down, while camel, stone, cream, and ivory shades require white duck or white goose down to prevent dark-cluster shadowing. If your market asks for eco treatments, lock [PFAS-free C0 DWR specs](/insights/pfas-free-c0-dwr-down-jacket-oem) before fabric booking.",
+          "Using stock earth-tone shell cards lets brands launch funnel-neck jackets—and matching layering pieces via our [custom down vest OEM program](/oem/custom-down-vest-manufacturer)—starting from 50 pcs, with ~2-week samples and bulk from ~4 weeks. Request shell swatch direction and a quote reply within 24 hours on [Inquire](/inquire).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the ideal collar height for a fashion funnel-neck puffer?",
+        answer:
+          "Most contemporary funnel-neck puffers sit between 10 and 13 cm at center back and taper slightly at center front so the collar shields wind without obstructing peripheral vision or chin movement.",
+      },
+      {
+        question: "Can I use grey duck down inside earth-tone shells?",
+        answer:
+          "Yes for dark opaque shades like espresso, charcoal, and deep olive. For lighter earth tones—camel, sand, cream, or pale taupe—specify white duck or white goose down so grey clusters never show through the shell.",
+      },
+      {
+        question: "Can we hide a packable hood inside a funnel-neck collar?",
+        answer:
+          "Yes. An ultralight uninsulated hood can stow behind an invisible collar zip, though adding it changes collar thickness and requires testing seam bulk during proto sampling.",
       },
     ],
   },
