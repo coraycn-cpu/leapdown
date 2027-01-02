@@ -47,8 +47,9 @@ export const caseStudies: CaseStudy[] = [
       "burgundy-rib-crop-puffer",
     ],
     relatedOemSlug: "fashion-puffer-manufacturer",
-    image: "/images/product-neon-crop-bubble.jpg",
-    imageAlt: "Crop bubble down jacket program for a DTC pilot",
+    image: "/images/catalog/glossy-bubble-snap-puffer.jpg",
+    imageAlt:
+      "Real chunky cropped bubble down puffers with snap plackets in ice silver-blue and chartreuse lime",
   },
   {
     slug: "eu-city-puffer-private-label",

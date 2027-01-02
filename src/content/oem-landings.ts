@@ -38,8 +38,9 @@ export const oemLandings: OemLanding[] = [
       "small batch down jacket OEM",
       "pilot run puffer manufacturer",
     ],
-    image: "/images/capabilities-workshop.jpg",
-    imageAlt: "Workshop developing custom down jackets for low MOQ pilots",
+    image: "/images/catalog/hooded-grid-puffer-6color.jpg",
+    imageAlt:
+      "Six real hooded grid-quilted down puffers in black, slate grey, olive lime, neon volt, mustard yellow, and warm ivory for low-MOQ pilots",
     painPoints: [
       "Factories quote 300–500 pcs before you know if the silhouette sells.",
       "Pilot costs explode when shell dye lots and trims are not shared thoughtfully.",
@@ -213,8 +214,9 @@ export const oemLandings: OemLanding[] = [
       "streetwear puffer factory",
       "cropped bubble down manufacturer",
     ],
-    image: "/images/product-neon-crop-bubble.jpg",
-    imageAlt: "Fashion crop bubble down jacket program for DTC brands",
+    image: "/images/catalog/glossy-bubble-snap-puffer.jpg",
+    imageAlt:
+      "Two real chunky cropped bubble down puffers with snap plackets in ice silver-blue and chartreuse lime",
     painPoints: [
       "Trend silhouettes look right in CAD but fail loft or leakage in wash tests.",
       "Factories treat fashion SKUs like basic parkas—wrong blocks and trims.",
@@ -232,14 +234,15 @@ export const oemLandings: OemLanding[] = [
       "WhatsApp + email sourcing desk for fast clarifications",
     ],
     relatedProductSlugs: [
+      "glossy-bubble-snap-puffer",
+      "funnel-neck-cinched-down-puffer",
+      "contrast-lined-crop-hooded-puffer",
       "neon-crop-bubble",
       "reversible-mirror-shell",
       "racing-stripe-bomber",
       "oversized-tech-utility",
       "orange-snap-hood-puffer",
       "burgundy-rib-crop-puffer",
-      "g540421150205825",
-      "camel-wrap-down-jacket",
     ],
     relatedArticleSlugs: [
       "cropped-bubble-down-jacket-trend-for-dtc-brands",
@@ -275,9 +278,9 @@ export const oemLandings: OemLanding[] = [
       "low MOQ down vest factory China",
       "duck down gilet manufacturer",
     ],
-    image: "/images/product-atelier-quilted-liner.jpg",
+    image: "/images/catalog/round-neck-quilted-down-vest.jpg",
     imageAlt:
-      "Quilted lightweight down layering outerwear built on Leap Clothes low-MOQ private-label line",
+      "Four real round-neck grid-quilted down vests with bound edges and full front zips laid flat in navy, white, cool grey, and cream",
     painPoints: [
       "Armholes gape or bind over chunky hoodies when factories reuse sleeveless jacket blocks.",
       "Stand collars collapse flat in shipping or after washing when fill density is under-specified.",
@@ -330,6 +333,7 @@ export const oemLandings: OemLanding[] = [
       ],
     },
     relatedProductSlugs: [
+      "round-neck-quilted-down-vest-4-color",
       "atelier-quilted-liner",
       "featherlight-packable-jacket",
       "oversized-tech-utility",

@@ -39,11 +39,11 @@ export const siteConfig = {
     mark: "/brand/logo-mark-dark.png",
   },
   images: {
-    hero: "/images/hero.jpg",
-    workshop: "/images/capabilities-workshop.jpg",
+    hero: "/images/catalog/hooded-grid-puffer-6color.jpg",
+    workshop: "/images/catalog/chevron-packable-hooded-6color.jpg",
     sampleRoom: "/images/capabilities-sample-room.jpg",
-    inquire: "/images/inquire-brief.jpg",
-    insights: "/images/insights-macro.jpg",
+    inquire: "/images/catalog/tech-chest-zip-hooded-puffer.jpg",
+    insights: "/images/catalog/glossy-bubble-snap-puffer.jpg",
     about: "/images/about-studio.jpg",
   },
   nav: [

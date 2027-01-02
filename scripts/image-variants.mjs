@@ -23,7 +23,10 @@ const manifestPath = path.join(root, "src/generated/image-variants.json");
 const PHOTO_WIDTHS = [360, 540, 720, 1080];
 const LOGO = "brand/logo-horizontal.png";
 // Images that also need a centre square crop for tall, narrow viewports.
-const SQUARE_CROPS = new Set(["images/hero.jpg"]);
+const SQUARE_CROPS = new Set([
+  "images/hero.jpg",
+  "images/catalog/hooded-grid-puffer-6color.jpg",
+]);
 
 const PHOTO_WEBP = { quality: 86, smartSubsample: true, effort: 5 };
 const LOGO_WEBP = { nearLossless: true, quality: 60 };

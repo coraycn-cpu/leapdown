@@ -28,6 +28,303 @@ export type Product = {
 
 export const products: Product[] = [
   {
+    slug: "hooded-grid-quilt-puffer-6-color",
+    name: "Hooded Grid-Quilt Down Puffer — 6 Colorways",
+    shortName: "Hooded Grid-Quilt Puffer",
+    fill: "custom",
+    summary:
+      "Boxy hooded down puffer with large grid quilting, covered storm placket, and hem drawcord—shown in 6 studio colorways for low-MOQ private label.",
+    description:
+      "A slightly cropped boxy silhouette built around wide grid baffles and a tall insulated hood. Features a covered front placket over the closure, matching welt side pockets, and a shock-cord hem. Shown across black, slate grey, olive lime, neon volt, mustard yellow, and warm ivory so brands can pick core neutrals plus a hero accent color. Fill species, fill power, shell finish, and trims are confirmed at sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in 6 colors)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Multi-color DTC capsules", "Women’s & unisex winter drops", "Core + accent color runs"],
+    highlights: [
+      "Large grid-baffle quilting with full insulated hood",
+      "Covered front storm placket and side welt pockets",
+      "6 studio colorways ready for pilot colorway planning",
+    ],
+    relatedArticleSlugs: [
+      "cropped-bubble-down-jacket-trend-for-dtc-brands",
+      "private-label-down-outerwear-moq-guide",
+      "down-jacket-fill-weight-by-size-for-brands",
+    ],
+    primaryKeyword: "multi color hooded down puffer OEM",
+    image: "/images/catalog/hooded-grid-puffer-6color.jpg",
+    imageAlt:
+      "Six hooded grid-quilted down puffer jackets laid flat in black, slate grey, olive lime, neon volt, mustard yellow, and warm ivory",
+  },
+  {
+    slug: "funnel-neck-cinched-down-puffer",
+    name: "Funnel-Neck Cinched-Waist Down Puffer — 5 Colorways",
+    shortName: "Funnel-Neck Cinched Puffer",
+    fill: "custom",
+    summary:
+      "Structured funnel-neck down puffer with a single statement collar button, grid quilting, and subtle waist cinch—shown in 5 colorways.",
+    description:
+      "A hoodless fashion puffer engineered around a tall sculpted funnel collar that frames the neck and fastens with a single top button over a concealed placket. Square grid baffles combine with gentle elastic waist shaping for a clean feminine line. Shown in black, cream ivory, chartreuse lime, terracotta rust, and sky blue. Final down fill, shell fabric, and branding trims are locked on the tech pack before sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in 5 colors)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Contemporary womenswear", "Funnel-neck winter hero SKUs", "Boutique & DTC drops"],
+    highlights: [
+      "Tall sculpted funnel collar with single statement button",
+      "Subtle elastic waist cinch that keeps volume refined",
+      "Shown in 5 contemporary shades from ivory to rust",
+    ],
+    relatedArticleSlugs: [
+      "funnel-neck-puffer-jacket-trend-oem-guide",
+      "cropped-bubble-down-jacket-trend-for-dtc-brands",
+      "private-label-down-outerwear-moq-guide",
+    ],
+    primaryKeyword: "funnel neck cinched down puffer OEM",
+    image: "/images/catalog/funnel-neck-cinched-puffer.jpg",
+    imageAlt:
+      "Five funnel-neck grid-quilted down puffer jackets with subtle waist shaping laid flat in black, cream ivory, chartreuse lime, terracotta rust, and sky blue",
+  },
+  {
+    slug: "earth-tone-curved-quilt-hooded-puffer",
+    name: "Earth-Tone Curved-Quilt Hooded Down Jacket — 4 Colorways",
+    shortName: "Earth-Tone Hooded Puffer",
+    fill: "custom",
+    summary:
+      "Matte earth-tone hooded down jacket with curved narrow baffles, high zip-up funnel hood, and drawcord hem—shown in 4 muted shades.",
+    description:
+      "Built for minimalist urban and commute collections: curved horizontal quilting wraps across the chest for a softer shoulder line, paired with a high zip-up funnel hood, fabric zipper puller, and adjustable hem drawcord. Shown in espresso brown, charcoal, olive green, and warm camel. Shell weight, C0 DWR finish, and duck or goose fill are specified at sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in 4 earth tones)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Minimalist city outerwear", "Earth-tone FW27 capsules", "Private-label everyday puffers"],
+    highlights: [
+      "Curved narrow horizontal baffles with clean seam lines",
+      "High zip-up funnel hood with tonal fabric zipper pull",
+      "4 matte earth-tone shades: espresso, charcoal, olive, camel",
+    ],
+    relatedArticleSlugs: [
+      "funnel-neck-puffer-jacket-trend-oem-guide",
+      "pfas-free-c0-dwr-down-jacket-oem",
+      "duck-vs-goose-down-grades-for-apparel-brands",
+    ],
+    primaryKeyword: "earth tone hooded down jacket OEM",
+    image: "/images/catalog/earth-tone-hooded-puffer.jpg",
+    imageAlt:
+      "Four matte earth-tone hooded down jackets with curved narrow quilting in espresso brown, charcoal, olive green, and warm camel",
+  },
+  {
+    slug: "round-neck-quilted-down-vest-4-color",
+    name: "Round-Neck Quilted Down Vest — 4 Colorways",
+    shortName: "Round-Neck Quilted Down Vest",
+    fill: "custom",
+    summary:
+      "Lightweight collarless crew-neck quilted down vest with full front zip, bound armholes, and hem drawcord—shown in 4 versatile shades.",
+    description:
+      "A clean layering down vest built for under-coat warmth and transitional drops. Features vertical-and-horizontal grid quilting, a round collarless neckline with contrast or tonal binding, bound armholes, full-length front zipper, side welt pockets, and a subtle hem drawcord. Shown in navy, white, cool grey (each with black binding), and cream with tonal binding. Down fill weight and shell fabric are locked at sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in 4 colors)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Under-coat layering vests", "Transitional spring/autumn drops", "Uniform & travel essentials"],
+    highlights: [
+      "Crew-neck grid-quilted vest with full front zipper",
+      "Contrast black or tonal binding on neckline and armholes",
+      "4 core colorways: navy, white, cool grey, and cream",
+    ],
+    relatedArticleSlugs: [
+      "oversized-puffer-vest-oem-specs-for-brands",
+      "private-label-down-outerwear-moq-guide",
+      "down-jacket-fill-weight-by-size-for-brands",
+    ],
+    primaryKeyword: "round neck quilted down vest OEM",
+    image: "/images/catalog/round-neck-quilted-down-vest.jpg",
+    imageAlt:
+      "Four round-neck grid-quilted down vests with full front zip and bound edges laid flat in navy, white, cool grey, and cream",
+  },
+  {
+    slug: "glossy-bubble-snap-hooded-puffer",
+    name: "Glossy Bubble Hooded Snap Puffer — 2 Colorways",
+    shortName: "Glossy Bubble Snap Puffer",
+    fill: "custom",
+    summary:
+      "Chunky cropped bubble puffer with wide snap-button placket, cinched drawstring hood, and subtle sheen—shown in ice silver-blue and chartreuse.",
+    description:
+      "High-volume cropped bubble silhouette featuring deep wide baffles, a wide center snap-button placket, drawstring-cinched hood opening, side welt pockets, and hem drawcord. Shown in luminous ice blue-silver and chartreuse lime. Ideal for social-first DTC launches that need bold loft and fast colorway testing. Fill grade and shell sheen are confirmed at sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in ice blue & chartreuse)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Social-commerce hero drops", "Cropped winter puffers", "Trend-led youth capsules"],
+    highlights: [
+      "Chunky wide-baffle cropped bubble shape",
+      "Drawstring-cinched hood and wide snap front placket",
+      "Shown in ice silver-blue and chartreuse lime",
+    ],
+    relatedArticleSlugs: [
+      "cropped-bubble-down-jacket-trend-for-dtc-brands",
+      "anti-leak-stitching-for-downwear",
+      "down-jacket-sampling-timeline-for-startups",
+    ],
+    primaryKeyword: "glossy bubble snap puffer OEM",
+    image: "/images/catalog/glossy-bubble-snap-puffer.jpg",
+    imageAlt:
+      "Two chunky cropped hooded bubble down puffers with snap plackets and drawstring hoods laid flat in ice silver-blue and chartreuse lime",
+  },
+  {
+    slug: "chevron-packable-hooded-down-jacket",
+    name: "Chevron-Quilt Lightweight Hooded Down Jacket — 6 Colorways",
+    shortName: "Chevron Packable Down Jacket",
+    fill: "custom",
+    summary:
+      "Slimming V-chevron lightweight hooded down jacket with narrow baffles and full front zip—shown in 6 travel-friendly colorways.",
+    description:
+      "Designed for everyday commuting and packable travel capsules: angled V-chevron quilting across the torso creates a streamlined silhouette with low bulk. Includes a fitted insulated hood, full front zip, and neatly integrated side welt pockets. Shown in black, deep plum, charcoal, ice grey, blush pink, and off-white. Target weight, packing pouch option, and fill grade are finalized at sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in 6 colors)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Packable travel outerwear", "Lightweight women’s winter line", "Marketplace core SKUs"],
+    highlights: [
+      "Streamlined V-chevron narrow baffle quilting",
+      "Lightweight hooded silhouette with side welt pockets",
+      "6 colorways spanning dark neutrals and soft pastels",
+    ],
+    relatedArticleSlugs: [
+      "how-to-choose-fill-power-for-brand-jackets",
+      "duck-vs-goose-down-grades-for-apparel-brands",
+      "packing-and-shipping-down-jackets-for-export",
+    ],
+    primaryKeyword: "chevron lightweight hooded down jacket OEM",
+    image: "/images/catalog/chevron-packable-hooded-6color.jpg",
+    imageAlt:
+      "Six lightweight chevron-quilted hooded down jackets laid flat in black, deep plum, charcoal, ice grey, blush pink, and off-white",
+  },
+  {
+    slug: "tech-chest-zip-hooded-down-puffer",
+    name: "Technical Chest-Zip Hooded Down Puffer — 3 Colorways",
+    shortName: "Tech Chest-Zip Puffer",
+    fill: "custom",
+    summary:
+      "Hooded down puffer featuring an angled vertical zip chest pocket, two-way main zipper, and waist seam detail—shown with sample QC tags.",
+    description:
+      "A sport-tech hooded puffer constructed with horizontal body baffles, an angled chest zip pocket for phone or pass access, two-way center-front zipper, side hand pockets, and an adjustable drawcord hood. Shown in slate grey, mustard yellow, and neon lime with studio production spec tags attached. Exact shell denier, waterproof zippers, and down grade are confirmed at sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (shown in grey, mustard & lime)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Urban outdoor / gorpcore lines", "Active winter drops", "Function-led private label"],
+    highlights: [
+      "Signature angled chest zip pocket + two-way main zip",
+      "Horizontal baffle layout with fitted drawstring hood",
+      "Studio sample pieces documented with factory spec tags",
+    ],
+    relatedArticleSlugs: [
+      "techwear-down-puffer-oem-for-street-brands",
+      "qc-checklist-before-accepting-bulk-downwear",
+      "down-jacket-tech-pack-checklist-for-oem",
+    ],
+    primaryKeyword: "technical hooded down puffer OEM",
+    image: "/images/catalog/tech-chest-zip-hooded-puffer.jpg",
+    imageAlt:
+      "Three hooded down puffer jackets with diagonal chest zip pockets laid flat in slate grey, mustard yellow, and neon lime with factory spec tags",
+  },
+  {
+    slug: "contrast-lined-crop-hooded-puffer",
+    name: "Contrast-Lined Cropped Hooded Puffer — 2 Colorways",
+    shortName: "Contrast-Lined Crop Puffer",
+    fill: "custom",
+    summary:
+      "Two-tone cropped hooded down puffer with contrast hood lining and exposed zipper tape—shown in volt lime/brown and black/silver-grey.",
+    description:
+      "A clean cropped puffer elevated by interior color contrast: lime shell paired with chocolate brown hood lining and trim, or matte black paired with silver-grey hood lining and crisp white front zipper tape. Features horizontal baffles, full-zip front, and adjustable hem drawcords. Custom shell/lining color pairings are locked before sampling.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (contrast shell/lining pairings)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["Contrast-lining DTC capsules", "Streetwear cropped puffers", "Two-tone brand identity SKUs"],
+    highlights: [
+      "High-impact contrast hood lining and zipper tape",
+      "Clean cropped cut with hem shock-cord adjusters",
+      "Easy shell + lining color remix for seasonal drops",
+    ],
+    relatedArticleSlugs: [
+      "cropped-bubble-down-jacket-trend-for-dtc-brands",
+      "reversible-down-jacket-manufacturing-checklist",
+      "down-jacket-sample-fee-refund-policy-for-brands",
+    ],
+    primaryKeyword: "contrast lined cropped down puffer OEM",
+    image: "/images/catalog/contrast-lined-crop-puffer.jpg",
+    imageAlt:
+      "Two cropped hooded down puffers with contrast hood linings laid flat: volt lime with chocolate brown lining and black with silver-grey lining and white zipper tape",
+  },
+  {
+    slug: "contrast-piping-crop-puffer-lookbook",
+    name: "Contrast-Piping Hooded Crop Puffer — Lookbook Set",
+    shortName: "Contrast-Piping Crop Lookbook",
+    fill: "custom",
+    summary:
+      "On-model streetwear lookbook for the contrast-lined cropped hooded puffer program featuring piped seams, snap-and-zip closure, and color-blocked hoods.",
+    description:
+      "Real on-model campaign reference showing how the contrast-lined cropped puffer silhouette styles across ice white, sky blue, black, mustard yellow, lilac-grey, and chartreuse lime. Highlights include contrast sleeve/side piping, thick padded contrast hoods, rib cuffs, and combined snap-button and zipper fronts. Ideal starting point for brands briefing a coordinated multi-colorway winter drop.",
+    fillPower: "Set at sampling: duck or goose down, fill power to your brief",
+    shell: "Fabric and finish set at sampling (multi-color lookbook options)",
+    moq: "From 50 pcs (colorway pilots may be higher)",
+    leadTime: "Samples ~2 weeks · Bulk from ~4 weeks",
+    certifications: [
+      "RDS-ready down (option, confirmed at sampling)",
+      "OEKO-TEX fabric (option, confirmed at sampling)",
+    ],
+    useCases: ["On-model DTC drop inspiration", "Multi-SKU streetwear capsules", "Private-label youth outerwear"],
+    highlights: [
+      "Real on-model streetwear reference across 6 colorways",
+      "Contrast hood, rib cuff, and piped seam construction",
+      "Paired flat-lay production reference available on catalog",
+    ],
+    relatedArticleSlugs: [
+      "cropped-bubble-down-jacket-trend-for-dtc-brands",
+      "funnel-neck-puffer-jacket-trend-oem-guide",
+      "how-to-brief-a-china-down-oem-with-whatsapp",
+    ],
+    primaryKeyword: "streetwear cropped puffer lookbook OEM",
+    image: "/images/catalog/contrast-lined-crop-lookbook.jpg",
+    imageAlt:
+      "Multi-panel streetwear lookbook showing models wearing contrast-lined cropped hooded down puffers in ice white, sky blue, black, mustard yellow, lilac-grey, and chartreuse",
+  },
+  {
     slug: "neon-crop-bubble",
     name: "Neon Crop Bubble — Colorblock Down Jacket",
     shortName: "Neon Crop Bubble",

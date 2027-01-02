@@ -348,8 +348,9 @@ export const articles: Article[] = [
     publishedAt: "2026-11-18",
     updatedAt: "2026-12-30",
     readingMinutes: 7,
-    coverImage: "/images/product-neon-crop-bubble.jpg",
-    coverAlt: "Cropped bubble down jacket silhouette for DTC brands",
+    coverImage: "/images/catalog/contrast-lined-crop-lookbook.jpg",
+    coverAlt:
+      "Multi-panel streetwear lookbook showing models wearing contrast-lined cropped hooded down puffers across six colorways",
     tags: ["process", "sourcing"],
     primaryKeyword: "cropped bubble down jacket specs",
     secondaryKeywords: [
@@ -2853,9 +2854,9 @@ export const articles: Article[] = [
     updatedAt: "2026-12-30",
     readingMinutes: 7,
     tags: ["process", "sourcing"],
-    coverImage: "/images/article-baffle-construction.jpg",
+    coverImage: "/images/catalog/round-neck-quilted-down-vest.jpg",
     coverAlt:
-      "Down baffle chambers and stitching details used to build structured oversized puffer vests",
+      "Four real round-neck grid-quilted down vests with bound edges and full front zips in navy, white, cool grey, and cream",
     primaryKeyword: "oversized puffer vest OEM",
     secondaryKeywords: [
       "custom down vest specs",
@@ -2956,9 +2957,9 @@ export const articles: Article[] = [
     updatedAt: "2026-12-30",
     readingMinutes: 7,
     tags: ["process", "materials", "sourcing"],
-    coverImage: "/images/catalog/g540421122605902.jpg",
+    coverImage: "/images/catalog/funnel-neck-cinched-puffer.jpg",
     coverAlt:
-      "Stand-collar cropped down puffer showing structured funnel-neck volume and clean front placket",
+      "Five real funnel-neck grid-quilted down puffer jackets with waist shaping in black, cream ivory, chartreuse lime, terracotta rust, and sky blue",
     primaryKeyword: "funnel neck puffer jacket manufacturer",
     secondaryKeywords: [
       "high collar down puffer OEM",
